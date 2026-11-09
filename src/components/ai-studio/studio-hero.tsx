@@ -12,25 +12,28 @@ import s from "./studio.module.css";
 const openingBrands = [
   "Anthropic Claude",
   "ChatGPT / OpenAI",
-  "OpenClaw",
   "Stripe",
-  "SMS",
-  "Email",
   "Salesforce",
   "Slack",
   "Shopify",
   "Zapier",
   "HubSpot",
 ];
+/* Brands that are NOT in the source `integrations` list — provide their
+   [name, slug, category] tuples directly so they still render with a
+   local logo. */
 const extraBrands: [string, string, string][] = [
   ["OpenClaw", "openclaw", "AI & automation"],
   ["SMS", "sms", "Communication"],
   ["Email", "email", "Communication"],
 ];
-const base = [
-  ...openingBrands.map((name) => integrations.find((t) => t[0] === name)!),
+const base: [string, string, string][] = [
+  // opening brands that actually exist in the integrations list
+  ...openingBrands
+    .map((name) => integrations.find((t) => t[0] === name))
+    .filter((t): t is [string, string, string] => Array.isArray(t)),
   ...extraBrands,
-  ...integrations.filter((t) => !openingBrands.includes(t[0])),
+  ...(integrations.filter((t) => !openingBrands.includes(t[0])) as [string, string, string][]),
 ];
 const orbit = base;
 const logosPerWave = 20;
