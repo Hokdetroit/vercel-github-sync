@@ -42,23 +42,34 @@ export function FeatureUniverse() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      if (!root.current || (paused && !media.matches)) return;
+      if (!root.current) return;
+      // Reduced-motion / mobile: pin to the dispersed end state so the
+      // orbit cards are visible without scroll-driven motion.
+      if (media.matches) {
+        root.current.style.setProperty("--flight", "1");
+        return;
+      }
       const rect = root.current.getBoundingClientRect();
-      const progress = media.matches
-        ? 0
-        : Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height - window.innerHeight)));
+      const progress = Math.max(
+        0,
+        Math.min(1, -rect.top / Math.max(1, rect.height - window.innerHeight)),
+      );
+      // Even when paused, keep --flight pinned to the current scroll value so
+      // the scene never freezes at an intermediate state.
       root.current.style.setProperty("--flight", String(progress));
     };
     const scroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
     update();
-    window.addEventListener("scroll", scroll, { passive: true });
+    // capture: true so scrolls originating inside a nested overflow container
+    // (e.g. the app shell) still reach this listener and drive --flight.
+    window.addEventListener("scroll", scroll, { passive: true, capture: true });
     window.addEventListener("resize", scroll);
     media.addEventListener("change", scroll);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("scroll", scroll, { capture: true } as EventListenerOptions);
       window.removeEventListener("resize", scroll);
       media.removeEventListener("change", scroll);
     };
