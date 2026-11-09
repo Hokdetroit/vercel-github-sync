@@ -712,17 +712,15 @@
   /* solid opaque black — no transparency, no backdrop-filter. */
   background: var(--ink);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  /* fade in from center, then slowly disperse outward on scroll.
-     No transition: --flight is re-driven every rAF, so transform/opacity
-     must update instantly each frame (matches the working Features hero). */
+  /* fade in FROM CENTER, then slowly disperse outward as you scroll.
+     At --flight 0 all cards sit stacked at center (faint); at 1 they
+     reach their scattered positions at full opacity. No transition:
+     --flight is re-driven every rAF so transform/opacity update per frame. */
   transform: translate(-50%, -50%)
-    translate(
-      calc(var(--x) * (1 + var(--flight) * 2.2)),
-      calc(var(--y) * (1 + var(--flight) * 2.2))
-    )
-    rotate(calc(var(--r) + var(--flight) * 40deg));
+    translate(calc(var(--x) * var(--flight)), calc(var(--y) * var(--flight)))
+    rotate(calc(var(--r) * var(--flight)));
   will-change: transform, opacity;
-  opacity: calc(var(--flight) * 0.92);
+  opacity: calc(0.3 + var(--flight) * 0.7);
 }
 .heroOrbitCard > svg {
   position: absolute;
@@ -881,8 +879,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .heroOrbitCard {
-    transform: translate(-50%, -50%) translate(calc(var(--x) * 3.2), calc(var(--y) * 3.2))
-      rotate(var(--r));
+    --flight: 1;
+    transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r));
     opacity: 1;
   }
   .heroVideo {

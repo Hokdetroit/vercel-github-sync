@@ -27,11 +27,11 @@ const orbit: Brand[] = (() => {
   const seen = new Set<string>();
   const push = (entry: Brand) => {
     if (!entry || !Array.isArray(entry)) return;
-    const [name, slug] = entry;
+    const [name, slug] = entry as Brand;
     if (!name || !slug) return;
     if (seen.has(name)) return;
     seen.add(name);
-    out.push([name, slug, entry[2] ?? ""]);
+    out.push([name, slug, (entry[2] as string) ?? ""]);
   };
   // source integrations that have a non-empty slug
   for (const t of integrations) {
@@ -41,7 +41,8 @@ const orbit: Brand[] = (() => {
   }
   // extra local-only brands
   for (const t of extraBrands) push(t);
-  return out;
+  // cap at 18 so the orbit stays light and smooth over the playing video
+  return out.slice(0, 18);
 })();
 
 const logosPerWave = 20;
@@ -112,31 +113,31 @@ export function StudioHero() {
   /* scroll-driven dispersal of the orbit cards — gated on pause like the
      working Features hero so the rAF loop stops when the user pauses. */
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 760px)");
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     const update = () => {
       frame = 0;
-      if (!root.current || (paused && !media.matches)) return;
+      if (!root.current) return;
       const rect = root.current.getBoundingClientRect();
       const progress = media.matches
-        ? 0
+        ? 1
         : Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height - window.innerHeight)));
       root.current.style.setProperty("--flight", String(progress));
     };
-    const scroll = () => {
+    const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
     update();
-    window.addEventListener("scroll", scroll, { passive: true });
-    window.addEventListener("resize", scroll);
-    media.addEventListener("change", scroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    media.addEventListener("change", onScroll);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scroll);
-      window.removeEventListener("resize", scroll);
-      media.removeEventListener("change", scroll);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      media.removeEventListener("change", onScroll);
     };
-  }, [paused]);
+  }, []);
 
   /* autoplay the hero background video muted on mount */
   useEffect(() => {
