@@ -3,6 +3,18 @@
  * pages never needed (forms, breadcrumb, TOC). Only the page's existing tokens are used.
  */
 
+/* The app shell and main must never clip sticky positioning — every CRM,
+ * features, suites and AI-studio scroll animation depends on position: sticky
+ * surviving inside these containers. */
+.shell {
+  overflow: visible;
+  contain: none;
+}
+.shell > main {
+  overflow: visible;
+  contain: none;
+}
+
 .shell :global(a:focus-visible),
 .shell :global(button:focus-visible),
 .shell :global(summary:focus-visible),

@@ -21,11 +21,14 @@ export function useScrollFrame(onFrame: () => void) {
       if (!raf) raf = requestAnimationFrame(tick);
     };
     schedule();
-    window.addEventListener("scroll", schedule, { passive: true });
+    // capture: true so scrolls originating inside a nested overflow container
+    // (e.g. an app shell that scrolls internally instead of the window) still
+    // reach this listener and drive --p / --journey on every frame.
+    window.addEventListener("scroll", schedule, { passive: true, capture: true });
     window.addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("scroll", schedule, { capture: true } as EventListenerOptions);
       window.removeEventListener("resize", schedule);
     };
   }, []);

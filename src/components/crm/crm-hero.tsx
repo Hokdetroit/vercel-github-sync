@@ -38,13 +38,17 @@ export function CRMHero() {
   useScrollFrame(() => {
     if (!root.current) return;
     const reduced = window.matchMedia(MOTION_QUERY).matches;
-    if (paused && !reduced) return;
+    if (reduced) {
+      root.current.style.setProperty("--journey", "1");
+      setChapter(2);
+      return;
+    }
     const bounds = root.current.getBoundingClientRect();
-    const progress = reduced
-      ? 1
-      : clamp01(-bounds.top / Math.max(1, bounds.height - window.innerHeight));
+    const progress = clamp01(-bounds.top / Math.max(1, bounds.height - window.innerHeight));
+    // Even when paused, keep the journey pinned at its current scroll value so
+    // the scene never freezes at an intermediate state.
     root.current.style.setProperty("--journey", progress.toFixed(4));
-    setChapter(progress < 0.3 ? 0 : progress < 0.7 ? 1 : 2);
+    if (!paused) setChapter(progress < 0.3 ? 0 : progress < 0.7 ? 1 : 2);
   });
   return (
     <section ref={root} className={s.hero} aria-labelledby="crm-title">
