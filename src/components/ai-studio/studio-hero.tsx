@@ -6,37 +6,46 @@ import { integrations, logoUrl } from "../features/feature-data";
 import s from "./studio.module.css";
 
 /* Orbit setup — same logic as FeatureUniverse but tuned for AI Studio.
-   Extra AI/communication brands (Claude, OpenAI, OpenClaw, Stripe, SMS,
-   Email) are appended to the source integrations list so they appear in
-   the scattered orbit. */
-const openingBrands = [
-  "Anthropic Claude",
-  "ChatGPT / OpenAI",
-  "Stripe",
-  "Salesforce",
-  "Slack",
-  "Shopify",
-  "Zapier",
-  "HubSpot",
-];
+   Extra AI/communication brands (OpenClaw, SMS, Email) are appended to the
+   source integrations list so they appear in the scattered orbit. */
+
+type Brand = [name: string, slug: string, category: string];
+
 /* Brands that are NOT in the source `integrations` list — provide their
    [name, slug, category] tuples directly so they still render with a
    local logo. */
-const extraBrands: [string, string, string][] = [
+const extraBrands: Brand[] = [
   ["OpenClaw", "openclaw", "AI & automation"],
   ["SMS", "sms", "Communication"],
   ["Email", "email", "Communication"],
 ];
-const base: [string, string, string][] = [
-  // opening brands that actually exist in the integrations list
-  ...openingBrands
-    .map((name) => integrations.find((t) => t[0] === name))
-    .filter((t): t is [string, string, string] => Array.isArray(t)),
-  ...extraBrands,
-  ...(integrations.filter((t) => !openingBrands.includes(t[0])) as [string, string, string][]),
-];
-const orbit = base;
+
+/* Build a flat, always-iterable array of brands. Every entry is a
+   3-tuple; no find()/spread combo that can produce `undefined`. */
+const orbit: Brand[] = (() => {
+  const out: Brand[] = [];
+  const seen = new Set<string>();
+  const push = (entry: Brand) => {
+    if (!entry || !Array.isArray(entry)) return;
+    const [name, slug] = entry;
+    if (!name || !slug) return;
+    if (seen.has(name)) return;
+    seen.add(name);
+    out.push([name, slug, entry[2] ?? ""]);
+  };
+  // source integrations that have a non-empty slug
+  for (const t of integrations) {
+    if (Array.isArray(t) && t.length >= 2 && t[0] && t[1]) {
+      push([String(t[0]), String(t[1]), String(t[2] ?? "")]);
+    }
+  }
+  // extra local-only brands
+  for (const t of extraBrands) push(t);
+  return out;
+})();
+
 const logosPerWave = 20;
+
 /* deterministic pseudo-random so SSR + client match */
 function rand(seed: number) {
   let t = (seed + 0x6d2b79f5) | 0;
@@ -44,8 +53,9 @@ function rand(seed: number) {
   t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
+
 /* scattered — varied angle + radius so logos are spread, not a ring */
-const positions = Array.from({ length: logosPerWave }, (_, i) => {
+const positions: [number, number, number][] = Array.from({ length: logosPerWave }, (_, i) => {
   const angle = rand(i * 3 + 1) * Math.PI * 2;
   const radius = 150 + rand(i * 3 + 2) * 380;
   const rot = (rand(i * 3 + 3) - 0.5) * 24;
@@ -179,20 +189,22 @@ export function StudioHero() {
 
         {/* orbit cards */}
         <div className={s.heroOrbit} aria-hidden="true">
-          {orbit.map(([name, slug], i) => (
-            <div
-              key={name}
-              className={s.heroOrbitCard}
-              style={
-                {
-                  "--x": `${positions[i % logosPerWave][0]}px`,
-                  "--y": `${positions[i % logosPerWave][1]}px`,
-                  "--r": `${positions[i % logosPerWave][2]}deg`,
-                  "--wave": Math.floor(i / logosPerWave),
-                } as CSSProperties
-              }
-            >
-              {slug ? (
+          {orbit.map((entry, i) => {
+            const [name, slug] = entry;
+            const pos = positions[i % logosPerWave];
+            return (
+              <div
+                key={`${name}-${i}`}
+                className={s.heroOrbitCard}
+                style={
+                  {
+                    "--x": `${pos[0]}px`,
+                    "--y": `${pos[1]}px`,
+                    "--r": `${pos[2]}deg`,
+                    "--wave": Math.floor(i / logosPerWave),
+                  } as CSSProperties
+                }
+              >
                 <img
                   src={localLogo(slug)}
                   alt=""
@@ -206,10 +218,10 @@ export function StudioHero() {
                       : undefined
                   }
                 />
-              ) : null}
-              <ArrowUpRight size={11} />
-            </div>
-          ))}
+                <ArrowUpRight size={11} />
+              </div>
+            );
+          })}
         </div>
 
         {/* center hero copy */}
