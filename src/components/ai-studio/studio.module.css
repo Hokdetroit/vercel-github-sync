@@ -628,11 +628,10 @@
   }
 }
 
-/* studio-hero — combined Features-style orbit + home video-expand */
+/* studio-hero — video background + hero copy (orbit removed) */
 .heroFlight {
-  height: 230svh;
-  --flight: 0;
-  --expand: 0;
+  height: 100svh;
+  min-height: 760px;
   background: var(--soft);
 }
 .heroStage {
@@ -689,46 +688,6 @@
   gap: 12px;
   align-items: center;
 }
-.heroOrbit {
-  position: absolute;
-  inset: 0;
-  perspective: 1100px;
-  transform-style: preserve-3d;
-  pointer-events: none;
-  z-index: 1;
-}
-.heroOrbitCard {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 92px;
-  height: 92px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-  border: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
-  border-radius: 16px;
-  /* solid opaque black — no transparency, no backdrop-filter. */
-  background: var(--ink);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  /* fade in FROM CENTER, then slowly disperse outward as you scroll.
-     At --flight 0 all cards sit stacked at center (faint); at 1 they
-     reach their scattered positions at full opacity. No transition:
-     --flight is re-driven every rAF so transform/opacity update per frame. */
-  transform: translate(-50%, -50%)
-    translate(calc(var(--x) * var(--flight)), calc(var(--y) * var(--flight)))
-    rotate(calc(var(--r) * var(--flight)));
-  will-change: transform, opacity;
-  opacity: calc(0.3 + var(--flight) * 0.7);
-}
-.heroOrbitCard > svg {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  opacity: 0.55;
-  color: var(--paper);
-}
 .heroCopy {
   position: relative;
   z-index: 4;
@@ -737,7 +696,6 @@
   align-items: center;
   gap: 23px;
   text-align: center;
-  transform: scale(calc(1 + var(--flight) * 0.08));
   pointer-events: none;
   color: var(--paper);
 }
@@ -850,15 +808,14 @@
 .heroVideoError a {
   text-decoration: underline;
 }
-@media (max-width: 1000px) {
-  .heroOrbitCard {
-    width: 78px;
-    height: 78px;
-  }
-}
 @media (max-width: 700px) {
   .heroFlight {
-    height: 210svh;
+    height: 100svh;
+    min-height: 640px;
+    background: var(--soft);
+  }
+  .heroStage {
+    min-height: 640px;
   }
   .heroCopy h1 {
     font-size: clamp(56px, 16vw, 110px);
@@ -866,24 +823,8 @@
   .heroCopy > p {
     font-size: 22px;
   }
-  .heroOrbitCard {
-    width: 64px;
-    height: 64px;
-    padding: 6px;
-    border-radius: 12px;
-  }
   .heroPlay {
     padding: 12px 18px;
     font-size: 14px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .heroOrbitCard {
-    --flight: 1;
-    transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r));
-    opacity: 1;
-  }
-  .heroVideo {
-    opacity: 1;
   }
 }
