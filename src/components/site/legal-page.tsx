@@ -142,6 +142,7 @@ const TERMS_SECTIONS: LegalSection[] = [
 export function LegalPage({ routeId }: { routeId: Extract<RouteId, "privacy" | "terms"> }) {
   const route = routes[routeId];
   const sections = routeId === "privacy" ? PRIVACY_SECTIONS : TERMS_SECTIONS;
+  const isPrivacy = routeId === "privacy";
 
   return (
     <main id="main">
@@ -166,69 +167,42 @@ export function LegalPage({ routeId }: { routeId: Extract<RouteId, "privacy" | "
             </nav>
 
             <div className={styles.legalBody}>
+              <div className={styles.legalIntro}>
+                <span className={styles.legalBadge}>
+                  {isPrivacy ? "Privacy Policy" : "Terms of Service"}
+                </span>
+                <p>
+                  {isPrivacy
+                    ? "Your privacy is foundational to how Studio Escrow operates. This policy explains what we collect, why we collect it, and the controls you have over your data at every step."
+                    : "These terms govern your use of Studio Escrow. By accessing the platform or subscribing to a plan, you agree to the obligations and expectations described here."}
+                </p>
+              </div>
+
               {sections.map((sec) => (
-                <section
-                  key={sec.id}
-                  id={sec.id}
-                  className={styles.prose}
-                  style={{ marginBottom: "40px" }}
-                >
-                  <h2
-                    className="ma3IoW_h3"
-                    style={{
-                      fontSize: "22px",
-                      fontWeight: 600,
-                      color: "var(--ink)",
-                      marginBottom: "16px",
-                    }}
-                  >
-                    {sec.title}
-                  </h2>
+                <section key={sec.id} id={sec.id} className={styles.legalSection}>
+                  <h2>{sec.title}</h2>
 
                   {sec.content?.map((paragraph, idx) => (
-                    <p
-                      key={idx}
-                      className="ma3IoW_bodyL"
-                      style={{ color: "var(--grey)", lineHeight: 1.7, marginBottom: "12px" }}
-                    >
-                      {paragraph}
-                    </p>
+                    <p key={idx}>{paragraph}</p>
                   ))}
 
                   {sec.subSections?.map((sub, sIdx) => (
-                    <div key={sIdx} style={{ marginTop: "16px", marginBottom: "16px" }}>
-                      {sub.title && (
-                        <h3
-                          style={{
-                            fontSize: "16px",
-                            fontWeight: 600,
-                            color: "var(--ink)",
-                            marginBottom: "8px",
-                          }}
-                        >
-                          {sub.title}
-                        </h3>
-                      )}
-                      <ul
-                        style={{
-                          paddingLeft: "20px",
-                          display: "flex",
-                          flexDirection: "column",
-                          gap: "8px",
-                        }}
-                      >
+                    <div key={sIdx}>
+                      {sub.title && <h3>{sub.title}</h3>}
+                      <ul>
                         {sub.text.map((item, tIdx) => (
-                          <li
-                            key={tIdx}
-                            className="ma3IoW_bodyL"
-                            style={{ color: "var(--grey)", lineHeight: 1.6, listStyleType: "disc" }}
-                          >
-                            {item}
-                          </li>
+                          <li key={tIdx}>{item}</li>
                         ))}
                       </ul>
                     </div>
                   ))}
+
+                  {sec.id === "contact-rights" || sec.id === "modifications-contact" ? (
+                    <div className={styles.legalContact}>
+                      <span>Email our legal team:</span>
+                      <a href="mailto:legal@studioescrow.cloud">legal@studioescrow.cloud</a>
+                    </div>
+                  ) : null}
                 </section>
               ))}
             </div>
