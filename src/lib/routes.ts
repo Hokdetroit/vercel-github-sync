@@ -46,6 +46,15 @@ export const routes = {
     status: "built",
     source: "app",
   },
+  integrations: {
+    path: "/integrations",
+    name: "Integrations",
+    title: "Integrations & Connections | Studio Escrow",
+    description:
+      "Studio Escrow connects natively with 50+ platforms and through Zapier, Make, and webhooks with 6,000+ apps. Browse payment, social, CRM, and healthcare integrations.",
+    status: "built",
+    source: "app",
+  },
   pricing: {
     path: "/pricing",
     name: "Pricing",
@@ -254,6 +263,7 @@ export const resolvePath = (path: string): string =>
 
 export const footerLinks: { id: RouteId; label: string }[] = [
   { id: "features", label: "Features" },
+  { id: "integrations", label: "Integrations" },
   { id: "pricing", label: "Pricing" },
   { id: "doItForYou", label: "Do It For You" },
   { id: "caseStudies", label: "Case Studies" },

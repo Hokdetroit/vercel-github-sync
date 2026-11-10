@@ -24,6 +24,7 @@ import { Route as DoItForYouRouteImport } from './routes/do-it-for-you'
 import { Route as EnterprisePricingRouteImport } from './routes/enterprise-pricing'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as IntegrationsRouteImport } from './routes/integrations'
 import { Route as KnowledgeBaseRouteImport } from './routes/knowledge-base'
 import { Route as MedicalSuiteRouteImport } from './routes/medical-suite'
 import { Route as MortgageSuiteRouteImport } from './routes/mortgage-suite'
@@ -109,6 +110,11 @@ const FeaturesRoute = FeaturesRouteImport.update({
   path: '/features',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IntegrationsRoute = IntegrationsRouteImport.update({
+  id: '/integrations',
+  path: '/integrations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KnowledgeBaseRoute = KnowledgeBaseRouteImport.update({
   id: '/knowledge-base',
   path: '/knowledge-base',
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/enterprise-pricing': typeof EnterprisePricingRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
+  '/integrations': typeof IntegrationsRoute
   '/knowledge-base': typeof KnowledgeBaseRoute
   '/medical-suite': typeof MedicalSuiteRoute
   '/mortgage-suite': typeof MortgageSuiteRoute
@@ -197,6 +204,7 @@ export interface FileRoutesByTo {
   '/enterprise-pricing': typeof EnterprisePricingRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
+  '/integrations': typeof IntegrationsRoute
   '/knowledge-base': typeof KnowledgeBaseRoute
   '/medical-suite': typeof MedicalSuiteRoute
   '/mortgage-suite': typeof MortgageSuiteRoute
@@ -224,6 +232,7 @@ export interface FileRoutesById {
   '/enterprise-pricing': typeof EnterprisePricingRoute
   '/faq': typeof FaqRoute
   '/features': typeof FeaturesRoute
+  '/integrations': typeof IntegrationsRoute
   '/knowledge-base': typeof KnowledgeBaseRoute
   '/medical-suite': typeof MedicalSuiteRoute
   '/mortgage-suite': typeof MortgageSuiteRoute
@@ -252,6 +261,7 @@ export interface FileRouteTypes {
     | '/enterprise-pricing'
     | '/faq'
     | '/features'
+    | '/integrations'
     | '/knowledge-base'
     | '/medical-suite'
     | '/mortgage-suite'
@@ -278,6 +288,7 @@ export interface FileRouteTypes {
     | '/enterprise-pricing'
     | '/faq'
     | '/features'
+    | '/integrations'
     | '/knowledge-base'
     | '/medical-suite'
     | '/mortgage-suite'
@@ -304,6 +315,7 @@ export interface FileRouteTypes {
     | '/enterprise-pricing'
     | '/faq'
     | '/features'
+    | '/integrations'
     | '/knowledge-base'
     | '/medical-suite'
     | '/mortgage-suite'
@@ -331,6 +343,7 @@ export interface RootRouteChildren {
   EnterprisePricingRoute: typeof EnterprisePricingRoute
   FaqRoute: typeof FaqRoute
   FeaturesRoute: typeof FeaturesRoute
+  IntegrationsRoute: typeof IntegrationsRoute
   KnowledgeBaseRoute: typeof KnowledgeBaseRoute
   MedicalSuiteRoute: typeof MedicalSuiteRoute
   MortgageSuiteRoute: typeof MortgageSuiteRoute
@@ -449,6 +462,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeaturesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/integrations': {
+      id: '/integrations'
+      path: '/integrations'
+      fullPath: '/integrations'
+      preLoaderRoute: typeof IntegrationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/knowledge-base': {
       id: '/knowledge-base'
       path: '/knowledge-base'
@@ -531,6 +551,7 @@ const rootRouteChildren: RootRouteChildren = {
   EnterprisePricingRoute: EnterprisePricingRoute,
   FaqRoute: FaqRoute,
   FeaturesRoute: FeaturesRoute,
+  IntegrationsRoute: IntegrationsRoute,
   KnowledgeBaseRoute: KnowledgeBaseRoute,
   MedicalSuiteRoute: MedicalSuiteRoute,
   MortgageSuiteRoute: MortgageSuiteRoute,
