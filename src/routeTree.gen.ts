@@ -31,6 +31,7 @@ import { Route as MortgageSuiteRouteImport } from './routes/mortgage-suite'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RealEstateSuiteRouteImport } from './routes/real-estate-suite'
+import { Route as ReputationRouteImport } from './routes/reputation'
 import { Route as ScheduleDemoRouteImport } from './routes/schedule-demo'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UnifiedInboxRouteImport } from './routes/unified-inbox'
@@ -145,6 +146,11 @@ const RealEstateSuiteRoute = RealEstateSuiteRouteImport.update({
   path: '/real-estate-suite',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReputationRoute = ReputationRouteImport.update({
+  id: '/reputation',
+  path: '/reputation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScheduleDemoRoute = ScheduleDemoRouteImport.update({
   id: '/schedule-demo',
   path: '/schedule-demo',
@@ -184,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/real-estate-suite': typeof RealEstateSuiteRoute
+  '/reputation': typeof ReputationRoute
   '/schedule-demo': typeof ScheduleDemoRoute
   '/terms': typeof TermsRoute
   '/unified-inbox': typeof UnifiedInboxRoute
@@ -211,6 +218,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/real-estate-suite': typeof RealEstateSuiteRoute
+  '/reputation': typeof ReputationRoute
   '/schedule-demo': typeof ScheduleDemoRoute
   '/terms': typeof TermsRoute
   '/unified-inbox': typeof UnifiedInboxRoute
@@ -239,6 +247,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/real-estate-suite': typeof RealEstateSuiteRoute
+  '/reputation': typeof ReputationRoute
   '/schedule-demo': typeof ScheduleDemoRoute
   '/terms': typeof TermsRoute
   '/unified-inbox': typeof UnifiedInboxRoute
@@ -268,6 +277,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/real-estate-suite'
+    | '/reputation'
     | '/schedule-demo'
     | '/terms'
     | '/unified-inbox'
@@ -295,6 +305,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/real-estate-suite'
+    | '/reputation'
     | '/schedule-demo'
     | '/terms'
     | '/unified-inbox'
@@ -322,6 +333,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/real-estate-suite'
+    | '/reputation'
     | '/schedule-demo'
     | '/terms'
     | '/unified-inbox'
@@ -350,6 +362,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   RealEstateSuiteRoute: typeof RealEstateSuiteRoute
+  ReputationRoute: typeof ReputationRoute
   ScheduleDemoRoute: typeof ScheduleDemoRoute
   TermsRoute: typeof TermsRoute
   UnifiedInboxRoute: typeof UnifiedInboxRoute
@@ -511,6 +524,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RealEstateSuiteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reputation': {
+      id: '/reputation'
+      path: '/reputation'
+      fullPath: '/reputation'
+      preLoaderRoute: typeof ReputationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/schedule-demo': {
       id: '/schedule-demo'
       path: '/schedule-demo'
@@ -558,6 +578,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   RealEstateSuiteRoute: RealEstateSuiteRoute,
+  ReputationRoute: ReputationRoute,
   ScheduleDemoRoute: ScheduleDemoRoute,
   TermsRoute: TermsRoute,
   UnifiedInboxRoute: UnifiedInboxRoute,

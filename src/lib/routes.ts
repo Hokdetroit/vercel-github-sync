@@ -55,6 +55,15 @@ export const routes = {
     status: "built",
     source: "app",
   },
+  reputation: {
+    path: "/reputation",
+    name: "Reputation & Local SEO",
+    title: "Reputation & Local SEO | Studio Escrow",
+    description:
+      "Dominate local search and automate 5-star reviews. Review gating, SEO boost, Yext directory sync, and AI auto-posting with Studio Escrow.",
+    status: "built",
+    source: "app",
+  },
   pricing: {
     path: "/pricing",
     name: "Pricing",
