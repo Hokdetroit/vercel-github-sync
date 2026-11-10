@@ -8,19 +8,23 @@ import s from "@/components/features/features.module.css";
 import u from "./unified-inbox.module.css";
 import { stats } from "./unified-inbox-data";
 
+// Unified inbox = communications only. Pull every social, messaging and
+// email/communication system — nothing from CRM, payments, marketing, AI or dev.
+const COMM_CATS = ["Communication", "Social & media"];
 const openingBrands = [
-  "Twilio",
   "Gmail",
+  "Twilio",
   "Slack",
+  "Instagram",
+  "Facebook",
+  "TikTok",
   "Mailgun",
-  "Stripe",
-  "Zapier",
-  "HubSpot",
-  "ChatGPT / OpenAI",
+  "YouTube",
+  "LinkedIn",
 ];
 const orbit = [
-  ...openingBrands.map((name) => integrations.find((tool) => tool[0] === name)!),
-  ...integrations.filter((tool) => !openingBrands.includes(tool[0])),
+  ...openingBrands.map((name) => integrations.find((tool) => tool[0] === name)!).filter(Boolean),
+  ...integrations.filter((tool) => COMM_CATS.includes(tool[2]) && !openingBrands.includes(tool[0])),
 ];
 const logosPerWave = 20;
 const positions = Array.from({ length: logosPerWave }, (_, index) => {
