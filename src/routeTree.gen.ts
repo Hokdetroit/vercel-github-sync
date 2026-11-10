@@ -35,6 +35,7 @@ import { Route as ReputationRouteImport } from './routes/reputation'
 import { Route as ScheduleDemoRouteImport } from './routes/schedule-demo'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UnifiedInboxRouteImport } from './routes/unified-inbox'
+import { Route as WebsiteFunnelBuilderRouteImport } from './routes/website-funnel-builder'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -166,6 +167,11 @@ const UnifiedInboxRoute = UnifiedInboxRouteImport.update({
   path: '/unified-inbox',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WebsiteFunnelBuilderRoute = WebsiteFunnelBuilderRouteImport.update({
+  id: '/website-funnel-builder',
+  path: '/website-funnel-builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -194,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/schedule-demo': typeof ScheduleDemoRoute
   '/terms': typeof TermsRoute
   '/unified-inbox': typeof UnifiedInboxRoute
+  '/website-funnel-builder': typeof WebsiteFunnelBuilderRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -222,6 +229,7 @@ export interface FileRoutesByTo {
   '/schedule-demo': typeof ScheduleDemoRoute
   '/terms': typeof TermsRoute
   '/unified-inbox': typeof UnifiedInboxRoute
+  '/website-funnel-builder': typeof WebsiteFunnelBuilderRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -251,6 +259,7 @@ export interface FileRoutesById {
   '/schedule-demo': typeof ScheduleDemoRoute
   '/terms': typeof TermsRoute
   '/unified-inbox': typeof UnifiedInboxRoute
+  '/website-funnel-builder': typeof WebsiteFunnelBuilderRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -281,6 +290,7 @@ export interface FileRouteTypes {
     | '/schedule-demo'
     | '/terms'
     | '/unified-inbox'
+    | '/website-funnel-builder'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -309,6 +319,7 @@ export interface FileRouteTypes {
     | '/schedule-demo'
     | '/terms'
     | '/unified-inbox'
+    | '/website-funnel-builder'
   id:
     | '__root__'
     | '/'
@@ -337,6 +348,7 @@ export interface FileRouteTypes {
     | '/schedule-demo'
     | '/terms'
     | '/unified-inbox'
+    | '/website-funnel-builder'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -366,6 +378,7 @@ export interface RootRouteChildren {
   ScheduleDemoRoute: typeof ScheduleDemoRoute
   TermsRoute: typeof TermsRoute
   UnifiedInboxRoute: typeof UnifiedInboxRoute
+  WebsiteFunnelBuilderRoute: typeof WebsiteFunnelBuilderRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -552,6 +565,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UnifiedInboxRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/website-funnel-builder': {
+      id: '/website-funnel-builder'
+      path: '/website-funnel-builder'
+      fullPath: '/website-funnel-builder'
+      preLoaderRoute: typeof WebsiteFunnelBuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -582,6 +602,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScheduleDemoRoute: ScheduleDemoRoute,
   TermsRoute: TermsRoute,
   UnifiedInboxRoute: UnifiedInboxRoute,
+  WebsiteFunnelBuilderRoute: WebsiteFunnelBuilderRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
