@@ -1,8 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, ArrowRight } from "lucide-react";
 import { routes, href } from "@/lib/routes";
-import { PageHero, Sheet, Section, ClosingCta } from "@/components/site/sections";
-import { LinkButton } from "@/components/site/link-button";
 import s from "@/components/pricing/enterprise-pricing.module.css";
 
 export const Route = createFileRoute("/enterprise-pricing")({
@@ -153,208 +151,232 @@ const STEPS = [
 
 function EnterprisePricingPage() {
   return (
-    <main id="main">
-      <PageHero
-        routeId="enterprisePricing"
-        eyebrow="Enterprise pricing"
-        title={
-          <>
-            Pricing built around <br />
+    <div className={s.page}>
+      {/* Blue Hero */}
+      <section className={s.hero} aria-labelledby="enterprise-title">
+        <div className={s.heroInner}>
+          <span className={s.eyebrow}>Enterprise pricing</span>
+          <h1 id="enterprise-title" className={s.heroTitle}>
+            Pricing built around
+            <br />
             your organization.
-          </>
-        }
-        sub="Custom Studio Escrow plans for larger teams, multi-location groups, and complex stacks. Scoped with you, billed simply, and delivered with a named partner."
-      >
-        <div className="lP4odW_closingActions" data-reveal="true">
-          <LinkButton href={href("scheduleDemo")}>Book a discovery call</LinkButton>
-          <LinkButton href={href("pricing")} variant="ghost">
-            See standard plans
-          </LinkButton>
+          </h1>
+          <p className={s.heroSub}>
+            Custom Studio Escrow plans for larger teams, multi-location groups, and complex stacks.
+            Scoped with you, billed simply, and delivered with a named partner.
+          </p>
+          <div className={s.heroActions}>
+            <a href={href("scheduleDemo")} className={s.btnPrimary}>
+              <span>Book a discovery call</span>
+              <ArrowRight size={16} />
+            </a>
+            <a href={href("pricing")} className={s.btnGhost}>
+              <span>See standard plans</span>
+            </a>
+          </div>
         </div>
-      </PageHero>
+      </section>
 
-      <Sheet>
-        {/* Who it's for */}
-        <Section
-          id="who-title"
-          title={
-            <>
-              Who enterprise <strong style={{ color: "var(--blue)" }}>is for</strong>
-            </>
-          }
-          intro="Enterprise is right when standard plans stop fitting — more locations, more systems, or a team that needs a guided rollout instead of self-serve setup."
-        >
-          <ul className={s.audienceGrid}>
-            {AUDIENCE.map((a) => (
-              <li key={a.n} className={s.audienceCard} data-reveal="true">
-                <span className={s.audienceNum}>{a.n}</span>
-                <h3 className={s.audienceTitle}>{a.title}</h3>
-                <p className={s.audienceBody}>{a.body}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
+      {/* Sheet */}
+      <div className={s.sheet}>
+        <div className={s.container}>
+          {/* Who it's for */}
+          <section className={s.section} aria-labelledby="who-title">
+            <div className={s.sectionHead}>
+              <h2 id="who-title" className={s.sectionTitle}>
+                Who enterprise <strong>is for</strong>
+              </h2>
+              <p className={s.sectionSub}>
+                Enterprise is right when standard plans stop fitting — more locations, more systems,
+                or a team that needs a guided rollout instead of self-serve setup.
+              </p>
+            </div>
+            <ul className={s.audienceGrid}>
+              {AUDIENCE.map((a) => (
+                <li key={a.n} className={s.audienceCard}>
+                  <span className={s.audienceNum}>{a.n}</span>
+                  <h3 className={s.audienceTitle}>{a.title}</h3>
+                  <p className={s.audienceBody}>{a.body}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        {/* What can be customized */}
-        <Section
-          id="customize-title"
-          title={
-            <>
-              What we can <strong style={{ color: "var(--blue)" }}>customize</strong>
-            </>
-          }
-          intro="Every enterprise engagement starts from the same platform and bends it to the way your organization actually works."
-        >
-          <div className={s.capabilities}>
-            {CUSTOMIZE.map((group) => (
-              <div key={group.label} className={s.capGroup}>
-                <p className={s.capLabel}>{group.label}</p>
-                <ul className={s.capList}>
-                  {group.items.map((item) => (
-                    <li key={item.t} className={s.capItem}>
-                      <span className={s.capItemDot} aria-hidden="true">
-                        <Check size={15} strokeWidth={2.5} />
-                      </span>
-                      <span className={s.capItemText}>
-                        <strong>{item.t}</strong>
-                        <span>{item.d}</span>
-                      </span>
-                    </li>
-                  ))}
+          {/* What can be customized */}
+          <section className={s.section} aria-labelledby="customize-title">
+            <div className={s.sectionHead}>
+              <h2 id="customize-title" className={s.sectionTitle}>
+                What we can <strong>customize</strong>
+              </h2>
+              <p className={s.sectionSub}>
+                Every enterprise engagement starts from the same platform and bends it to the way
+                your organization actually works.
+              </p>
+            </div>
+            <div className={s.capabilities}>
+              {CUSTOMIZE.map((group) => (
+                <div key={group.label} className={s.capGroup}>
+                  <p className={s.capLabel}>{group.label}</p>
+                  <ul className={s.capList}>
+                    {group.items.map((item) => (
+                      <li key={item.t} className={s.capItem}>
+                        <span className={s.capItemDot} aria-hidden="true">
+                          <Check size={15} strokeWidth={2.5} />
+                        </span>
+                        <span className={s.capItemText}>
+                          <strong>{item.t}</strong>
+                          <span>{item.d}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Engagement tiers */}
+          <section className={s.section} aria-labelledby="tiers-title">
+            <div className={s.sectionHead}>
+              <h2 id="tiers-title" className={s.sectionTitle}>
+                Choose your <strong>engagement</strong>
+              </h2>
+              <p className={s.sectionSub}>
+                Enterprise pricing is built around the level of delivery and partnership you need —
+                not a fixed monthly seat count. Confirm scope and price with our team before
+                subscribing.
+              </p>
+            </div>
+            <ul className={s.tiers}>
+              {TIERS.map((tier) => (
+                <li key={tier.id} className={`${s.tier} ${tier.featured ? s.tierFeatured : ""}`}>
+                  {tier.badge ? <span className={s.tierBadge}>{tier.badge}</span> : null}
+                  <h3 className={s.tierName}>{tier.name}</h3>
+                  <div className={s.tierPrice}>
+                    <strong>{tier.price}</strong>
+                  </div>
+                  <p className={s.tierTagline}>{tier.tagline}</p>
+                  <ul className={s.tierFeats}>
+                    {tier.feats.map((f) => (
+                      <li key={f}>
+                        <Check size={16} strokeWidth={2} />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={href("scheduleDemo")} className={s.tierCta}>
+                    <span>Scope this tier</span>
+                    <ArrowRight size={15} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className={s.pricingNote}>
+              Prices in USD. Enterprise engagements are quoted to scope. Messaging, calling, AI
+              usage, and implementation may carry additional charges.
+            </p>
+          </section>
+
+          {/* How it works */}
+          <section className={s.section} aria-labelledby="how-title">
+            <div className={s.sectionHead}>
+              <h2 id="how-title" className={s.sectionTitle}>
+                How an enterprise <strong>engagement works</strong>
+              </h2>
+              <p className={s.sectionSub}>
+                A clear path from first call to ongoing optimization — no surprises in scope or
+                price.
+              </p>
+            </div>
+            <ol className={s.timeline}>
+              {STEPS.map((step) => (
+                <li key={step.t}>
+                  <div className={s.timelineBody}>
+                    <strong>{step.t}</strong>
+                    <p>{step.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* Migration + Security */}
+          <section className={s.section} aria-labelledby="migration-security">
+            <div className={s.sectionHead}>
+              <h2 id="migration-security" className={s.sectionTitle}>
+                Migration & <strong>security</strong>
+              </h2>
+              <p className={s.sectionSub}>
+                We move what matters and keep it protected. Healthcare engagements can run on the
+                HIPAA-ready Medical Suite with a Business Associate Agreement.
+              </p>
+            </div>
+            <div className={s.infoPair}>
+              <div className={s.infoCard}>
+                <h3>White-glove migration</h3>
+                <p>
+                  We migrate contacts, conversation histories, active pipelines, and calendars from
+                  your existing stack — with reconciliation so nothing is lost in the move.
+                </p>
+                <ul className={s.infoCheckList}>
+                  <li>
+                    <Check size={16} strokeWidth={2} />
+                    <span>Contacts, notes, and histories imported</span>
+                  </li>
+                  <li>
+                    <Check size={16} strokeWidth={2} />
+                    <span>Active pipelines and open tasks mapped</span>
+                  </li>
+                  <li>
+                    <Check size={16} strokeWidth={2} />
+                    <span>Reconciliation against your source data</span>
+                  </li>
                 </ul>
               </div>
-            ))}
-          </div>
-        </Section>
-
-        {/* Engagement tiers */}
-        <Section
-          id="tiers-title"
-          title={
-            <>
-              Choose your <strong style={{ color: "var(--blue)" }}>engagement</strong>
-            </>
-          }
-          intro="Enterprise pricing is built around the level of delivery and partnership you need — not a fixed monthly seat count. Confirm scope and price with our team before subscribing."
-        >
-          <ul className={s.tiers}>
-            {TIERS.map((tier) => (
-              <li
-                key={tier.id}
-                className={`${s.tier} ${tier.featured ? s.tierFeatured : ""}`}
-                data-reveal="true"
-              >
-                {tier.badge ? <span className={s.tierBadge}>{tier.badge}</span> : null}
-                <h3 className={s.tierName}>{tier.name}</h3>
-                <div className={s.tierPrice}>
-                  <strong>{tier.price}</strong>
-                </div>
-                <p className={s.tierTagline}>{tier.tagline}</p>
-                <ul className={s.tierFeats}>
-                  {tier.feats.map((f) => (
-                    <li key={f}>
-                      <Check size={16} strokeWidth={2} />
-                      <span>{f}</span>
-                    </li>
-                  ))}
+              <div className={s.infoCard}>
+                <h3>Security & compliance</h3>
+                <p>
+                  Enterprise engagements include access controls, audit logging, and a security
+                  review. Healthcare teams can add the HIPAA-ready Medical Suite and a BAA.
+                </p>
+                <ul className={s.infoCheckList}>
+                  <li>
+                    <Check size={16} strokeWidth={2} />
+                    <span>Role-based access and permissions</span>
+                  </li>
+                  <li>
+                    <Check size={16} strokeWidth={2} />
+                    <span>Audit trails and exportable logs</span>
+                  </li>
+                  <li>
+                    <Check size={16} strokeWidth={2} />
+                    <span>HIPAA-ready Medical Suite with BAA available</span>
+                  </li>
                 </ul>
-                <a href={href("scheduleDemo")} className={s.tierCta}>
-                  <span>Scope this tier</span>
-                  <ArrowRight size={15} />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="lP4odW_pricingNote">
-            Prices in USD. Enterprise engagements are quoted to scope. Messaging, calling, AI usage,
-            and implementation may carry additional charges.
-          </p>
-        </Section>
-
-        {/* How it works */}
-        <Section
-          id="how-title"
-          title={
-            <>
-              How an enterprise <strong style={{ color: "var(--blue)" }}>engagement works</strong>
-            </>
-          }
-          intro="A clear path from first call to ongoing optimization — no surprises in scope or price."
-        >
-          <ol className={s.timeline}>
-            {STEPS.map((step) => (
-              <li key={step.t}>
-                <div className={s.timelineBody}>
-                  <strong>{step.t}</strong>
-                  <p>{step.d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        {/* Migration + Security */}
-        <Section
-          id="migration-security"
-          title={
-            <>
-              Migration &amp; <strong style={{ color: "var(--blue)" }}>security</strong>
-            </>
-          }
-          intro="We move what matters and keep it protected. Healthcare engagements can run on the HIPAA-ready Medical Suite with a Business Associate Agreement."
-        >
-          <div className={s.infoPair}>
-            <div className={s.infoCard} data-reveal="true">
-              <h3>White-glove migration</h3>
-              <p>
-                We migrate contacts, conversation histories, active pipelines, and calendars from
-                your existing stack — with reconciliation so nothing is lost in the move.
-              </p>
-              <ul className={s.infoCheckList}>
-                <li>
-                  <Check size={16} strokeWidth={2} />
-                  <span>Contacts, notes, and histories imported</span>
-                </li>
-                <li>
-                  <Check size={16} strokeWidth={2} />
-                  <span>Active pipelines and open tasks mapped</span>
-                </li>
-                <li>
-                  <Check size={16} strokeWidth={2} />
-                  <span>Reconciliation against your source data</span>
-                </li>
-              </ul>
+              </div>
             </div>
-            <div className={s.infoCard} data-reveal="true">
-              <h3>Security &amp; compliance</h3>
-              <p>
-                Enterprise engagements include access controls, audit logging, and a security
-                review. Healthcare teams can add the HIPAA-ready Medical Suite and a BAA.
-              </p>
-              <ul className={s.infoCheckList}>
-                <li>
-                  <Check size={16} strokeWidth={2} />
-                  <span>Role-based access and permissions</span>
-                </li>
-                <li>
-                  <Check size={16} strokeWidth={2} />
-                  <span>Audit trails and exportable logs</span>
-                </li>
-                <li>
-                  <Check size={16} strokeWidth={2} />
-                  <span>HIPAA-ready Medical Suite with BAA available</span>
-                </li>
-              </ul>
-            </div>
+          </section>
+        </div>
+      </div>
+
+      {/* Closing CTA */}
+      <section className={s.closing} aria-labelledby="closing-title">
+        <div className={s.closingInner}>
+          <h2 id="closing-title" className={s.closingTitle}>
+            Let's scope
+            <strong>your enterprise plan.</strong>
+          </h2>
+          <div className={s.closingActions}>
+            <a href={href("scheduleDemo")} className={s.btnPrimary}>
+              <span>Book a demo</span>
+              <ArrowRight size={16} />
+            </a>
+            <a href={href("pricing")} className={s.btnGhost}>
+              <span>See standard plans</span>
+            </a>
           </div>
-        </Section>
-      </Sheet>
-
-      <ClosingCta
-        title="Let's scope"
-        strong="your enterprise plan."
-        secondary={{ href: href("pricing"), label: "See standard plans" }}
-      />
-    </main>
+        </div>
+      </section>
+    </div>
   );
 }
