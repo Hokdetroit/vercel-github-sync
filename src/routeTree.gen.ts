@@ -32,6 +32,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RealEstateSuiteRouteImport } from './routes/real-estate-suite'
 import { Route as ScheduleDemoRouteImport } from './routes/schedule-demo'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as UnifiedInboxRouteImport } from './routes/unified-inbox'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -148,6 +149,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UnifiedInboxRoute = UnifiedInboxRouteImport.update({
+  id: '/unified-inbox',
+  path: '/unified-inbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/real-estate-suite': typeof RealEstateSuiteRoute
   '/schedule-demo': typeof ScheduleDemoRoute
   '/terms': typeof TermsRoute
+  '/unified-inbox': typeof UnifiedInboxRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -198,6 +205,7 @@ export interface FileRoutesByTo {
   '/real-estate-suite': typeof RealEstateSuiteRoute
   '/schedule-demo': typeof ScheduleDemoRoute
   '/terms': typeof TermsRoute
+  '/unified-inbox': typeof UnifiedInboxRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -224,6 +232,7 @@ export interface FileRoutesById {
   '/real-estate-suite': typeof RealEstateSuiteRoute
   '/schedule-demo': typeof ScheduleDemoRoute
   '/terms': typeof TermsRoute
+  '/unified-inbox': typeof UnifiedInboxRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -251,6 +260,7 @@ export interface FileRouteTypes {
     | '/real-estate-suite'
     | '/schedule-demo'
     | '/terms'
+    | '/unified-inbox'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -276,6 +286,7 @@ export interface FileRouteTypes {
     | '/real-estate-suite'
     | '/schedule-demo'
     | '/terms'
+    | '/unified-inbox'
   id:
     | '__root__'
     | '/'
@@ -301,6 +312,7 @@ export interface FileRouteTypes {
     | '/real-estate-suite'
     | '/schedule-demo'
     | '/terms'
+    | '/unified-inbox'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -327,6 +339,7 @@ export interface RootRouteChildren {
   RealEstateSuiteRoute: typeof RealEstateSuiteRoute
   ScheduleDemoRoute: typeof ScheduleDemoRoute
   TermsRoute: typeof TermsRoute
+  UnifiedInboxRoute: typeof UnifiedInboxRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -492,6 +505,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/unified-inbox': {
+      id: '/unified-inbox'
+      path: '/unified-inbox'
+      fullPath: '/unified-inbox'
+      preLoaderRoute: typeof UnifiedInboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -519,6 +539,7 @@ const rootRouteChildren: RootRouteChildren = {
   RealEstateSuiteRoute: RealEstateSuiteRoute,
   ScheduleDemoRoute: ScheduleDemoRoute,
   TermsRoute: TermsRoute,
+  UnifiedInboxRoute: UnifiedInboxRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

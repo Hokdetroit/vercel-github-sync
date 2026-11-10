@@ -172,6 +172,15 @@ export const routes = {
     status: "built",
     source: "app",
   },
+  unifiedInbox: {
+    path: "/unified-inbox",
+    name: "Unified Inbox",
+    title: "Unified Inbox | Studio Escrow",
+    description:
+      "One inbox for SMS, email, social, webchat and calls — matched to one CRM contact record, with AI triage, routing, workflows and built-in consent controls.",
+    status: "built",
+    source: "app",
+  },
   knowledgeBase: {
     path: "/knowledge-base",
     name: "Knowledge Base",
