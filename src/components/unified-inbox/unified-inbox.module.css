@@ -1,5 +1,12 @@
 /* Unified inbox page styles. Inherits --f-* tokens from .page (features.module.css). */
 
+/* Rotate the whole orbit around the hero text as the page scrolls.
+   --flight goes 0 -> 1 as the hero pins, so the orbit spins ~140deg. */
+.orbitSpin {
+  transform: rotate(calc(var(--flight, 0) * 140deg));
+  transform-origin: 50% 50%;
+}
+
 .stats {
   position: absolute;
   z-index: 3;

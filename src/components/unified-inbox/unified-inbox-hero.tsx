@@ -76,7 +76,7 @@ export function UnifiedInboxHero() {
             {paused ? "Resume depth" : "Pause depth"}
           </button>
         </div>
-        <div className={s.orbit} aria-hidden="true">
+        <div className={`${s.orbit} ${u.orbitSpin}`} aria-hidden="true">
           {orbit.map(([name, slug, category], i) => (
             <div
               key={name}
