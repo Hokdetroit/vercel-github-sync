@@ -1,10 +1,95 @@
 /* Unified inbox page styles. Inherits --f-* tokens from .page (features.module.css). */
 
-/* Rotate the whole orbit around the hero text as the page scrolls.
-   --flight goes 0 -> 1 as the hero pins, so the orbit spins ~140deg. */
-.orbitSpin {
-  transform: rotate(calc(var(--flight, 0) * 140deg));
-  transform-origin: 50% 50%;
+/* Hero stage holds the two scrolling marquees + centered copy. */
+.heroStage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  gap: 0;
+}
+.heroInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 23px;
+  text-align: center;
+  flex: 1;
+  justify-content: center;
+  padding: 40px var(--f-pad);
+}
+.heroInner h1 {
+  font-size: clamp(44px, 5.6vw, 86px);
+  letter-spacing: -0.065em;
+  line-height: 1.03;
+  font-weight: 500;
+}
+.heroInner h1 > span {
+  color: var(--f-blue);
+}
+.heroInner > p {
+  color: var(--f-muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Scrolling marquee bars */
+.marquee {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+  padding: 16px 0;
+  border-top: 1px solid var(--f-line);
+  border-bottom: 1px solid var(--f-line);
+  background: color-mix(in srgb, var(--f-paper) 70%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marqueeTrack {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  animation: uMarquee 38s linear infinite;
+}
+.marqueeReverse .marqueeTrack {
+  animation-direction: reverse;
+}
+.marqueeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border: 1px solid var(--f-line);
+  border-radius: 99px;
+  background: var(--f-paper);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--f-ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.marqueeChip img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+@keyframes uMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation: none;
+  }
 }
 
 .stats {
