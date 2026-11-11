@@ -364,137 +364,141 @@ function PageComponent() {
       </PageHero>
 
       <Sheet>
-        {/* Popular articles */}
-        {!query && !activeCategory && (
-          <section className={styles.kbPopular} aria-labelledby="popular-title">
-            <div className={styles.kbSectionHead}>
-              <h2 id="popular-title" className="ma3IoW_h3">
-                Popular articles
-              </h2>
-              <p className="ma3IoW_bodyM ma3IoW_grey">The guides teams come back to most.</p>
-            </div>
-            <ul className={styles.kbPopularList}>
-              {popularArticles.map((article) => (
-                <li key={article.id} data-reveal="true">
-                  <a href="#article" className={styles.kbArticleCard}>
-                    <span className={styles.kbArticleCat}>{categoryName(article.category)}</span>
-                    <span className={styles.kbArticleTitle}>{article.title}</span>
-                    <span className={styles.kbArticleMeta}>{article.readTime} read</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {/* Browse by category */}
-        <section className={styles.kbCategories} aria-labelledby="categories-title">
-          <div className={styles.kbSectionHead}>
-            <h2 id="categories-title" className="ma3IoW_h3">
-              {activeCategory ? categoryName(activeCategory) : "Browse by category"}
-            </h2>
-            <p className="ma3IoW_bodyM ma3IoW_grey">
-              {activeCategory
-                ? "Articles in this category."
-                : "Pick a topic to see the guides inside."}
-            </p>
-            {activeCategory && (
-              <button
-                type="button"
-                className={styles.textButton}
-                onClick={() => setActiveCategory(null)}
-              >
-                ← All categories
-              </button>
-            )}
-          </div>
-
-          {!activeCategory ? (
-            <ul className={styles.kbCategoryGrid}>
-              {CATEGORIES.map((cat, i) => (
-                <li key={cat.id} data-reveal="true">
-                  <button
-                    type="button"
-                    className={styles.kbCategoryCard}
-                    style={{ "--i": i } as React.CSSProperties}
-                    onClick={() => setActiveCategory(cat.id)}
-                  >
-                    <span className={styles.kbCategoryIcon}>{ICONS[cat.icon]}</span>
-                    <span className={styles.kbCategoryTitle}>{cat.title}</span>
-                    <span className={styles.kbCategoryDesc}>{cat.description}</span>
-                    <span className={styles.kbCategoryCount}>{cat.count} articles</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <ul className={styles.kbArticleList}>
-              {filteredArticles.length === 0 ? (
-                <li className={styles.kbEmpty}>
-                  No articles found in this category yet. Check back soon.
-                </li>
-              ) : (
-                filteredArticles.map((article) => (
+        <div className={styles.kbInner}>
+          {/* Popular articles */}
+          {!query && !activeCategory && (
+            <section className={styles.kbPopular} aria-labelledby="popular-title">
+              <div className={styles.kbSectionHead}>
+                <h2 id="popular-title" className="ma3IoW_h3">
+                  Popular articles
+                </h2>
+                <p className="ma3IoW_bodyM ma3IoW_grey">The guides teams come back to most.</p>
+              </div>
+              <ul className={styles.kbPopularList}>
+                {popularArticles.map((article) => (
                   <li key={article.id} data-reveal="true">
-                    <a href="#article" className={styles.kbArticleRow}>
-                      <span className={styles.kbArticleRowTitle}>{article.title}</span>
-                      <span className={styles.kbArticleRowExcerpt}>{article.excerpt}</span>
-                      <span className={styles.kbArticleRowMeta}>{article.readTime} read</span>
-                    </a>
-                  </li>
-                ))
-              )}
-            </ul>
-          )}
-        </section>
-
-        {/* Search results */}
-        {(query || activeCategory) && (
-          <section className={styles.kbSearchResults} aria-labelledby="results-title">
-            <div className={styles.kbSectionHead}>
-              <h2 id="results-title" className="ma3IoW_h3">
-                {query ? "Search results" : "All articles"}
-              </h2>
-            </div>
-            <ul className={styles.kbArticleList}>
-              {filteredArticles.length === 0 ? (
-                <li className={styles.kbEmpty}>
-                  No articles match "{query}". Try a different search term.
-                </li>
-              ) : (
-                filteredArticles.map((article) => (
-                  <li key={article.id} data-reveal="true">
-                    <a href="#article" className={styles.kbArticleRow}>
+                    <a href="#article" className={styles.kbArticleCard}>
                       <span className={styles.kbArticleCat}>{categoryName(article.category)}</span>
-                      <span className={styles.kbArticleRowTitle}>{article.title}</span>
-                      <span className={styles.kbArticleRowExcerpt}>{article.excerpt}</span>
-                      <span className={styles.kbArticleRowMeta}>{article.readTime} read</span>
+                      <span className={styles.kbArticleTitle}>{article.title}</span>
+                      <span className={styles.kbArticleMeta}>{article.readTime} read</span>
                     </a>
                   </li>
-                ))
-              )}
-            </ul>
-          </section>
-        )}
+                ))}
+              </ul>
+            </section>
+          )}
 
-        {/* Support CTA */}
-        <section className={styles.kbSupport} aria-labelledby="support-title">
-          <div className={styles.kbSupportCard} data-reveal="true">
-            <h2 id="support-title" className="ma3IoW_h3">
-              Still need a hand?
-            </h2>
-            <p className="ma3IoW_bodyM ma3IoW_grey">
-              Our team can help with anything not covered here yet — from setup to advanced
-              workflows and the Medical Suite.
-            </p>
-            <div className={styles.kbSupportActions}>
-              <LinkButton href={href("contact")}>Contact support</LinkButton>
-              <LinkButton href={href("scheduleDemo")} variant="ghost">
-                Book a demo
-              </LinkButton>
+          {/* Browse by category */}
+          <section className={styles.kbCategories} aria-labelledby="categories-title">
+            <div className={styles.kbSectionHead}>
+              <h2 id="categories-title" className="ma3IoW_h3">
+                {activeCategory ? categoryName(activeCategory) : "Browse by category"}
+              </h2>
+              <p className="ma3IoW_bodyM ma3IoW_grey">
+                {activeCategory
+                  ? "Articles in this category."
+                  : "Pick a topic to see the guides inside."}
+              </p>
+              {activeCategory && (
+                <button
+                  type="button"
+                  className={styles.textButton}
+                  onClick={() => setActiveCategory(null)}
+                >
+                  ← All categories
+                </button>
+              )}
             </div>
-          </div>
-        </section>
+
+            {!activeCategory ? (
+              <ul className={styles.kbCategoryGrid}>
+                {CATEGORIES.map((cat, i) => (
+                  <li key={cat.id} data-reveal="true">
+                    <button
+                      type="button"
+                      className={styles.kbCategoryCard}
+                      style={{ "--i": i } as React.CSSProperties}
+                      onClick={() => setActiveCategory(cat.id)}
+                    >
+                      <span className={styles.kbCategoryIcon}>{ICONS[cat.icon]}</span>
+                      <span className={styles.kbCategoryTitle}>{cat.title}</span>
+                      <span className={styles.kbCategoryDesc}>{cat.description}</span>
+                      <span className={styles.kbCategoryCount}>{cat.count} articles</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul className={styles.kbArticleList}>
+                {filteredArticles.length === 0 ? (
+                  <li className={styles.kbEmpty}>
+                    No articles found in this category yet. Check back soon.
+                  </li>
+                ) : (
+                  filteredArticles.map((article) => (
+                    <li key={article.id} data-reveal="true">
+                      <a href="#article" className={styles.kbArticleRow}>
+                        <span className={styles.kbArticleRowTitle}>{article.title}</span>
+                        <span className={styles.kbArticleRowExcerpt}>{article.excerpt}</span>
+                        <span className={styles.kbArticleRowMeta}>{article.readTime} read</span>
+                      </a>
+                    </li>
+                  ))
+                )}
+              </ul>
+            )}
+          </section>
+
+          {/* Search results */}
+          {(query || activeCategory) && (
+            <section className={styles.kbSearchResults} aria-labelledby="results-title">
+              <div className={styles.kbSectionHead}>
+                <h2 id="results-title" className="ma3IoW_h3">
+                  {query ? "Search results" : "All articles"}
+                </h2>
+              </div>
+              <ul className={styles.kbArticleList}>
+                {filteredArticles.length === 0 ? (
+                  <li className={styles.kbEmpty}>
+                    No articles match "{query}". Try a different search term.
+                  </li>
+                ) : (
+                  filteredArticles.map((article) => (
+                    <li key={article.id} data-reveal="true">
+                      <a href="#article" className={styles.kbArticleRow}>
+                        <span className={styles.kbArticleCat}>
+                          {categoryName(article.category)}
+                        </span>
+                        <span className={styles.kbArticleRowTitle}>{article.title}</span>
+                        <span className={styles.kbArticleRowExcerpt}>{article.excerpt}</span>
+                        <span className={styles.kbArticleRowMeta}>{article.readTime} read</span>
+                      </a>
+                    </li>
+                  ))
+                )}
+              </ul>
+            </section>
+          )}
+
+          {/* Support CTA */}
+          <section className={styles.kbSupport} aria-labelledby="support-title">
+            <div className={styles.kbSupportCard} data-reveal="true">
+              <h2 id="support-title" className="ma3IoW_h3">
+                Still need a hand?
+              </h2>
+              <p className="ma3IoW_bodyM ma3IoW_grey">
+                Our team can help with anything not covered here yet — from setup to advanced
+                workflows and the Medical Suite.
+              </p>
+              <div className={styles.kbSupportActions}>
+                <LinkButton href={href("contact")}>Contact support</LinkButton>
+                <LinkButton href={href("scheduleDemo")} variant="ghost">
+                  Book a demo
+                </LinkButton>
+              </div>
+            </div>
+          </section>
+        </div>
       </Sheet>
 
       <ClosingCta

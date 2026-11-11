@@ -88,6 +88,12 @@
   padding-block: 16px 48px;
 }
 
+@media (min-width: 768px) {
+  .sheetBody {
+    padding-block: 24px 64px;
+  }
+}
+
 ul.grid3 {
   list-style: none;
 }
@@ -680,8 +686,17 @@ select.input {
 
 /* ── Knowledge Base ─────────────────────────────────────────── */
 
+.kbInner {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
 .kbPopular {
-  padding-block: 32px 48px;
+  padding-block: 24px 48px;
   border-bottom: 1px solid var(--line);
 }
 
