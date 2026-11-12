@@ -251,6 +251,15 @@ export const routes = {
     status: "built",
     source: "app",
   },
+  agenciesConsultants: {
+    path: "/agencies-consultants",
+    name: "Agencies & Consultants",
+    title: "Agencies & Consultants | Scale Your Expertise | Studio Escrow",
+    description:
+      "Automate lead generation, sell high-ticket courses, and manage your consulting pipeline all from one powerful platform. Calculate your churn reduction savings.",
+    status: "built",
+    source: "app",
+  },
 } as const satisfies Record<string, SiteRoute>;
 
 export type RouteId = keyof typeof routes;

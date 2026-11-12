@@ -1,18 +1,27 @@
+import type { ReactNode } from "react";
 import { href } from "@/lib/routes";
 import { suites, type SuiteKind } from "./content";
 import { SuiteJourney } from "./suite-journey";
 import { MedicalEcosystem } from "./medical-ecosystem";
 import s from "./suites.module.css";
 
-export function SuitePage({ kind }: { kind: SuiteKind }) {
+export function SuitePage({ kind, extra }: { kind: SuiteKind; extra?: ReactNode }) {
   const data = suites[kind];
   return (
     <main id="main" className={`${s.page} font-sans`}>
       <section className={s.hero} aria-labelledby="suite-title">
         <div className={s.heroTop}>
           <span>Studio Escrow / Industry suites</span>
-          <a href={kind === "medical" ? "/mortgage-suite" : "/medical-suite"}>
-            Explore {kind === "medical" ? "Mortgage" : "Medical"} Suite{" "}
+          <a
+            href={
+              kind === "medical"
+                ? "/mortgage-suite"
+                : kind === "mortgage"
+                  ? "/medical-suite"
+                  : "/pricing"
+            }
+          >
+            Explore {kind === "medical" ? "Mortgage" : kind === "mortgage" ? "Medical" : "Pricing"}{" "}
             <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -106,6 +115,7 @@ export function SuitePage({ kind }: { kind: SuiteKind }) {
           </div>
         </section>
       )}
+      {extra}
       <section className={s.band}>
         <p className={s.eyebrow}>Done for you. Not left to you.</p>
         <h2>{data.bandTitle}</h2>

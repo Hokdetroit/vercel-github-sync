@@ -191,5 +191,101 @@ export const suites = {
       ],
     ],
   },
+  agencies: {
+    name: "Agencies",
+    eyebrow: "For agencies, consultants & coaches",
+    tagline: "Scale your expertise. Not your workload.",
+    intro:
+      "Run lead generation, high-ticket funnels, courses, and client retention from one connected platform. Stop stitching together Kajabi, Calendly, ClickFunnels and a dozen DM inboxes — and keep more of the clients you win.",
+    image: "/mortgage-suite/intro.png",
+    imageAlt: "A connected pipeline of consulting clients, courses and billing",
+    audience: ["Marketing agencies", "Consultants", "Coaches", "Course creators"],
+    heading: "One system to acquire, deliver and retain.",
+    description:
+      "Attract qualified leads with application funnels, sell high-ticket offers and courses, automate booking and billing, and keep clients engaged with a dedicated portal and automated follow-up — all wired to one CRM record per client.",
+    features: [
+      [
+        "High-ticket application funnels",
+        "Build VSL and application pages that qualify leads before they reach your calendar. No more unqualified discovery calls.",
+      ],
+      [
+        "Courses & memberships",
+        "Host video courses, communities and memberships directly on the platform. Replace Kajabi and Teachable with one connected home.",
+      ],
+      [
+        "Automated booking",
+        "Replace Calendly. Let prospects book straight into your calendar with automated SMS reminders that cut no-shows.",
+      ],
+      [
+        "Unified inbox",
+        "Manage Instagram DMs, Facebook messages and email from one place — perfect for DM-me-the-word INFO strategies.",
+      ],
+      [
+        "Email & SMS nurture",
+        "Automatically nurture leads who didn't buy with long-term drip campaigns that maximize conversion over time.",
+      ],
+      [
+        "Automated billing",
+        "Set up recurring subscriptions for masterminds and coaching, send invoices and collect payments automatically with Stripe.",
+      ],
+    ],
+    journeyTitle: "From a cold lead to a retained client.",
+    steps: [
+      [
+        "Capture qualified leads",
+        "Application funnels and social CTAs filter in serious buyers.",
+        "Every lead has a home",
+        "Route applications into your consulting pipeline with source, answers and conversation history attached from the start.",
+      ],
+      [
+        "Book the discovery call",
+        "Automated calendar booking replaces Calendly, with reminders that cut no-shows.",
+        "Make the next step easy",
+        "Let prospects self-book into your calendar. SMS and email reminders reduce no-shows so you show up to prepared, qualified calls.",
+      ],
+      [
+        "Deliver and nurture",
+        "Courses, portals and automated follow-up keep clients progressing.",
+        "Consistency without the chasing",
+        "Host your course and community on-platform. Trigger onboarding sequences, check-ins and milestone follow-ups tied to each client record.",
+      ],
+      [
+        "Retain and expand",
+        "Billing, reviews and referral workflows protect recurring revenue.",
+        "The sale is not the end",
+        "Automate recurring billing, request reviews at the right moment and run referral outreach to past clients — all from one CRM record.",
+      ],
+    ],
+    connectionTitle: "Your channels and tools. One connected view.",
+    connectionBody:
+      "Start with the tools you already use. We scope your funnels, pipelines and handoffs around your team, then connect the channels that drive acquisition and retention.",
+    connections: [
+      "Application & VSL funnels",
+      "Course & membership hosting",
+      "Calendar booking & reminders",
+      "Stripe subscriptions",
+      "Email & SMS nurture",
+      "Unified social inbox",
+    ],
+    connectionLink: "/integrations",
+    connectionLabel: "Explore all integrations",
+    bandTitle: "Not another stack to manage. A system built around you.",
+    bandBody:
+      "The Agencies Suite pairs the platform with a done-for-you buildout. Map your funnels, tailor your pipeline, and launch nurture and retention workflows with a team that handles the implementation.",
+    faqs: [
+      [
+        "Do I still need Kajabi, Calendly and ClickFunnels?",
+        "Studio Escrow consolidates course hosting, calendar booking and funnel building into one platform. Most consultants replace 3–5 tools, though you can keep any tool you prefer and connect it.",
+      ],
+      [
+        "Can I sell high-ticket offers?",
+        "Yes. Build application funnels and VSL pages that qualify leads, then route serious buyers to a discovery call — all tracked in one CRM pipeline.",
+      ],
+      [
+        "Who handles the setup?",
+        "Our implementation team scopes your funnels, pipelines and automation, then builds them for you. You start with a working system, not a blank dashboard.",
+      ],
+    ],
+  },
 } as const;
 export type SuiteKind = keyof typeof suites;
