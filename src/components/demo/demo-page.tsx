@@ -139,7 +139,7 @@ export function DemoPage() {
           <a href={href("mortgageSuite")}>Mortgage</a>
           <a href={href("realEstateSuite")}>Real estate</a>
           <a href={href("doItForYou")}>Home services</a>
-          <a href={href("agenciesConsultants")}>Agencies</a>
+          <a href="/agencies-consultants">Agencies</a>
           <a href={href("features")}>E-commerce</a>
         </div>
       </section>
