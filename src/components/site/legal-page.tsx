@@ -190,14 +190,6 @@ export function LegalPage({ routeId }: { routeId: Extract<RouteId, "privacy" | "
             </div>
           </div>
         </div>
-        <div className={s.audience}>
-          {sections.map((sec) => (
-            <a key={sec.id} href={`#${sec.id}`}>
-              {sec.title.replace(/^\d+\.\s*/, "")}
-            </a>
-          ))}
-        </div>
-      </section>
 
       <nav className={s.sectionNav} aria-label="Legal sections">
         {sections.map((sec) => (
