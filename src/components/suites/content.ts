@@ -13,28 +13,40 @@ export const suites = {
       "Attract patients through ads, search and social. Help them book with fast responses and simple scheduling. Connect appointment activity to follow-up, reviews and recall. Your team gets the full picture, while patients get a consistent experience from first click to next visit.",
     features: [
       [
-        "Patient CRM",
-        "Keep patient relationships, referral sources and custom practice pipelines in one place. HIPAA-ready configurations and a BAA support your compliance requirements.",
+        "HIPAA-Compliant Patient CRM",
+        "Secure patient management with BAA, custom medical pipelines, and encrypted PHI storage. Keep referral sources and patient charts together in one place.",
       ],
       [
-        "AI receptionist",
-        "Support after-hours inquiries, answer routine questions and help patients book appointments, with handoffs to your team.",
+        "24/7 AI Receptionist",
+        "Round-the-clock call answering, patient qualification, and real-time appointment booking without missed calls or front-desk burnout.",
       ],
       [
-        "Smart scheduling",
-        "Connect multi-provider calendars with appointment confirmations, reminders and no-show recovery workflows.",
+        "Smart Scheduling & Calendars",
+        "Multi-provider and multi-room calendar routing, automated confirmations, SMS reminders, and no-show recovery sequences.",
       ],
       [
-        "Digital intake",
-        "Collect intake information through configured forms and route it into your patient workflow before the visit.",
+        "Custom Patient Portals",
+        "Whitelabel branded patient web app for pre-visit intake questionnaires, treatment plan tracking, consent forms, and secure co-pay checkout.",
       ],
       [
-        "Recall & reactivation",
-        "Follow up after consultations, reconnect with inactive patients and coordinate the next appointment.",
+        "Patient Record Management",
+        "Unified 360° patient timelines consolidating calls, SMS, clinical notes, before/after photography, consent documents, and appointment history.",
       ],
       [
-        "Reviews & referrals",
-        "Send post-visit review requests and track physician referrals, patient sources and acquisition performance.",
+        "At-Home Blood Test Integration",
+        "Seamless biomarker kit drop-shipping with partner diagnostic networks. CLIA-certified lab results sync directly into patient records and trigger doctor review calls.",
+      ],
+      [
+        "Digital Intake & Consent Forms",
+        "HIPAA-compliant online intake forms and digital signatures that feed directly into your patient CRM and clinical pipelines.",
+      ],
+      [
+        "Recall, Reactivation & Retention",
+        "Automated recall sequences for aesthetics, hormone refills, and annual wellness checks to boost recurring patient lifetime value.",
+      ],
+      [
+        "Automated Review Generation",
+        "Post-visit review requests via SMS and email to steadily grow your 5-star Google rating and local organic search dominance.",
       ],
     ],
     journeyTitle: "From first hello to ongoing care.",
@@ -82,16 +94,28 @@ export const suites = {
       "House of Karma supports setup, configuration and ongoing optimization, from patient pipelines to receptionist workflows. We start with how your practice actually works, then connect the pieces around it.",
     faqs: [
       [
-        "Does this replace our EMR?",
-        "The Medical Suite is designed to work alongside your clinical software, connecting patient engagement, scheduling and follow-up. Available sync fields and workflows vary by vendor and implementation.",
+        "How do Custom Patient Portals work?",
+        "Your clinic receives a whitelabel, mobile-ready web portal hosted on your custom domain (e.g. portal.yourclinic.com). Patients can log in passwordlessly with biometric or magic links to fill intake forms, view upcoming appointments, view care instructions, check lab results, and pay invoices.",
       ],
       [
-        "How is HIPAA handled?",
-        "HIPAA-ready configuration and a Business Associate Agreement are available. Compliance also depends on your selected vendors, access controls, communication channels and operating practices. Confirm the scope with our team before sending protected health information.",
+        "Can Studio Escrow act as our primary HIPAA-compliant EMR?",
+        "Yes. Studio Escrow provides full patient record management, digital charts, intake document vaults, appointment tracking, and clinical communication covered by an executed Business Associate Agreement (BAA). We can also operate alongside legacy EMRs (such as DrChrono, Nextech, ModMed, or Aesthetic Record) with bi-directional sync.",
       ],
       [
-        "Who handles the setup?",
-        "The Medical Suite includes a managed implementation approach with House of Karma as system engineers. The team scopes your integrations, configures workflows and supports ongoing optimization.",
+        "How does the At-Home Blood Test integration work with your partner?",
+        "When a patient purchases a diagnostics panel or is prescribed a blood test during a consultation, Studio Escrow automatically generates a lab requisition and notifies our accredited diagnostic partner. A sample collection kit (finger-prick or self-draw) is mailed directly to the patient's home. Once the CLIA-certified laboratory finishes analysis, biomarker data is automatically pushed into the patient's chart, and an automated SMS invites the patient to schedule their physician review call.",
+      ],
+      [
+        "Does this replace our existing EMR or practice management system?",
+        "It can either replace legacy tools or work alongside them. We integrate with 35+ healthcare EMR, booking, financing, and marketing platforms, so you can preserve the software your physicians already know while modernizing patient acquisition and engagement.",
+      ],
+      [
+        "How is HIPAA compliance handled?",
+        "HIPAA-ready configuration and a fully executed Business Associate Agreement (BAA) are included with every Medical Suite account. All patient health information (PHI) is encrypted at rest (AES-256) and in transit (TLS 1.3), access is gated with role-based permissions, and audit logging tracks all activity.",
+      ],
+      [
+        "Who handles the setup and implementation?",
+        "Every Medical Suite deployment is managed by House of Karma (HOK) as your designated system engineers. HOK scopes your clinical pipelines, AI receptionist training, forms, and EMR integrations, then provides ongoing optimization.",
       ],
     ],
   },

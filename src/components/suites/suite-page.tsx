@@ -3,6 +3,7 @@ import { href } from "@/lib/routes";
 import { suites, type SuiteKind } from "./content";
 import { SuiteJourney } from "./suite-journey";
 import { MedicalEcosystem } from "./medical-ecosystem";
+import { MedicalAdvancedFeatures } from "./medical-advanced";
 import s from "./suites.module.css";
 
 export function SuitePage({ kind, extra }: { kind: SuiteKind; extra?: ReactNode }) {
@@ -93,6 +94,7 @@ export function SuitePage({ kind, extra }: { kind: SuiteKind; extra?: ReactNode 
         </div>
       </section>
       <SuiteJourney kind={kind} />
+      {kind === "medical" && <MedicalAdvancedFeatures />}
       {kind === "medical" ? (
         <MedicalEcosystem />
       ) : (
