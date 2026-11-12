@@ -1,0 +1,530 @@
+.page {
+  --pad: clamp(24px, 6vw, 100px);
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --tint: color-mix(in srgb, var(--blue) 12%, var(--paper));
+  --accent-tint: #ecfdf5;
+  --accent-green: #059669;
+  --accent-green-border: rgba(16, 185, 129, 0.2);
+  font-family: Manrope, sans-serif;
+  color: var(--ink);
+  background: var(--soft);
+  min-height: 100vh;
+}
+
+.page * {
+  box-sizing: border-box;
+}
+
+/* ── Hero Section ────────────────────────────────────────── */
+.hero {
+  position: relative;
+  padding: 130px var(--pad) 48px;
+  text-align: center;
+  background: linear-gradient(
+    var(--blue),
+    color-mix(in srgb, var(--blue) 30%, var(--soft)) 65%,
+    var(--soft)
+  );
+  overflow: hidden;
+}
+
+.heroDiagonalGrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 40px,
+    rgba(0, 0, 0, 0.02) 40px,
+    rgba(0, 0, 0, 0.02) 41px
+  );
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink);
+  opacity: 0.7;
+  margin-bottom: 24px;
+}
+
+.breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.7;
+  margin-bottom: 16px;
+}
+
+.eyebrowLine {
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.heroTitle {
+  font-size: clamp(38px, 5.5vw, 68px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  margin: 0 auto 20px;
+  max-width: 860px;
+  color: var(--ink);
+}
+
+.heroTitle em {
+  font-style: italic;
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+.heroDesc {
+  font-size: clamp(16px, 1.8vw, 18px);
+  line-height: 1.7;
+  max-width: 680px;
+  margin: 0 auto;
+  opacity: 0.8;
+  color: var(--ink);
+}
+
+/* ── Trusted Logo Marquee ────────────────────────────────── */
+.marqueeSection {
+  padding: 32px var(--pad) 48px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  text-align: center;
+}
+
+.marqueeLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.6;
+  margin-bottom: 24px;
+}
+
+.marqueeWrapper {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  gap: 48px;
+  align-items: center;
+  animation: scrollLogos 45s linear infinite;
+}
+
+.marqueeWrapper:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.marqueeItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 48px;
+}
+
+.marqueeItem img {
+  max-height: 40px;
+  max-width: 140px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.45;
+  transition:
+    filter 0.3s,
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.marqueeItem:hover img {
+  filter: grayscale(0);
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+@keyframes scrollLogos {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Comparison Table Card ───────────────────────────────── */
+.tableSection {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 64px 20px 100px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(24px, 4vw, 48px);
+  box-shadow: 0 20px 60px -20px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+/* Pills */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 48px;
+}
+
+.pillBtn {
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pillBtn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.pillBtn[data-active="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+/* Grid Table */
+.gridHeader {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 12px;
+}
+
+.competitorHead,
+.escrowHead {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.headName {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.headPrice {
+  font-size: 13.5px;
+  opacity: 0.65;
+}
+
+.escrowHead {
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-green-border);
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  padding: 18px 12px 14px;
+  margin-bottom: -21px;
+}
+
+.escrowHead .headName {
+  color: var(--accent-green);
+  font-weight: 700;
+}
+
+.escrowHead .headPrice {
+  color: var(--accent-green);
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+.rowList {
+  display: flex;
+  flex-direction: column;
+}
+
+.rowItem {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  align-items: center;
+  padding: 14px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  transition: background 0.15s ease;
+  border-radius: 8px;
+}
+
+.rowItem:hover {
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+}
+
+.featureName {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.iconCell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.escrowCell {
+  background: var(--accent-tint);
+  border-left: 1px solid var(--accent-green-border);
+  border-right: 1px solid var(--accent-green-border);
+  padding-top: 14px;
+  padding-bottom: 14px;
+  margin-top: -14px;
+  margin-bottom: -14px;
+}
+
+.checkGreen {
+  color: var(--accent-green);
+  filter: drop-shadow(0 0 6px rgba(5, 150, 105, 0.4));
+}
+
+.checkCompetitor {
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+.xRed {
+  color: #ef4444;
+  filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.3));
+}
+
+/* Total Cost Footer */
+.gridFooter {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 20px;
+}
+
+.competitorCost,
+.escrowCost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.costLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.competitorCostValue {
+  font-size: 24px;
+  font-weight: 600;
+  text-decoration: line-through;
+  opacity: 0.55;
+  color: #dc2626;
+}
+
+.escrowCost {
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-green-border);
+  border-top: none;
+  border-radius: 0 0 16px 16px;
+  padding: 16px 12px 24px;
+  margin-top: -21px;
+}
+
+.escrowCost .costLabel {
+  color: var(--accent-green);
+  opacity: 0.8;
+}
+
+.escrowCostValue {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-green);
+  line-height: 1.1;
+}
+
+.escrowCostNote {
+  font-size: 11px;
+  color: var(--accent-green);
+  opacity: 0.75;
+  max-width: 180px;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+/* Bottom CTA inside card */
+.ctaWrap {
+  margin-top: 56px;
+  text-align: center;
+}
+
+.startBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 16px 36px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.startBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+/* ── Closing CTA banner ──────────────────────────────────── */
+.bottomCta {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 90px var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.bottomCta h2 {
+  font-size: clamp(34px, 4.5vw, 60px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.bottomCta p {
+  max-width: 640px;
+  opacity: 0.8;
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.bottomCtaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.demoBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 26px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.demoBtn:hover {
+  transform: translateY(-2px);
+}
+
+.pricingBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 110px;
+  }
+  .card {
+    padding: 20px 14px;
+  }
+  .gridHeader {
+    grid-template-columns: 1.2fr 0.9fr 1.1fr;
+  }
+  .rowItem {
+    grid-template-columns: 1.2fr 0.9fr 1.1fr;
+    padding: 12px 6px;
+  }
+  .gridFooter {
+    grid-template-columns: 1.2fr 0.9fr 1.1fr;
+  }
+  .featureName {
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+  .headName {
+    font-size: 16px;
+  }
+  .headPrice {
+    font-size: 11px;
+  }
+  .competitorCostValue {
+    font-size: 18px;
+  }
+  .escrowCostValue {
+    font-size: 20px;
+  }
+  .escrowCostNote {
+    font-size: 9.5px;
+  }
+  .pillBtn {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+}
