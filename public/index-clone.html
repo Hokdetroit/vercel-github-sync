@@ -788,10 +788,12 @@
      section scroll script. Positioned behind the content, low opacity so
      they read as ambiance, not a hero image. */
   .brands-section { position: relative; }
+  .brands-section .bg_brands { position: relative; }
   .brands-section .brands-content { position: relative; z-index: 2; }
   .brands-section .brand-bg {
     position: absolute !important;
-    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
     width: 100% !important;
     height: 100% !important;
     z-index: 0 !important;
@@ -799,16 +801,12 @@
     pointer-events: none;
     object-fit: cover;
     object-position: center;
-    filter: saturate(0.7) brightness(0.6);
-    mix-blend-mode: screen;
-    transition: opacity 0.5s ease;
+    filter: saturate(0.65) brightness(0.85);
+    border-radius: 40px;
+    transition: opacity 0.45s ease;
   }
   /* The first bg is shown on load */
-  .brands-section .brand-bg:first-child { opacity: 0.22; }
-
-  @media (max-width: 991px) {
-    .brands-section .brand-bg { display: none !important; }
-  }
+  .brands-section .brand-bg:first-child { opacity: 0.18; }
 </style>
 
 <script>
@@ -921,11 +919,11 @@
           currentContent = index;
 
           // Animate .brand-bg elements — crossfade the subtle category
-          // ambiance images (0.22 opacity, screen blend). Not a hero.
+          // ambiance images (0.18 opacity). Not a hero.
           contents.forEach((content, i) => {
             gsap.to(content, {
-              opacity: i === index ? 0.22 : 0,
-              duration: 0.4,
+              opacity: i === index ? 0.18 : 0,
+              duration: 0.45,
               overwrite: true,
             });
           });
