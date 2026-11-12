@@ -758,6 +758,82 @@
 .faq summary {
   font-size: 18px;
 }
+/* ── Demo form ─────────────────────────────────────────────────── */
+.demoFieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.demoField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.demoLabel {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.demoOptional {
+  opacity: 0.6;
+  font-weight: 400;
+}
+.demoInput {
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 13px 16px;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.2s;
+}
+.demoInput:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+textarea.demoInput {
+  resize: vertical;
+  min-height: 96px;
+}
+.demoFieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.demoCheckGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.demoCheck {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--soft);
+  cursor: pointer;
+  transition: border-color 0.2s;
+  font-size: 15px;
+}
+.demoCheck:hover {
+  border-color: var(--ink);
+}
+.demoCheck input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+  flex-shrink: 0;
+}
+.demoCheck:last-child {
+  grid-column: span 3;
+}
 @keyframes partnerScroll {
   from {
     transform: translateX(0);
@@ -1036,6 +1112,15 @@
   }
   .note {
     font-size: 14px;
+  }
+  .demoFieldRow {
+    grid-template-columns: 1fr;
+  }
+  .demoCheckGrid {
+    grid-template-columns: 1fr;
+  }
+  .demoCheck:last-child {
+    grid-column: span 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
