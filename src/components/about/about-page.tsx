@@ -37,16 +37,6 @@ export function AboutPage() {
               </a>
             </div>
           </div>
-          <div className={s.heroImage}>
-            <img
-              src="/mortgage-suite/intro.png"
-              alt="A transparent glass house with blue reflections"
-              width={1024}
-              height={768}
-              sizes="(max-width: 760px) 100vw, 45vw"
-            />
-            <span>One record. One platform.</span>
-          </div>
         </div>
         <div className={s.audience}>
           <a href={href("realEstateSuite")}>Real estate</a>

@@ -1,222 +1,222 @@
 [
   {
-    "name": "Partner 1",
-    "logo": "/mortgage-suite/logos/00.png",
+    "name": "Professional Home Buyers",
+    "logo": "/assets/integrations/zillow.svg",
     "partner": true
   },
   {
-    "name": "Partner 2",
-    "logo": "/mortgage-suite/logos/01.png",
+    "name": "Ocean City Buys",
+    "logo": "/assets/integrations/instagram.svg",
     "partner": true
   },
   {
-    "name": "Partner 3",
-    "logo": "/mortgage-suite/logos/02.png",
+    "name": "Want To Sell Now",
+    "logo": "/assets/integrations/facebook.svg",
     "partner": true
   },
   {
-    "name": "Partner 4",
-    "logo": "/mortgage-suite/logos/03.png",
+    "name": "Tarek Buys Houses",
+    "logo": "/assets/integrations/google.svg",
     "partner": true
   },
   {
-    "name": "Partner 5",
-    "logo": "/mortgage-suite/logos/04.png",
+    "name": "7Figure Wholesaling Cartel",
+    "logo": "/assets/integrations/linkedin.svg",
     "partner": true
   },
   {
-    "name": "Partner 6",
-    "logo": "/mortgage-suite/logos/05.png",
+    "name": "Elevation Construction",
+    "logo": "/assets/integrations/quickbooks.svg",
     "partner": true
   },
   {
-    "name": "Partner 7",
-    "logo": "/mortgage-suite/logos/06.png",
+    "name": "eXp Realty",
+    "logo": "/assets/integrations/zillow.svg",
     "partner": true
   },
   {
-    "name": "Partner 8",
-    "logo": "/mortgage-suite/logos/07.png",
+    "name": "Motivated Leads",
+    "logo": "/assets/integrations/google-ads.svg",
     "partner": true
   },
   {
-    "name": "Partner 9",
-    "logo": "/mortgage-suite/logos/08.png",
+    "name": "SEO meets REI",
+    "logo": "/assets/integrations/semrush.svg",
     "partner": true
   },
   {
-    "name": "Partner 10",
-    "logo": "/mortgage-suite/logos/09.png",
+    "name": "SimplySold",
+    "logo": "/assets/integrations/shopify.svg",
     "partner": true
   },
   {
-    "name": "Partner 11",
-    "logo": "/mortgage-suite/logos/10.png",
+    "name": "Want To Sell Now",
+    "logo": "/assets/integrations/mailchimp.svg",
     "partner": true
   },
   {
     "name": "Stripe",
-    "logo": "/mortgage-suite/logos/11.webp",
+    "logo": "/assets/integrations/stripe.svg",
     "partner": false
   },
   {
     "name": "Zapier",
-    "logo": "/mortgage-suite/logos/12.svg",
+    "logo": "/assets/integrations/zapier.svg",
     "partner": false
   },
   {
     "name": "Instagram",
-    "logo": "/mortgage-suite/logos/13.webp",
+    "logo": "/assets/integrations/instagram.svg",
     "partner": false
   },
   {
     "name": "Google",
-    "logo": "/mortgage-suite/logos/14.webp",
+    "logo": "/assets/integrations/google.svg",
     "partner": false
   },
   {
     "name": "Shopify",
-    "logo": "/mortgage-suite/logos/15.svg",
+    "logo": "/assets/integrations/shopify.svg",
     "partner": false
   },
   {
     "name": "Slack",
-    "logo": "/mortgage-suite/logos/16.webp",
+    "logo": "/assets/integrations/slack.svg",
     "partner": false
   },
   {
     "name": "LinkedIn",
-    "logo": "/mortgage-suite/logos/17.webp",
+    "logo": "/assets/integrations/linkedin.svg",
     "partner": false
   },
   {
     "name": "QuickBooks",
-    "logo": "/mortgage-suite/logos/18.webp",
+    "logo": "/assets/integrations/quickbooks.svg",
     "partner": false
   },
   {
     "name": "Facebook",
-    "logo": "/mortgage-suite/logos/19.webp",
+    "logo": "/assets/integrations/facebook.svg",
     "partner": false
   },
   {
     "name": "Salesforce",
-    "logo": "/mortgage-suite/logos/20.png",
+    "logo": "/assets/integrations/salesforce.svg",
     "partner": false
   },
   {
     "name": "LendingPad",
-    "logo": "/mortgage-suite/logos/21.png",
+    "logo": "/assets/integrations/lendingpad.png",
     "partner": false
   },
   {
     "name": "RingCentral",
-    "logo": "/mortgage-suite/logos/22.png",
+    "logo": "/assets/integrations/ringcentral.png",
     "partner": false
   },
   {
     "name": "Bonzo",
-    "logo": "/mortgage-suite/logos/23.png",
+    "logo": "/assets/integrations/bonzo.png",
     "partner": false
   },
   {
     "name": "Follow Up Boss",
-    "logo": "/mortgage-suite/logos/24.png",
+    "logo": "/assets/integrations/followupboss.png",
     "partner": false
   },
   {
     "name": "Zillow",
-    "logo": "/mortgage-suite/logos/25.png",
+    "logo": "/assets/integrations/zillow.svg",
     "partner": false
   },
   {
     "name": "TikTok",
-    "logo": "/mortgage-suite/logos/26.svg",
+    "logo": "/assets/integrations/tiktok.svg",
     "partner": false
   },
   {
     "name": "YouTube",
-    "logo": "/mortgage-suite/logos/27.svg",
+    "logo": "/assets/integrations/youtube.svg",
     "partner": false
   },
   {
     "name": "WordPress",
-    "logo": "/mortgage-suite/logos/28.svg",
+    "logo": "/assets/integrations/wordpress.svg",
     "partner": false
   },
   {
     "name": "SEMrush",
-    "logo": "/mortgage-suite/logos/29.svg",
+    "logo": "/assets/integrations/semrush.svg",
     "partner": false
   },
   {
     "name": "Notion",
-    "logo": "/mortgage-suite/logos/30.svg",
+    "logo": "/assets/integrations/notion.svg",
     "partner": false
   },
   {
     "name": "Meta",
-    "logo": "/mortgage-suite/logos/31.svg",
+    "logo": "/assets/integrations/meta.svg",
     "partner": false
   },
   {
     "name": "Mailchimp",
-    "logo": "/mortgage-suite/logos/32.svg",
+    "logo": "/assets/integrations/mailchimp.svg",
     "partner": false
   },
   {
     "name": "Linktree",
-    "logo": "/mortgage-suite/logos/33.svg",
+    "logo": "/assets/integrations/linktree.svg",
     "partner": false
   },
   {
     "name": "HubSpot",
-    "logo": "/mortgage-suite/logos/34.svg",
+    "logo": "/assets/integrations/hubspot.svg",
     "partner": false
   },
   {
     "name": "Google Sheets",
-    "logo": "/mortgage-suite/logos/35.svg",
+    "logo": "/assets/integrations/google-sheets.svg",
     "partner": false
   },
   {
     "name": "Google Forms",
-    "logo": "/mortgage-suite/logos/36.svg",
+    "logo": "/assets/integrations/google-forms.svg",
     "partner": false
   },
   {
     "name": "Google Tag Manager",
-    "logo": "/mortgage-suite/logos/37.svg",
+    "logo": "/assets/integrations/google-tag-manager.svg",
     "partner": false
   },
   {
     "name": "Google Analytics",
-    "logo": "/mortgage-suite/logos/38.svg",
+    "logo": "/assets/integrations/google-analytics.svg",
     "partner": false
   },
   {
     "name": "Google Calendar",
-    "logo": "/mortgage-suite/logos/39.svg",
+    "logo": "/assets/integrations/google-calendar.svg",
     "partner": false
   },
   {
     "name": "Google Ads",
-    "logo": "/mortgage-suite/logos/40.svg",
+    "logo": "/assets/integrations/google-ads.svg",
     "partner": false
   },
   {
     "name": "Figma",
-    "logo": "/mortgage-suite/logos/41.svg",
+    "logo": "/assets/integrations/figma.svg",
     "partner": false
   },
   {
     "name": "Cloudflare",
-    "logo": "/mortgage-suite/logos/42.svg",
+    "logo": "/assets/integrations/cloudflare.svg",
     "partner": false
   },
   {
     "name": "Discord",
-    "logo": "/mortgage-suite/logos/43.svg",
+    "logo": "/assets/integrations/discord.svg",
     "partner": false
   }
 ]

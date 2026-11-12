@@ -5,7 +5,7 @@ export const suites = {
     tagline: "Attract. Book. Care. Bring patients back.",
     intro:
       "Turn interest into appointments and first visits into lasting relationships. Connect your marketing, AI receptionist, patient CRM and clinical tools in one managed ecosystem, without replacing the software your practice trusts.",
-    image: "/mortgage-suite/intro.png",
+    image: "/icon.svg",
     imageAlt: "Connected glass spheres representing a connected care system",
     audience: ["Medical practices", "Med spas", "Hormone clinics", "Wellness centers"],
     heading: "One patient journey. Not a dozen disconnected tools.",
@@ -221,7 +221,7 @@ export const suites = {
     tagline: "Scale your expertise. Not your workload.",
     intro:
       "Run lead generation, high-ticket funnels, courses, and client retention from one connected platform. Stop stitching together Kajabi, Calendly, ClickFunnels and a dozen DM inboxes — and keep more of the clients you win.",
-    image: "/mortgage-suite/intro.png",
+    image: "/icon.svg",
     imageAlt: "A connected pipeline of consulting clients, courses and billing",
     audience: ["Marketing agencies", "Consultants", "Coaches", "Course creators"],
     heading: "One system to acquire, deliver and retain.",

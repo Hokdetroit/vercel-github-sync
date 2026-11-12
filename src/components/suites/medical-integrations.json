@@ -1,7 +1,7 @@
 [
   {
     "name": "4D EMR",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/aa924ed0-39a7-4a76-8e19-4b2a9ce0030c.png",
+    "logo": "/assets/integrations/email.svg",
     "category": "EMR & PRACTICE MANAGEMENT",
     "group": "Book & care",
     "summary": "Seamless 2-way patient and appointment synchronization with 4D EMR.",
@@ -9,7 +9,7 @@
   },
   {
     "name": "Acuity Scheduling",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/db9d7b5a-bcf3-4d3e-9404-12d7d8cdffa1.png",
+    "logo": "/assets/integrations/google-calendar.svg",
     "category": "EMR & BOOKING",
     "group": "Book & care",
     "summary": "Real-time calendar booking and appointment intake automation.",
@@ -17,7 +17,7 @@
   },
   {
     "name": "Aesthetic Record",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/d913c60a-c22c-473b-b8fd-5b12de19b6e5.png",
+    "logo": "/assets/integrations/email.svg",
     "category": "EMR & PRACTICE MANAGEMENT",
     "group": "Book & care",
     "summary": "Top EMR integration for medical spas and aesthetic practices.",
@@ -25,7 +25,7 @@
   },
   {
     "name": "AestheticsPro",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/6fd87ce3-4113-41a6-bf44-040b9fc2ff08.png",
+    "logo": "/assets/integrations/email.svg",
     "category": "EMR & PRACTICE MANAGEMENT",
     "group": "Book & care",
     "summary": "Full practice management integration for medical spas and laser centers.",
@@ -41,7 +41,7 @@
   },
   {
     "name": "ASPS Connect",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/47bf8739-8d6b-4536-aa35-b0c74ce7c18b.png",
+    "logo": "/assets/integrations/linkedin.svg",
     "category": "LEAD GENERATION & ASSOCIATIONS",
     "group": "Attract",
     "summary": "American Society of Plastic Surgeons lead directory integration.",
@@ -49,7 +49,7 @@
   },
   {
     "name": "Booker by Mindbody",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/8b706e05-59c9-46ee-b3bd-66270f55ceb7.png",
+    "logo": "/assets/integrations/google-calendar.svg",
     "category": "EMR & BOOKING",
     "group": "Book & care",
     "summary": "Spa and wellness booking system synchronization.",
@@ -57,7 +57,7 @@
   },
   {
     "name": "Boulevard",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/fe0cb79b-7b7e-4e8d-8ed4-07d5201ac312.png",
+    "logo": "/assets/integrations/google-calendar.svg",
     "category": "EMR & BOOKING",
     "group": "Book & care",
     "summary": "Aesthetic client management and precision scheduling.",
@@ -65,7 +65,7 @@
   },
   {
     "name": "Cherry Patient Financing",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/03281172-32cc-4a87-bdaf-3ff27075f516.png",
+    "logo": "/assets/integrations/stripe.svg",
     "category": "PATIENT FINANCING",
     "group": "Payments",
     "summary": "Instant buy now, pay later financing workflows for aesthetic treatments.",
@@ -81,7 +81,7 @@
   },
   {
     "name": "DrChrono",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/eb806042-5a39-419b-ad70-4d4ecc41d08f.webp",
+    "logo": "/assets/integrations/email.svg",
     "category": "EMR & PRACTICE MANAGEMENT",
     "group": "Book & care",
     "summary": "Full EHR integration with appointment and chart synchronization.",
@@ -89,7 +89,7 @@
   },
   {
     "name": "Elation Health",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/0fa97264-ff04-474f-a703-4b10bef97ef0.jpeg",
+    "logo": "/assets/integrations/email.svg",
     "category": "EMR & PRACTICE MANAGEMENT",
     "group": "Book & care",
     "summary": "Clinical EHR integration for medical practices and direct primary care.",
@@ -97,7 +97,7 @@
   },
   {
     "name": "EntityMed",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/75218d01-ef49-46b2-816d-bfca10e46bd0.png",
+    "logo": "/assets/integrations/openai.svg",
     "category": "AI & CLINICAL TOOLS",
     "group": "Connect & retain",
     "summary": "AI-powered aesthetic simulator and treatment prediction tool.",
@@ -105,7 +105,7 @@
   },
   {
     "name": "Facebook & Instagram Lead Ads",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/e623de1a-1157-4153-b09f-a276f5c7f708.png",
+    "logo": "/assets/integrations/facebook.svg",
     "category": "ADVERTISING & META",
     "group": "Attract",
     "summary": "Direct Meta lead ad integration with instant AI text-back response.",
@@ -113,7 +113,7 @@
   },
   {
     "name": "Google Analytics & Business Profile",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/5b5a76e0-869e-4f14-a01c-ab978918af95.png",
+    "logo": "/assets/integrations/google-analytics.svg",
     "category": "ADVERTISING & SEARCH",
     "group": "Attract",
     "summary": "Local SEO, Google Business reviews, and conversion attribution.",
@@ -121,7 +121,7 @@
   },
   {
     "name": "Hint Health",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/659e589e-0416-44ef-a778-60f607b35b61.png",
+    "logo": "/assets/integrations/email.svg",
     "category": "EMR & PRACTICE MANAGEMENT",
     "group": "Book & care",
     "summary": "Direct Primary Care (DPC) and recurring membership management.",
@@ -129,7 +129,7 @@
   },
   {
     "name": "Inbound Webhooks & REST API",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/75e1d3c1-1617-41d0-b32e-7d0d70d0596a.png",
+    "logo": "/assets/integrations/zapier.svg",
     "category": "CUSTOM API & WEBHOOKS",
     "group": "Connect & retain",
     "summary": "Connect any proprietary practice software, lab portal, or custom app.",
@@ -137,7 +137,7 @@
   },
   {
     "name": "Instagram DMs & Comments",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/ec22f5bf-4ef0-4f33-b0b8-448ed14984f9.png",
+    "logo": "/assets/integrations/instagram.svg",
     "category": "COMMUNICATIONS & SOCIAL",
     "group": "Connect & retain",
     "summary": "Automate Instagram DM inquiries into booked consultations.",
@@ -145,7 +145,7 @@
   },
   {
     "name": "Keragon",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/3653cbee-49f1-4213-82e3-c412887c581b.svg",
+    "logo": "/assets/integrations/zapier.svg",
     "category": "HEALTHCARE AUTOMATION",
     "group": "Connect & retain",
     "summary": "HIPAA-compliant automation platform connecting healthcare software.",
@@ -153,7 +153,7 @@
   },
   {
     "name": "Liine",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/a826d695-874c-48f7-b1c5-7b04875827f5.png",
+    "logo": "/assets/integrations/sms.svg",
     "category": "AI & LEAD INTELLIGENCE",
     "group": "Connect & retain",
     "summary": "AI lead capture and call intelligence for medical practices.",
@@ -161,7 +161,7 @@
   },
   {
     "name": "Mailgun & Twilio",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/7b824c36-a95b-4bb0-8fe7-6f2546f3baba.png",
+    "logo": "/assets/integrations/sms.svg",
     "category": "COMMUNICATIONS & INFRASTRUCTURE",
     "group": "Connect & retain",
     "summary": "Enterprise email delivery and TCPA-compliant SMS gateway.",
@@ -169,7 +169,7 @@
   },
   {
     "name": "Mangomint",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/38aae90d-5833-4ecc-980d-8eff7c787e31.png",
+    "logo": "/assets/integrations/google-calendar.svg",
     "category": "EMR & BOOKING",
     "group": "Book & care",
     "summary": "Next-generation booking software for med spas and salons.",
@@ -177,7 +177,7 @@
   },
   {
     "name": "Meevo",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/2428b134-b252-4bfb-96b9-31e5f022e28f.png",
+    "logo": "/assets/integrations/google-calendar.svg",
     "category": "EMR & BOOKING",
     "group": "Book & care",
     "summary": "Cloud spa management and appointment scheduling.",
@@ -185,7 +185,7 @@
   },
   {
     "name": "Mindbody",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/21327129-b633-47ed-be0b-b1ebdd81e592.png",
+    "logo": "/assets/integrations/google-calendar.svg",
     "category": "EMR & BOOKING",
     "group": "Book & care",
     "summary": "Wellness, fitness, and aesthetic clinic booking integration.",
@@ -193,7 +193,7 @@
   },
   {
     "name": "Modernizing Medicine (ModMed)",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/c134f1e1-dcbd-45f9-89c3-bdbfd1ac3531.png",
+    "logo": "/assets/integrations/email.svg",
     "category": "EMR & PRACTICE MANAGEMENT",
     "group": "Book & care",
     "summary": "Specialty-specific EHR integration for dermatology and plastic surgery.",
@@ -201,7 +201,7 @@
   },
   {
     "name": "Nextech Cloud & Practice+",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/47bf8739-8d6b-4536-aa35-b0c74ce7c18b.png",
+    "logo": "/assets/integrations/email.svg",
     "category": "EMR & PRACTICE MANAGEMENT",
     "group": "Book & care",
     "summary": "Premier specialty EHR for plastic surgery, dermatology, and med spas.",
@@ -217,7 +217,7 @@
   },
   {
     "name": "PatientNow Essentials & Pro",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/262a4079-75aa-453b-b711-47082654e512.png",
+    "logo": "/assets/integrations/email.svg",
     "category": "EMR & PRACTICE MANAGEMENT",
     "group": "Book & care",
     "summary": "Aesthetic EMR and practice management integration.",
@@ -225,7 +225,7 @@
   },
   {
     "name": "Practice Better",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/6a3074a6-5db6-45a0-b33b-380ea7200bad.avif",
+    "logo": "/assets/integrations/email.svg",
     "category": "EMR & PRACTICE MANAGEMENT",
     "group": "Book & care",
     "summary": "Practice management for holistic health, wellness, and nutrition clinics.",
@@ -249,7 +249,7 @@
   },
   {
     "name": "Square",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/678ca7ef-a97f-41b7-b0fd-b8f0733b622e.png",
+    "logo": "/assets/integrations/stripe.svg",
     "category": "PAYMENTS & INVOICING",
     "group": "Payments",
     "summary": "In-clinic and mobile POS payment processing.",
@@ -257,7 +257,7 @@
   },
   {
     "name": "TikTok Ads & Lead Forms",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/b5645c71-7f5d-4823-bb60-b5af11a0c1df.png",
+    "logo": "/assets/integrations/tiktok.svg",
     "category": "ADVERTISING & VIDEO",
     "group": "Attract",
     "summary": "Capture viral aesthetic video leads automatically.",
@@ -265,7 +265,7 @@
   },
   {
     "name": "WhatsApp for Business",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/e9956f26-355d-49a5-8bb4-c11d08d4adc9.webp",
+    "logo": "/assets/integrations/sms.svg",
     "category": "COMMUNICATIONS & MESSAGING",
     "group": "Connect & retain",
     "summary": "Global patient messaging and international consultation booking.",
@@ -273,7 +273,7 @@
   },
   {
     "name": "Zenoti",
-    "logo": "https://vibe.filesafe.space/1779929904809499892/assets/aa8a9016-5430-4f8b-87fd-4868a37c67df.png",
+    "logo": "/assets/integrations/google-calendar.svg",
     "category": "EMR & BOOKING",
     "group": "Book & care",
     "summary": "Enterprise spa, salon, and medical spa software integration.",

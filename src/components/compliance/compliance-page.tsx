@@ -138,16 +138,6 @@ export function CompliancePage() {
               </a>
             </div>
           </div>
-          <div className={s.heroImage}>
-            <img
-              src="/mortgage-suite/intro.png"
-              alt="A transparent glass house with blue reflections"
-              width={1024}
-              height={768}
-              sizes="(max-width: 760px) 100vw, 45vw"
-            />
-            <span>Encrypted. Scoped. HIPAA-ready.</span>
-          </div>
         </div>
         <div className={s.audience}>
           <a href={href("medicalSuite")}>Medical &amp; wellness</a>

@@ -108,8 +108,8 @@ export function DemoPage() {
           </div>
           <div className={s.heroImage}>
             <img
-              src="/mortgage-suite/intro.png"
-              alt="A transparent glass house with blue reflections"
+              src="/icon.svg"
+              alt="Studio Escrow mark"
               width={1024}
               height={768}
               sizes="(max-width: 760px) 100vw, 45vw"
