@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AgenciesConsultantsRouteImport } from './routes/agencies-consultants'
 import { Route as AiAgentsRouteImport } from './routes/ai-agents'
 import { Route as AiStudioRouteImport } from './routes/ai-studio'
 import { Route as CalculatorRouteImport } from './routes/calculator'
@@ -28,6 +29,7 @@ import { Route as IntegrationsRouteImport } from './routes/integrations'
 import { Route as KnowledgeBaseRouteImport } from './routes/knowledge-base'
 import { Route as MedicalSuiteRouteImport } from './routes/medical-suite'
 import { Route as MortgageSuiteRouteImport } from './routes/mortgage-suite'
+import { Route as PatientPortalsRouteImport } from './routes/patient-portals'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RealEstateSuiteRouteImport } from './routes/real-estate-suite'
@@ -50,6 +52,11 @@ const SplatRoute = SplatRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgenciesConsultantsRoute = AgenciesConsultantsRouteImport.update({
+  id: '/agencies-consultants',
+  path: '/agencies-consultants',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiAgentsRoute = AiAgentsRouteImport.update({
@@ -132,6 +139,11 @@ const MortgageSuiteRoute = MortgageSuiteRouteImport.update({
   path: '/mortgage-suite',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PatientPortalsRoute = PatientPortalsRouteImport.update({
+  id: '/patient-portals',
+  path: '/patient-portals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -177,6 +189,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/agencies-consultants': typeof AgenciesConsultantsRoute
   '/ai-agents': typeof AiAgentsRoute
   '/ai-studio': typeof AiStudioRoute
   '/calculator': typeof CalculatorRoute
@@ -193,6 +206,7 @@ export interface FileRoutesByFullPath {
   '/knowledge-base': typeof KnowledgeBaseRoute
   '/medical-suite': typeof MedicalSuiteRoute
   '/mortgage-suite': typeof MortgageSuiteRoute
+  '/patient-portals': typeof PatientPortalsRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/real-estate-suite': typeof RealEstateSuiteRoute
@@ -206,6 +220,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/agencies-consultants': typeof AgenciesConsultantsRoute
   '/ai-agents': typeof AiAgentsRoute
   '/ai-studio': typeof AiStudioRoute
   '/calculator': typeof CalculatorRoute
@@ -222,6 +237,7 @@ export interface FileRoutesByTo {
   '/knowledge-base': typeof KnowledgeBaseRoute
   '/medical-suite': typeof MedicalSuiteRoute
   '/mortgage-suite': typeof MortgageSuiteRoute
+  '/patient-portals': typeof PatientPortalsRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/real-estate-suite': typeof RealEstateSuiteRoute
@@ -236,6 +252,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/about': typeof AboutRoute
+  '/agencies-consultants': typeof AgenciesConsultantsRoute
   '/ai-agents': typeof AiAgentsRoute
   '/ai-studio': typeof AiStudioRoute
   '/calculator': typeof CalculatorRoute
@@ -252,6 +269,7 @@ export interface FileRoutesById {
   '/knowledge-base': typeof KnowledgeBaseRoute
   '/medical-suite': typeof MedicalSuiteRoute
   '/mortgage-suite': typeof MortgageSuiteRoute
+  '/patient-portals': typeof PatientPortalsRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/real-estate-suite': typeof RealEstateSuiteRoute
@@ -267,6 +285,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/about'
+    | '/agencies-consultants'
     | '/ai-agents'
     | '/ai-studio'
     | '/calculator'
@@ -283,6 +302,7 @@ export interface FileRouteTypes {
     | '/knowledge-base'
     | '/medical-suite'
     | '/mortgage-suite'
+    | '/patient-portals'
     | '/pricing'
     | '/privacy'
     | '/real-estate-suite'
@@ -296,6 +316,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/about'
+    | '/agencies-consultants'
     | '/ai-agents'
     | '/ai-studio'
     | '/calculator'
@@ -312,6 +333,7 @@ export interface FileRouteTypes {
     | '/knowledge-base'
     | '/medical-suite'
     | '/mortgage-suite'
+    | '/patient-portals'
     | '/pricing'
     | '/privacy'
     | '/real-estate-suite'
@@ -325,6 +347,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/about'
+    | '/agencies-consultants'
     | '/ai-agents'
     | '/ai-studio'
     | '/calculator'
@@ -341,6 +364,7 @@ export interface FileRouteTypes {
     | '/knowledge-base'
     | '/medical-suite'
     | '/mortgage-suite'
+    | '/patient-portals'
     | '/pricing'
     | '/privacy'
     | '/real-estate-suite'
@@ -355,6 +379,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
   AboutRoute: typeof AboutRoute
+  AgenciesConsultantsRoute: typeof AgenciesConsultantsRoute
   AiAgentsRoute: typeof AiAgentsRoute
   AiStudioRoute: typeof AiStudioRoute
   CalculatorRoute: typeof CalculatorRoute
@@ -371,6 +396,7 @@ export interface RootRouteChildren {
   KnowledgeBaseRoute: typeof KnowledgeBaseRoute
   MedicalSuiteRoute: typeof MedicalSuiteRoute
   MortgageSuiteRoute: typeof MortgageSuiteRoute
+  PatientPortalsRoute: typeof PatientPortalsRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   RealEstateSuiteRoute: typeof RealEstateSuiteRoute
@@ -402,6 +428,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agencies-consultants': {
+      id: '/agencies-consultants'
+      path: '/agencies-consultants'
+      fullPath: '/agencies-consultants'
+      preLoaderRoute: typeof AgenciesConsultantsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-agents': {
@@ -516,6 +549,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MortgageSuiteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/patient-portals': {
+      id: '/patient-portals'
+      path: '/patient-portals'
+      fullPath: '/patient-portals'
+      preLoaderRoute: typeof PatientPortalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -579,6 +619,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   AboutRoute: AboutRoute,
+  AgenciesConsultantsRoute: AgenciesConsultantsRoute,
   AiAgentsRoute: AiAgentsRoute,
   AiStudioRoute: AiStudioRoute,
   CalculatorRoute: CalculatorRoute,
@@ -595,6 +636,7 @@ const rootRouteChildren: RootRouteChildren = {
   KnowledgeBaseRoute: KnowledgeBaseRoute,
   MedicalSuiteRoute: MedicalSuiteRoute,
   MortgageSuiteRoute: MortgageSuiteRoute,
+  PatientPortalsRoute: PatientPortalsRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   RealEstateSuiteRoute: RealEstateSuiteRoute,

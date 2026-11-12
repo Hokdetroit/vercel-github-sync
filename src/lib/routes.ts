@@ -260,6 +260,15 @@ export const routes = {
     status: "built",
     source: "app",
   },
+  patientPortals: {
+    path: "/patient-portals",
+    name: "Custom Patient Portals",
+    title: "Custom Patient Portals & EMR | Studio Escrow",
+    description:
+      "Custom EMR systems, authenticated patient portals, encrypted cloud storage and HIPAA-ready workflows — built around your practice, with at-home diagnostic integrations.",
+    status: "built",
+    source: "app",
+  },
 } as const satisfies Record<string, SiteRoute>;
 
 export type RouteId = keyof typeof routes;
