@@ -806,6 +806,242 @@
   gap: 14px;
   font-size: 15px;
 }
+
+/* ── Shared hero / calculator / compare (features theme) ── */
+.heroSection {
+  padding: 140px var(--f-pad) 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  text-align: center;
+  background: var(--f-soft);
+}
+.heroSection .eyebrow {
+  color: var(--f-blue);
+}
+.heroSection h1 {
+  font-size: clamp(42px, 5.5vw, 80px);
+  letter-spacing: -0.06em;
+  max-width: 18ch;
+}
+.heroSection > p {
+  max-width: 560px;
+  color: var(--f-muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Calculator */
+.calcSection {
+  padding: 95px var(--f-pad);
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  background: var(--f-paper);
+}
+.calcGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.calcForm {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: var(--f-soft);
+  border: 1px solid var(--f-line);
+  border-radius: 22px;
+  padding: 30px;
+}
+.calcForm h3 {
+  font-size: 22px;
+}
+.calcField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.calcLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--f-ink);
+}
+.calcInputWrap {
+  position: relative;
+}
+.calcInputWrap > span {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--f-muted);
+  pointer-events: none;
+  font-size: 16px;
+}
+.calcInput {
+  width: 100%;
+  height: 52px;
+  border: 1px solid var(--f-line);
+  border-radius: 14px;
+  background: var(--f-paper);
+  color: var(--f-ink);
+  font: inherit;
+  font-size: 16px;
+  padding-inline: 16px;
+  transition: border-color 0.2s;
+}
+.calcInput:hover {
+  border-color: var(--f-muted);
+}
+.calcInput:focus {
+  outline: 3px solid var(--f-blue);
+  outline-offset: 2px;
+  border-color: var(--f-blue);
+}
+.calcPrefixed {
+  padding-left: 36px;
+}
+.calcHint {
+  font-size: 14px;
+  color: var(--f-muted);
+}
+.calcResults {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: var(--f-paper);
+  border: 1px solid var(--f-line);
+  border-radius: 22px;
+  padding: 30px;
+}
+.calcResults h3 {
+  font-size: 22px;
+}
+.calcResultList {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--f-line);
+}
+.calcResultList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid var(--f-line);
+  padding-block: 16px;
+  font-size: 15px;
+  color: var(--f-muted);
+}
+.calcResultValue {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--f-ink);
+}
+.calcResultTotal {
+  border-bottom: none;
+}
+.calcResultTotal .calcResultValue {
+  color: var(--f-blue);
+  font-size: 30px;
+}
+.calcNote {
+  font-size: 14px;
+  color: var(--f-muted);
+  line-height: 1.6;
+}
+.calcNote strong {
+  font-weight: 600;
+  color: var(--f-ink);
+}
+
+/* Compare table */
+.compareSection {
+  padding: 95px var(--f-pad);
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  background: var(--f-paper);
+}
+.compareWrap {
+  overflow-x: auto;
+  border: 1px solid var(--f-line);
+  border-radius: 22px;
+  background: var(--f-soft);
+}
+.compareTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  min-width: 680px;
+}
+.compareTable th,
+.compareTable td {
+  text-align: left;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--f-line);
+  vertical-align: top;
+}
+.compareTable thead th {
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  color: var(--f-ink);
+}
+.compareTable thead .compareFeatured {
+  background: var(--f-ink);
+  color: var(--f-paper);
+  border-radius: 18px 18px 0 0;
+}
+.compareTable tbody tr:last-child td {
+  border-bottom: none;
+}
+.compareTable tbody .compareFeatured {
+  background: color-mix(in srgb, var(--f-blue) 8%, transparent);
+}
+.compareCell {
+  color: var(--f-muted);
+  font-size: 14px;
+}
+.compareRowLabel {
+  font-weight: 500;
+  color: var(--f-ink);
+  font-size: 16px;
+}
+
+@media (min-width: 1100px) {
+  .calcGrid {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+@media (max-width: 760px) {
+  .heroSection {
+    padding: 100px 24px 60px;
+  }
+  .heroSection h1 {
+    font-size: clamp(36px, 9vw, 56px);
+  }
+  .calcSection,
+  .compareSection {
+    padding: 60px 24px;
+    gap: 28px;
+  }
+  .calcForm,
+  .calcResults {
+    padding: 22px;
+  }
+  .compareTable th,
+  .compareTable td {
+    padding: 16px 18px;
+  }
+}
+
 .flight {
   height: 300svh;
 }

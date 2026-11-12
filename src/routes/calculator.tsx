@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { routes } from "@/lib/routes";
+import { CalculatorShowcase } from "@/components/features/calculator-showcase";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import s from "@/components/features/features.module.css";
 
 export const Route = createFileRoute("/calculator")({
   head: () => {
@@ -18,31 +21,35 @@ export const Route = createFileRoute("/calculator")({
   component: PageComponent,
 });
 
-import { SavingsCalculator } from "@/components/site/savings-calculator";
-import { ClosingCta, PageHero, Sheet } from "@/components/site/sections";
-import { href, routeMetadata } from "@/lib/routes";
-
 function PageComponent() {
   return (
-    <main id="main">
-      <PageHero
-        routeId="calculator"
-        eyebrow="Savings calculator"
-        title="Estimate the cost of separate tools."
-        sub="Enter your own figures to compare what you spend today with a connected platform."
-      />
-      <Sheet>
-        <section className="lP4odW_usage" aria-label="Calculator">
-          <div className="ma3IoW_container" data-reveal="true">
-            <SavingsCalculator />
-          </div>
-        </section>
-      </Sheet>
-      <ClosingCta
-        title="Want a real number?"
-        strong="We will build your quote with you."
-        secondary={{ href: href("pricing"), label: "See pricing" }}
-      />
+    <main id="main" className={`${s.page} font-sans`}>
+      <section className={s.heroSection}>
+        <span className={s.eyebrow}>Savings calculator</span>
+        <h1>Estimate the cost of separate tools.</h1>
+        <p>Enter your own figures to compare what you spend today with a connected platform.</p>
+      </section>
+      <CalculatorShowcase />
+      <section className={s.cta}>
+        <span className={s.eyebrow}>Make room for what comes next</span>
+        <h2>
+          Want a real number?
+          <br />
+          We&apos;ll build your quote with you.
+        </h2>
+        <p>
+          Tell us what is slowing you down. We&apos;ll map the tools, workflows and custom solutions
+          around your business.
+        </p>
+        <div>
+          <a className={s.primary} href="/schedule-demo">
+            Build your workspace <ArrowUpRight size={18} />
+          </a>
+          <a href="/pricing">
+            See pricing <ArrowRight size={17} />
+          </a>
+        </div>
+      </section>
     </main>
   );
 }
