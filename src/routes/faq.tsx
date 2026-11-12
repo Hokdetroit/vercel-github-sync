@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { routes } from "@/lib/routes";
+import { routes, href } from "@/lib/routes";
+import { faqGroups } from "@/lib/faq";
+import s from "@/components/mortgage/mortgage.module.css";
 
 export const Route = createFileRoute("/faq")({
   head: () => {
@@ -18,45 +20,117 @@ export const Route = createFileRoute("/faq")({
   component: PageComponent,
 });
 
-import { ClosingCta, FaqGroup, PageHero, Sheet } from "@/components/site/sections";
-import { faqGroups } from "@/lib/faq";
-import { href, routeMetadata } from "@/lib/routes";
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqGroups.flatMap((g) =>
-    g.items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  ),
-};
-
 function PageComponent() {
   return (
-    <main id="main">
-      <PageHero
-        routeId="faq"
-        eyebrow="FAQ"
-        title="Questions, answered."
-        sub="Pricing, the platform, AI tools, the Medical Suite and getting started."
-      />
-      <Sheet>
-        {faqGroups.map((group) => (
-          <FaqGroup key={group.id} id={group.id} title={group.title} items={group.items} />
+    <main id="main" className={`${s.page} font-sans`}>
+      <section className={s.hero}>
+        <div className={s.breadcrumb}>
+          <span>Studio Escrow / FAQ</span>
+          <a href={href("contact")}>Still have questions? Contact us →</a>
+        </div>
+        <span className={s.eyebrow}>FAQ</span>
+        <h1>
+          Questions,<span>answered.</span>
+        </h1>
+        <div className={s.heroBottom}>
+          <div>
+            <h2>
+              Pricing, the platform,
+              <br />
+              AI tools, and more.
+            </h2>
+            <p>
+              Answers to common questions about Studio Escrow — pricing, the platform, AI tools, the
+              Medical Suite, and getting started. Pick a topic below or reach out and we will walk
+              through it with you.
+            </p>
+            <div className={s.actions}>
+              <a className={s.primary} href={href("scheduleDemo")}>
+                Book a demo <span aria-hidden="true">→</span>
+              </a>
+              <a className={s.textLink} href="#faq-pricing">
+                Browse answers ↓
+              </a>
+            </div>
+          </div>
+          <div className={s.heroImage}>
+            <div className={s.faqHeroPanel}>
+              <span className={s.faqHeroBadge}>Help Center</span>
+              <div className={s.faqHeroStats}>
+                <div>
+                  <strong>{faqGroups.length}</strong>
+                  <span>topics</span>
+                </div>
+                <div>
+                  <strong>{faqGroups.reduce((n, g) => n + g.items.length, 0)}</strong>
+                  <span>answers</span>
+                </div>
+                <div>
+                  <strong>24/7</strong>
+                  <span>AI assist</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className={s.audience}>
+          {faqGroups.map((g) => (
+            <a key={g.id} href={`#${g.id}`}>
+              {g.title}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <nav className={s.sectionNav} aria-label="FAQ sections">
+        {faqGroups.map((g) => (
+          <a key={g.id} href={`#${g.id}`}>
+            {g.title}
+          </a>
         ))}
-      </Sheet>
-      <ClosingCta
-        title="Still have questions?"
-        strong="We will map it with you."
-        secondary={{ href: href("contact"), label: "Contact us" }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      </nav>
+
+      {faqGroups.map((group, gi) => (
+        <section
+          id={group.id}
+          key={group.id}
+          className={`${s.section} ${gi % 2 === 1 ? s.nurture : ""}`}
+        >
+          <div className={s.sectionHeading}>
+            <span className={s.eyebrow}>
+              {String(gi + 1).padStart(2, "0")} / {String(faqGroups.length).padStart(2, "0")}
+            </span>
+            <h2>{group.title}</h2>
+          </div>
+          <div className={s.faqList}>
+            {group.items.map((item) => (
+              <details key={item.q}>
+                <summary>
+                  {item.q}
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section className={s.cta}>
+        <span className={s.eyebrow}>Still have questions?</span>
+        <h2>
+          We will map it
+          <br />
+          with you.
+        </h2>
+        <p>
+          Tell us about your business and the tools you use today, and we will walk you through the
+          right setup — no obligation, just a clear answer for your situation.
+        </p>
+        <a className={s.lightButton} href={href("scheduleDemo")}>
+          Book a demo <span aria-hidden="true">→</span>
+        </a>
+      </section>
     </main>
   );
 }

@@ -1,7 +1,6 @@
 import type { RouteId } from "@/lib/routes";
 import { routes, href } from "@/lib/routes";
-import { ClosingCta, PageHero, Sheet } from "./sections";
-import styles from "./site.module.css";
+import s from "../mortgage/mortgage.module.css";
 
 interface LegalSection {
   id: string;
@@ -145,76 +144,118 @@ export function LegalPage({ routeId }: { routeId: Extract<RouteId, "privacy" | "
   const isPrivacy = routeId === "privacy";
 
   return (
-    <main id="main">
-      <PageHero
-        routeId={routeId}
-        eyebrow="Legal & Governance"
-        title={route.name}
-        sub="Last updated: November 2026 • Studio Escrow Governance"
-      />
-      <Sheet>
-        <div className="lP4odW_usage">
-          <div className={`ma3IoW_container ${styles.legal}`}>
-            <nav className={styles.toc} aria-label="Table of contents">
-              <span className={styles.tocTitle}>Table of Contents</span>
-              <ol>
-                {sections.map((sec) => (
-                  <li key={sec.id}>
-                    <a href={`#${sec.id}`}>{sec.title}</a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-
-            <div className={styles.legalBody}>
-              <div className={styles.legalIntro}>
-                <span className={styles.legalBadge}>
-                  {isPrivacy ? "Privacy Policy" : "Terms of Service"}
-                </span>
-                <p>
-                  {isPrivacy
-                    ? "Your privacy is foundational to how Studio Escrow operates. This policy explains what we collect, why we collect it, and the controls you have over your data at every step."
-                    : "These terms govern your use of Studio Escrow. By accessing the platform or subscribing to a plan, you agree to the obligations and expectations described here."}
-                </p>
+    <main id="main" className={`${s.page} font-sans`}>
+      <section className={s.hero}>
+        <div className={s.breadcrumb}>
+          <span>Studio Escrow / {route.name}</span>
+          <a href={href("contact")}>Questions? Contact us →</a>
+        </div>
+        <span className={s.eyebrow}>Legal &amp; Governance</span>
+        <h1>
+          {isPrivacy ? "Privacy" : "Terms"}
+          <span>{isPrivacy ? "Policy." : "of Service."}</span>
+        </h1>
+        <div className={s.heroBottom}>
+          <div>
+            <h2>
+              {isPrivacy ? "How we handle" : "The agreement that"}
+              <br />
+              {isPrivacy ? "your data." : "governs your use."}
+            </h2>
+            <p>
+              {isPrivacy
+                ? "Your privacy is foundational to how Studio Escrow operates. This policy explains what we collect, why we collect it, and the controls you have over your data at every step."
+                : "These terms govern your use of Studio Escrow. By accessing the platform or subscribing to a plan, you agree to the obligations and expectations described here."}
+            </p>
+            <div className={s.actions}>
+              <a className={s.primary} href={href("scheduleDemo")}>
+                Book a demo <span aria-hidden="true">→</span>
+              </a>
+              <a className={s.textLink} href="#overview">
+                Read the {isPrivacy ? "policy" : "terms"} ↓
+              </a>
+            </div>
+          </div>
+          <div className={s.heroImage}>
+            <div className={s.legalHeroPanel}>
+              <span className={s.legalHeroBadge}>
+                {isPrivacy ? "Privacy Policy" : "Terms of Service"}
+              </span>
+              <div className={s.legalHeroMeta}>
+                <strong>Last updated</strong>
+                <span>November 2026</span>
+                <strong>Studio Escrow Governance</strong>
+                <span>studioescrow.cloud</span>
               </div>
-
-              {sections.map((sec) => (
-                <section key={sec.id} id={sec.id} className={styles.legalSection}>
-                  <h2>{sec.title}</h2>
-
-                  {sec.content?.map((paragraph, idx) => (
-                    <p key={idx}>{paragraph}</p>
-                  ))}
-
-                  {sec.subSections?.map((sub, sIdx) => (
-                    <div key={sIdx}>
-                      {sub.title && <h3>{sub.title}</h3>}
-                      <ul>
-                        {sub.text.map((item, tIdx) => (
-                          <li key={tIdx}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-
-                  {sec.id === "contact-rights" || sec.id === "modifications-contact" ? (
-                    <div className={styles.legalContact}>
-                      <span>Email our legal team:</span>
-                      <a href="mailto:legal@studioescrow.cloud">legal@studioescrow.cloud</a>
-                    </div>
-                  ) : null}
-                </section>
-              ))}
             </div>
           </div>
         </div>
-      </Sheet>
+        <div className={s.audience}>
+          {sections.map((sec) => (
+            <a key={sec.id} href={`#${sec.id}`}>
+              {sec.title.replace(/^\d+\.\s*/, "")}
+            </a>
+          ))}
+        </div>
+      </section>
 
-      <ClosingCta
-        title="Questions about our policies or data compliance?"
-        strong="Contact our legal team."
-        secondary={{ href: href("contact"), label: "Contact Us" }}
-      />
+      <nav className={s.sectionNav} aria-label="Legal sections">
+        {sections.map((sec) => (
+          <a key={sec.id} href={`#${sec.id}`}>
+            {sec.title.replace(/^\d+\.\s*/, "")}
+          </a>
+        ))}
+      </nav>
+
+      {sections.map((sec) => (
+        <section id={sec.id} key={sec.id} className={s.section}>
+          <div className={s.sectionHeading}>
+            <span className={s.eyebrow}>
+              Section {sec.title.match(/^\d+/)?.[0] ?? ""} of{" "}
+              {String(sections.length).padStart(2, "0")}
+            </span>
+            <h2>{sec.title.replace(/^\d+\.\s*/, "")}</h2>
+          </div>
+          <div className={s.legalContent}>
+            {sec.content?.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+            {sec.subSections?.map((sub, sIdx) => (
+              <div key={sIdx} className={s.legalSub}>
+                {sub.title && <h3>{sub.title}</h3>}
+                <ul>
+                  {sub.text.map((item, tIdx) => (
+                    <li key={tIdx}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            {(sec.id === "contact-rights" || sec.id === "modifications-contact") && (
+              <div className={s.legalContact}>
+                <span>Email our legal team:</span>
+                <a href="mailto:legal@studioescrow.cloud">legal@studioescrow.cloud</a>
+              </div>
+            )}
+          </div>
+        </section>
+      ))}
+
+      <section className={s.cta}>
+        <span className={s.eyebrow}>{isPrivacy ? "Privacy" : "Terms"} questions?</span>
+        <h2>
+          Talk it through
+          <br />
+          with our team.
+        </h2>
+        <p>
+          Legal and compliance decisions are specific to your business. Tell us about your practice,
+          your tools, and your requirements, and we will walk through the right setup before
+          anything goes live.
+        </p>
+        <a className={s.lightButton} href={href("contact")}>
+          Contact us <span aria-hidden="true">→</span>
+        </a>
+      </section>
     </main>
   );
 }

@@ -141,6 +141,7 @@
   border-radius: 24px;
   overflow: hidden;
   background: var(--tint);
+  min-height: 340px;
 }
 .heroImage img {
   width: 100%;
@@ -758,6 +759,201 @@
 .faq summary {
   font-size: 18px;
 }
+
+/* ── Legal / FAQ themed content ───────────────────────────────── */
+.legalContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+}
+.legalContent p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink);
+  opacity: 0.85;
+}
+.legalSub h3 {
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-top: 12px;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.legalSub ul {
+  padding-left: 22px;
+  margin: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.legalSub ul li {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+  opacity: 0.8;
+  list-style-type: disc;
+}
+.legalSub ul li::marker {
+  color: var(--blue);
+}
+.legalContact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 18px 24px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.legalContact a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+.legalContact a:hover {
+  text-decoration: underline;
+}
+.legalHeroPanel,
+.faqHeroPanel {
+  position: absolute;
+  inset: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+}
+.legalHeroBadge,
+.faqHeroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: rgba(49, 126, 166, 0.1);
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+.legalHeroBadge::before,
+.faqHeroBadge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.legalHeroMeta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  align-items: baseline;
+}
+.legalHeroMeta strong {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.legalHeroMeta span {
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.faqHeroStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.faqHeroStats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.faqHeroStats strong {
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.faqHeroStats span {
+  font-size: 13px;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.faqList {
+  display: flex;
+  flex-direction: column;
+}
+.faqList details {
+  border-bottom: 1px solid var(--line);
+}
+.faqList summary {
+  padding: 24px 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.faqList details > p {
+  padding: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+  opacity: 0.8;
+  max-width: 680px;
+}
+
+@media (max-width: 1023px) {
+  .legalContent p {
+    font-size: 15px;
+  }
+  .legalSub h3 {
+    font-size: 17px;
+  }
+  .legalSub ul li {
+    font-size: 15px;
+  }
+  .legalHeroPanel,
+  .faqHeroPanel {
+    padding: 24px;
+  }
+  .faqHeroStats strong {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 760px) {
+  .legalHeroPanel,
+  .faqHeroPanel {
+    position: static;
+    padding: 24px;
+  }
+  .faqHeroStats {
+    gap: 16px;
+  }
+  .faqHeroStats strong {
+    font-size: 24px;
+  }
+  .faqList summary {
+    font-size: 16px;
+  }
+  .legalHeroMeta {
+    gap: 4px 12px;
+  }
+}
+
 /* ── Demo form ─────────────────────────────────────────────────── */
 .demoFieldRow {
   display: grid;
