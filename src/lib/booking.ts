@@ -32,8 +32,7 @@ export type BookingPayload = {
   customFields?: CustomFieldValue[];
 };
 
-export const getBrowserTimezone = () =>
-  Intl.DateTimeFormat().resolvedOptions().timeZone;
+export const getBrowserTimezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 const clampAvailabilityRange = (startMs: number, endMs: number) => {
   const today = new Date();
@@ -46,10 +45,7 @@ const clampAvailabilityRange = (startMs: number, endMs: number) => {
   return { startDate, endDate };
 };
 
-export type FreeSlotsResponse = Record<
-  string,
-  { slots: string[] }
->;
+export type FreeSlotsResponse = Record<string, { slots: string[] }>;
 
 export async function fetchCalendarFreeSlots(
   calendarId: string,
@@ -63,16 +59,12 @@ export async function fetchCalendarFreeSlots(
     timezone: getBrowserTimezone(),
   });
 
-  const response = await fetch(
-    `${BOOKING_API_URL}/calendars/${calendarId}/free-slots?${params}`,
-  );
+  const response = await fetch(`${BOOKING_API_URL}/calendars/${calendarId}/free-slots?${params}`);
   if (!response.ok) throw new Error("Failed to fetch calendar availability");
   return response.json() as Promise<FreeSlotsResponse>;
 }
 
-export async function submitCalendarBooking(
-  payload: BookingPayload,
-): Promise<unknown> {
+export async function submitCalendarBooking(payload: BookingPayload): Promise<unknown> {
   const response = await fetch(`${VIBE_API_URL}/booking/submit`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

@@ -1,24 +1,7 @@
 import { href } from "@/lib/routes";
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, useRef } from "react";
 import s from "../mortgage/mortgage.module.css";
-
-const BUSINESS_TYPES = [
-  "Healthcare practice",
-  "Mortgage or real estate",
-  "Agency or consultant",
-  "Home services",
-  "E-commerce",
-  "Other",
-];
-
-const INTERESTS = [
-  "Core Platform",
-  "AI and Automation",
-  "Workforce",
-  "Medical Suite",
-  "Mortgage Suite",
-  "Custom build",
-];
+import { DemoForm } from "./demo-form";
 
 const demoSteps = [
   {
@@ -111,8 +94,8 @@ export function DemoPage() {
             </h2>
             <p>
               Tell us about your business and the tools you use today. We walk you through the plan
-              and setup that fits — CRM, AI agents, automation, communications and (if relevant)
-              the Medical or Mortgage Suite. The buildout is done for you.
+              and setup that fits — CRM, AI agents, automation, communications and (if relevant) the
+              Medical or Mortgage Suite. The buildout is done for you.
             </p>
             <div className={s.actions}>
               <a className={s.primary} href="#form">
@@ -161,8 +144,8 @@ export function DemoPage() {
             your business.
           </h2>
           <p>
-            Share a few details and the Studio Escrow team will follow up to schedule a tailored
-            walkthrough. The more context you give us, the more useful the demo will be.
+            Share a few details, pick a time that works for you, and the Studio Escrow team will
+            confirm your tailored walkthrough.
           </p>
         </div>
         <DemoForm />
@@ -189,8 +172,7 @@ export function DemoPage() {
           <span className={s.eyebrow}>Good questions. Clear answers.</span>
           <h2>
             Booking
-            <br />
-            a demo.
+            <br />a demo.
           </h2>
         </div>
         <div>
@@ -208,9 +190,6 @@ export function DemoPage() {
     </main>
   );
 }
-
-/* ── Scroll-driven what-to-expect timeline ──────────────────────── */
-import { useEffect, useRef } from "react";
 
 function DemoJourney() {
   const [active, setActive] = useState(0);
@@ -300,162 +279,5 @@ function DemoJourney() {
         </div>
       </div>
     </section>
-  );
-}
-
-/* ── Demo form (mortgage.module theme) ──────────────────────────── */
-function DemoForm() {
-  const [submitted, setSubmitted] = useState(false);
-  const prefix = "demo-";
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const payload = { ...Object.fromEntries(data.entries()), interests: data.getAll("interests") };
-    console.log("[demo form] placeholder submission", payload);
-    setSubmitted(true);
-  }
-
-  if (submitted) {
-    return (
-      <div className={s.calculatorResults} role="status" aria-live="polite">
-        <h3 style={{ fontSize: 28 }}>Thank you. We received your details.</h3>
-        <p className={s.note}>
-          The Studio Escrow team will reach out to schedule your demo within one business day.
-        </p>
-        <button
-          type="button"
-          className={s.primary}
-          onClick={() => setSubmitted(false)}
-          style={{ background: "var(--ink)", color: "var(--paper)" }}
-        >
-          <span>Send another response</span>
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <form
-      className={s.calculatorResults}
-      onSubmit={handleSubmit}
-      aria-label="Book a demo"
-      style={{ gap: 22 }}
-    >
-      <div className={s.demoFieldRow}>
-        <div className={s.demoField}>
-          <label className={s.demoLabel} htmlFor={`${prefix}name`}>
-            Full name
-          </label>
-          <input
-            className={s.demoInput}
-            id={`${prefix}name`}
-            name="fullName"
-            autoComplete="name"
-            required
-          />
-        </div>
-        <div className={s.demoField}>
-          <label className={s.demoLabel} htmlFor={`${prefix}email`}>
-            Work email
-          </label>
-          <input
-            className={s.demoInput}
-            id={`${prefix}email`}
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-          />
-        </div>
-      </div>
-
-      <div className={s.demoFieldRow}>
-        <div className={s.demoField}>
-          <label className={s.demoLabel} htmlFor={`${prefix}phone`}>
-            Phone <span className={s.demoOptional}>(optional)</span>
-          </label>
-          <input
-            className={s.demoInput}
-            id={`${prefix}phone`}
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-          />
-        </div>
-        <div className={s.demoField}>
-          <label className={s.demoLabel} htmlFor={`${prefix}business`}>
-            Business name
-          </label>
-          <input
-            className={s.demoInput}
-            id={`${prefix}business`}
-            name="businessName"
-            autoComplete="organization"
-            required
-          />
-        </div>
-      </div>
-
-      <div className={s.demoField}>
-        <label className={s.demoLabel} htmlFor={`${prefix}type`}>
-          Business type
-        </label>
-        <select className={s.demoInput} id={`${prefix}type`} name="businessType" required defaultValue="">
-          <option value="" disabled>
-            Select your business type
-          </option>
-          {BUSINESS_TYPES.map((type) => (
-            <option key={type}>{type}</option>
-          ))}
-        </select>
-      </div>
-
-      <fieldset className={s.demoFieldset}>
-        <legend className={s.demoLabel}>
-          What are you interested in? <span className={s.demoOptional}>(select any)</span>
-        </legend>
-        <div className={s.demoCheckGrid}>
-          {INTERESTS.map((interest) => (
-            <label key={interest} className={s.demoCheck}>
-              <input type="checkbox" name="interests" value={interest} />
-              <span>{interest}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className={s.demoField}>
-        <label className={s.demoLabel} htmlFor={`${prefix}message`}>
-          Short message <span className={s.demoOptional}>(optional)</span>
-        </label>
-        <textarea
-          className={s.demoInput}
-          id={`${prefix}message`}
-          name="message"
-          rows={4}
-          maxLength={1000}
-          aria-describedby={`${prefix}phi-note`}
-        />
-      </div>
-
-      <p className={s.note} id={`${prefix}phi-note`}>
-        <strong>Please do not include patient or health information in this form.</strong>
-      </p>
-
-      <label className={s.demoCheck}>
-        <input type="checkbox" name="consent" value="yes" required />
-        <span>I agree to be contacted by Studio Escrow about my inquiry by email or phone.</span>
-      </label>
-
-      <button
-        type="submit"
-        className={s.primary}
-        style={{ background: "var(--ink)", color: "var(--paper)" }}
-      >
-        <span>Book a demo</span>
-        <span aria-hidden="true">→</span>
-      </button>
-    </form>
   );
 }
