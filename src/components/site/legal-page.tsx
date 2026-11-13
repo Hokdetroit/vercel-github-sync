@@ -107,7 +107,7 @@ const TERMS_SECTIONS: LegalSection[] = [
     id: "billing-refunds",
     title: "3. Subscriptions, Usage Fees & Refund Policy",
     content: [
-      "Subscription Fees: Subscriptions (Growth, Scale, Medical Suite, Mortgage Suite, Enterprise) are billed on a recurring monthly or annual basis as configured during signup.",
+      "Subscription Fees: Subscriptions (Business, Medical Suite, Custom Pricing Package) are billed on a recurring monthly basis as configured during signup. Onboarding is quoted on the demo call. Calls, texts, email and AI usage are billed by usage, with rates reviewed on the demo call.",
       "Usage-Based Carrier Costs: SMS, phone numbers, WhatsApp, and AI voice tokens are usage-based and billed separately according to carrier utility rates.",
       "Refund Policy: Due to immediate resource provisioning, custom workspace configurations, and telecommunications carrier setup, all platform subscription fees and Do-It-For-You build payments are non-refundable once service has commenced.",
     ],

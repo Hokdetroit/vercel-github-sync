@@ -22,7 +22,7 @@ export function AboutCalculator() {
   const [retention, setRetention] = useState(15);
 
   const currentSpend = tools * costPerTool * 12;
-  const platformSpend = 12 * 497; // illustrative Scale plan
+  const platformSpend = 12 * 197; // illustrative Business plan ($197/mo)
   const softwareSaved = Math.max(0, currentSpend - platformSpend);
   const laborSaved = hours * rate * 12;
   const recoveredRevenue = (retention / 100) * currentSpend * 0.4;

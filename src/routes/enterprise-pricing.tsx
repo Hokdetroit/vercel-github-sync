@@ -87,7 +87,7 @@ const TIERS = [
   {
     id: "assisted",
     name: "Assisted rollout",
-    price: "From $3,000",
+    price: "Quoted on the demo call",
     tagline: "Setup done with you over a few weeks.",
     feats: [
       "Branding, website and CRM configured",

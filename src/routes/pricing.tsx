@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Fragment, useState } from "react";
-import { routes } from "@/lib/routes";
+import { routes, livePaths } from "@/lib/routes";
+import { PLANS, PLAN_LIST, type Plan, type PlanId } from "@/lib/site-config";
 import { Check, Minus, ArrowRight, ChevronDown, Plus } from "lucide-react";
 import s from "@/components/pricing/pricing.module.css";
 
@@ -9,10 +10,10 @@ export const Route = createFileRoute("/pricing")({
     const meta = routes.pricing;
     return {
       meta: [
-        { title: meta ? meta.title : "Pricing | Studio Escrow" },
-        { name: "description", content: meta ? meta.description : "" },
-        { property: "og:title", content: meta ? meta.title : "Pricing | Studio Escrow" },
-        { property: "og:description", content: meta ? meta.description : "" },
+        { title: meta.title },
+        { name: "description", content: meta.description },
+        { property: "og:title", content: meta.title },
+        { property: "og:description", content: meta.description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
@@ -21,110 +22,13 @@ export const Route = createFileRoute("/pricing")({
   component: PricingPage,
 });
 
-interface Plan {
-  id: string;
-  name: string;
-  tagline: string;
-  price: number;
-  unit: string;
-  setup?: string;
-  audience: string;
-  featured?: boolean;
-  perLocation?: boolean;
-  features: string[];
-  cta: { label: string; href: string };
-}
-
-const PLANS: Plan[] = [
-  {
-    id: "growth",
-    name: "Growth",
-    tagline: "The connected foundation",
-    price: 97,
-    unit: "/ month",
-    audience: "For solo operators and small teams replacing a stack of disconnected tools.",
-    features: [
-      "Core CRM and contact management",
-      "Unified inbox for SMS, email and social",
-      "Websites, funnels and forms",
-      "Calendars and online booking",
-      "Workflow automation",
-    ],
-    cta: {
-      label: "Start with Growth",
-      href: "https://studioescrow.cloud/schedule-demo",
-    },
-  },
-  {
-    id: "scale",
-    name: "Scale",
-    tagline: "Automation and AI at full speed",
-    price: 197,
-    unit: "/ month",
-    featured: true,
-    audience: "For growing teams that want AI working alongside them every day.",
-    features: [
-      "Everything in Growth",
-      "Advanced multi-step workflows",
-      "AI Studio for agents and content",
-      "Claude integration",
-      "Priority onboarding guidance",
-    ],
-    cta: {
-      label: "Choose Scale",
-      href: "https://studioescrow.cloud/schedule-demo",
-    },
-  },
-  {
-    id: "medical",
-    name: "Medical Suite",
-    tagline: "HIPAA-ready practice growth",
-    price: 597,
-    unit: "/ location / month",
-    perLocation: true,
-    audience: "For clinics, med spas and multi-location practices.",
-    features: [
-      "HIPAA-ready CRM and patient pipeline",
-      "Secure patient communications",
-      "Business Associate Agreement (BAA)",
-      "Works alongside your existing EHR",
-      "Reminders, reviews and reactivation",
-    ],
-    cta: {
-      label: "Explore Medical Suite",
-      href: "/medical-suite",
-    },
-  },
-  {
-    id: "mortgage",
-    name: "Mortgage Suite",
-    tagline: "Done-for-you for loan officers",
-    price: 197,
-    unit: "/ month",
-    setup: "+ one-time buildout from $3,000",
-    audience: "For loan officers, brokerages and realtor partnerships.",
-    features: [
-      "Everything in Scale",
-      "Branding, website and CRM built for you",
-      "Lead-source connections",
-      "Trained AI agents for borrowers",
-      "Mortgage nurture and milestone workflows",
-    ],
-    cta: {
-      label: "Explore Mortgage Suite",
-      href: "/mortgage-suite",
-    },
-  },
-];
-
 type TableValue = boolean | string;
 
 interface ComparisonRow {
   name: string;
-  growth: TableValue;
-  scale: TableValue;
+  business: TableValue;
   medical: TableValue;
-  mortgage: TableValue;
+  custom: TableValue;
 }
 
 interface ComparisonGroup {
@@ -136,135 +40,71 @@ const COMPARISON: ComparisonGroup[] = [
   {
     group: "Platform",
     rows: [
-      { name: "CRM and pipelines", growth: true, scale: true, medical: true, mortgage: true },
-      {
-        name: "Unified conversations inbox",
-        growth: true,
-        scale: true,
-        medical: true,
-        mortgage: true,
-      },
-      {
-        name: "Websites, funnels and forms",
-        growth: true,
-        scale: true,
-        medical: true,
-        mortgage: true,
-      },
-      { name: "Calendars and booking", growth: true, scale: true, medical: true, mortgage: true },
-      {
-        name: "Workflow automation",
-        growth: "Core",
-        scale: "Advanced",
-        medical: "Advanced",
-        mortgage: "Advanced",
-      },
+      { name: "CRM and contact management", business: true, medical: true, custom: true },
+      { name: "Two-way messaging (SMS and email)", business: true, medical: true, custom: true },
+      { name: "Scheduling, calendars and reminders", business: true, medical: true, custom: true },
+      { name: "Funnels, websites and forms", business: true, medical: true, custom: true },
+      { name: "Workflows and automations", business: true, medical: true, custom: true },
+      { name: "Memberships", business: true, medical: true, custom: true },
+      { name: "Reputation tools", business: true, medical: true, custom: true },
+      { name: "AI Studio with Claude", business: true, medical: true, custom: true },
     ],
   },
   {
-    group: "AI",
+    group: "Medical Suite",
     rows: [
-      { name: "AI Studio", growth: false, scale: true, medical: true, mortgage: true },
-      { name: "Claude integration", growth: false, scale: true, medical: true, mortgage: true },
-      {
-        name: "Industry-trained AI agents",
-        growth: false,
-        scale: false,
-        medical: "Patient",
-        mortgage: "Borrower",
-      },
+      { name: "HIPAA-ready environment with a signed BAA", business: false, medical: true, custom: true },
+      { name: "Patient CRM and referral tracking", business: false, medical: true, custom: true },
+      { name: "AI medical receptionist", business: false, medical: true, custom: true },
+      { name: "Patient portals", business: false, medical: true, custom: true },
+      { name: "Lab report AI", business: false, medical: true, custom: true },
+      { name: "HIPAA dashboard", business: false, medical: true, custom: true },
+      { name: "EMR integrations scoped to your practice", business: false, medical: true, custom: true },
+      { name: "Full Workforce suite", business: false, medical: true, custom: true },
     ],
   },
   {
-    group: "Industry & Compliance",
+    group: "Custom Pricing Package",
     rows: [
-      {
-        name: "HIPAA-ready configuration",
-        growth: false,
-        scale: false,
-        medical: true,
-        mortgage: false,
-      },
-      {
-        name: "Business Associate Agreement",
-        growth: false,
-        scale: false,
-        medical: true,
-        mortgage: false,
-      },
-      {
-        name: "EHR-compatible workflows",
-        growth: false,
-        scale: false,
-        medical: true,
-        mortgage: false,
-      },
-      {
-        name: "Mortgage nurture workflows",
-        growth: false,
-        scale: false,
-        medical: false,
-        mortgage: true,
-      },
-    ],
-  },
-  {
-    group: "Setup",
-    rows: [
-      { name: "Self-serve setup", growth: true, scale: true, medical: true, mortgage: false },
-      {
-        name: "Done-for-you buildout by House of Karma",
-        growth: "Add-on",
-        scale: "Add-on",
-        medical: "Add-on",
-        mortgage: "From $3,000",
-      },
+      { name: "Custom clinical charting", business: false, medical: false, custom: true },
+      { name: "Custom patient portals", business: false, medical: false, custom: true },
+      { name: "Multi-location rollouts", business: false, medical: false, custom: true },
+      { name: "Data migration", business: false, medical: false, custom: true },
+      { name: "EMR and EHR integrations", business: false, medical: false, custom: true },
+      { name: "Done-for-you setup", business: false, medical: false, custom: true },
     ],
   },
 ];
 
-const PLAN_COLUMNS = [
-  { id: "growth", name: "Growth", price: "$97 / mo" },
-  { id: "scale", name: "Scale", price: "$197 / mo" },
-  { id: "medical", name: "Medical Suite", price: "$597 / loc" },
-  { id: "mortgage", name: "Mortgage Suite", price: "$197 / mo" },
-] as const;
+const PLAN_COLUMNS: { id: PlanId; name: string; price: string }[] = [
+  { id: "business", name: PLANS.business.name, price: PLANS.business.short },
+  { id: "medical", name: PLANS.medical.name, price: PLANS.medical.short },
+  { id: "custom", name: PLANS.custom.name, price: PLANS.custom.short },
+];
 
 const USAGE_ITEMS = [
-  {
-    title: "Messaging",
-    body: "SMS and email sending is billed by usage on top of your plan.",
-  },
-  {
-    title: "Calling",
-    body: "Voice minutes and phone numbers are charged as you use them.",
-  },
-  {
-    title: "AI usage",
-    body: "AI agent conversations and generation draw from usage allowances.",
-  },
-  {
-    title: "Implementation",
-    body: "Optional done-for-you setup is quoted to the scope you need.",
-  },
+  { title: "Messaging", body: "SMS and email sending is billed by usage on top of your plan." },
+  { title: "Calling", body: "Voice minutes and phone numbers are charged as you use them." },
+  { title: "AI usage", body: "AI agent conversations and generation draw from usage allowances." },
+  { title: "Onboarding", body: "Onboarding is quoted on the demo call. Optional ongoing management is quoted on the demo call." },
 ];
 
 const FAQS = [
   {
     q: "Which plan should I start with?",
-    a: "Most businesses start on Growth for the core CRM, inbox, websites and automation. Move to Scale when you want advanced workflows and AI Studio. Healthcare practices and loan officers should look at the dedicated suites.",
+    a: "Most businesses start on the Business plan for the core CRM, two-way messaging, scheduling, funnels and websites, workflows, forms, memberships, reputation tools and AI Studio with Claude. Healthcare practices should look at the Medical Suite, which includes everything in Business plus a HIPAA-ready environment with a signed BAA.",
   },
   {
     q: "Are there usage charges beyond the monthly price?",
-    a: "Yes. Messaging, calling, AI usage and implementation may carry additional charges. Confirm your total cost, limits and allowances with Studio Escrow before subscribing.",
+    a: "Yes. Calls, texts, email and AI usage are billed by usage, with rates reviewed on the demo call. Optional ongoing management is quoted on the demo call.",
   },
   {
     q: "How is the Medical Suite priced for multiple locations?",
-    a: "The Medical Suite is $597 per month for each practice location, and every location is covered by a BAA. It works alongside your existing EHR, and your practice remains responsible for its HIPAA compliance program.",
+    a: "The Medical Suite is starting at $597 per month per location, and every location is covered by a BAA. It works alongside your existing EMR or EHR, and your practice remains responsible for its own HIPAA compliance program.",
   },
   {
-    q: "What does the Mortgage Suite buildout include?",
-    a: "House of Karma builds your branding, website, CRM setup and lead-source connections on the Scale plan. Buildouts start at $3,000 as a one-time cost, alongside Scale at $197 per month.",
+    q: "What is the Custom Pricing Package?",
+    a: "The Custom Pricing Package has no public price and is built by consultation. It is for custom clinical charting, custom patient portals, multi-location rollouts, data migration, EMR and EHR integrations and done-for-you setup. It includes everything in the Medical Suite.",
   },
   {
     q: "Can I change plans later?",
@@ -286,8 +126,9 @@ function PricingPage() {
             <br />A plan for every stage.
           </h1>
           <p className={s.heroSub}>
-            Start with the connected foundation, scale into AI, or choose a suite built for your
-            industry. Simple monthly pricing, no long-term contracts.
+            Start with the connected Business plan, add the HIPAA-ready Medical Suite, or choose a
+            Custom Pricing Package built by consultation. Simple monthly pricing, no long-term
+            contracts.
           </p>
         </div>
       </section>
@@ -297,26 +138,33 @@ function PricingPage() {
         <div className={s.container}>
           {/* Plan Cards */}
           <ul className={s.cards}>
-            {PLANS.map((plan) => {
+            {PLAN_LIST.map((plan) => {
               const isMedical = plan.id === "medical";
-              const displayedPrice = isMedical ? plan.price * locations : plan.price;
+              const isCustom = plan.id === "custom";
+              const numericPrice = plan.price ?? 0;
+              const displayedPrice = isMedical ? numericPrice * locations : numericPrice;
 
               return (
-                <li key={plan.id} className={`${s.card} ${plan.featured ? s.cardFeatured : ""}`}>
+                <li key={plan.id} className={s.card}>
                   <div className={s.cardHead}>
                     <div className={s.cardTitleRow}>
                       <h3 className={s.cardName}>{plan.name}</h3>
-                      {plan.featured ? <span className={s.popularBadge}>Most popular</span> : null}
                     </div>
                     <p className={s.cardTagline}>{plan.tagline}</p>
                   </div>
 
                   <div className={s.priceRow}>
-                    <span className={s.amount}>${displayedPrice}</span>
-                    <span className={s.unit}>{isMedical ? "/ month" : plan.unit}</span>
+                    {isCustom ? (
+                      <span className={s.amount}>Custom</span>
+                    ) : (
+                      <span className={s.amount}>${displayedPrice}</span>
+                    )}
+                    <span className={s.unit}>
+                      {isCustom ? "pricing" : isMedical ? "/ month" : plan.unit}
+                    </span>
                   </div>
 
-                  <p className={s.setupText}>{plan.setup || "\u00A0"}</p>
+                  <p className={s.setupText}>{isCustom ? "Built by consultation" : "\u00A0"}</p>
 
                   {isMedical ? (
                     <div className={s.stepper}>
@@ -363,8 +211,8 @@ function PricingPage() {
                   </ul>
 
                   <a
-                    href={plan.cta.href}
-                    className={`${s.cardCta} ${plan.featured ? s.cardCtaPrimary : ""}`}
+                    href={livePaths.includes(plan.cta.href) ? plan.cta.href : plan.cta.href}
+                    className={s.cardCta}
                   >
                     <span>{plan.cta.label}</span>
                     <ArrowRight size={15} />
@@ -375,8 +223,8 @@ function PricingPage() {
           </ul>
 
           <p className={s.pricingNote}>
-            Prices in USD. Messaging, calling, AI usage and implementation may carry additional
-            charges.
+            Prices in USD. Calls, texts, email and AI usage are billed by usage, with rates reviewed
+            on the demo call. Onboarding is quoted on the demo call.
           </p>
 
           {/* Comparison Table */}
@@ -395,24 +243,20 @@ function PricingPage() {
               <table className={s.table}>
                 <thead>
                   <tr>
-                    <th scope="col" style={{ width: "32%" }}>
+                    <th scope="col" style={{ width: "34%" }}>
                       Feature
                     </th>
                     <th scope="col">
-                      <span className={s.thName}>Growth</span>
-                      <span className={s.thPrice}>$97 / mo</span>
-                    </th>
-                    <th scope="col" className={s.colFeatured}>
-                      <span className={s.thName}>Scale</span>
-                      <span className={s.thPrice}>$197 / mo</span>
+                      <span className={s.thName}>{PLANS.business.name}</span>
+                      <span className={s.thPrice}>{PLANS.business.short}</span>
                     </th>
                     <th scope="col">
-                      <span className={s.thName}>Medical Suite</span>
-                      <span className={s.thPrice}>$597 / loc</span>
+                      <span className={s.thName}>{PLANS.medical.name}</span>
+                      <span className={s.thPrice}>{PLANS.medical.short}</span>
                     </th>
                     <th scope="col">
-                      <span className={s.thName}>Mortgage Suite</span>
-                      <span className={s.thPrice}>$197 / mo</span>
+                      <span className={s.thName}>{PLANS.custom.name}</span>
+                      <span className={s.thPrice}>{PLANS.custom.short}</span>
                     </th>
                   </tr>
                 </thead>
@@ -420,7 +264,7 @@ function PricingPage() {
                   {COMPARISON.map((group) => (
                     <Fragment key={group.group}>
                       <tr className={s.groupRow}>
-                        <th scope="colgroup" colSpan={5}>
+                        <th scope="colgroup" colSpan={4}>
                           {group.group}
                         </th>
                       </tr>
@@ -430,16 +274,13 @@ function PricingPage() {
                             {row.name}
                           </th>
                           <td>
-                            <RenderCellValue val={row.growth} />
-                          </td>
-                          <td className={s.colFeatured}>
-                            <RenderCellValue val={row.scale} />
+                            <RenderCellValue val={row.business} />
                           </td>
                           <td>
                             <RenderCellValue val={row.medical} />
                           </td>
                           <td>
-                            <RenderCellValue val={row.mortgage} />
+                            <RenderCellValue val={row.custom} />
                           </td>
                         </tr>
                       ))}
@@ -505,7 +346,7 @@ function PricingPage() {
             <strong>We will map it with you.</strong>
           </h2>
           <div className={s.closingActions}>
-            <a href="https://studioescrow.cloud/schedule-demo" className={s.btnPrimary}>
+            <a href="/schedule-demo" className={s.btnPrimary}>
               <span>Book a demo</span>
               <ArrowRight size={15} />
             </a>

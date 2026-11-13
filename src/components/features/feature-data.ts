@@ -3,7 +3,7 @@ export const categories = [
   "Relationships",
   "Automation",
   "Communication",
-  "Growth",
+  "Marketing",
   "AI & custom",
   "Medical",
 ] as const;
@@ -52,7 +52,7 @@ const rows: [string, string, Category, number, string, string, string, string][]
   [
     "websites",
     "Websites & funnels",
-    "Growth",
+    "Marketing",
     3,
     "From first visit to next step.",
     "Your website looks good but leads never reach your team.",
@@ -82,7 +82,7 @@ const rows: [string, string, Category, number, string, string, string, string][]
   [
     "reputation",
     "Reviews & reputation",
-    "Growth",
+    "Marketing",
     3,
     "Let good experiences travel.",
     "Review requests are inconsistent and feedback is scattered.",
@@ -92,7 +92,7 @@ const rows: [string, string, Category, number, string, string, string, string][]
   [
     "communities",
     "Communities & memberships",
-    "Growth",
+    "Marketing",
     3,
     "Give your people a place to belong.",
     "Your audience and learning content live on disconnected platforms.",
@@ -122,7 +122,7 @@ const rows: [string, string, Category, number, string, string, string, string][]
   [
     "courses",
     "Courses & digital products",
-    "Growth",
+    "Marketing",
     3,
     "Your expertise, ready to share.",
     "Training, payments and student progress sit in separate tools.",
@@ -142,7 +142,7 @@ const rows: [string, string, Category, number, string, string, string, string][]
   [
     "social",
     "Social media planner",
-    "Growth",
+    "Marketing",
     3,
     "One calendar. A consistent presence.",
     "Posting across channels becomes a daily scramble.",
@@ -192,7 +192,7 @@ const rows: [string, string, Category, number, string, string, string, string][]
   [
     "forms",
     "Forms, surveys & quizzes",
-    "Growth",
+    "Marketing",
     3,
     "Ask better questions. Start better conversations.",
     "Your team repeats questions because intake data is missing.",
@@ -222,7 +222,7 @@ const rows: [string, string, Category, number, string, string, string, string][]
   [
     "affiliates",
     "Affiliate management",
-    "Growth",
+    "Marketing",
     3,
     "Give your advocates a clear path.",
     "Referral activity is hard to organize across partners.",
@@ -232,7 +232,7 @@ const rows: [string, string, Category, number, string, string, string, string][]
   [
     "listings",
     "Local listings sync",
-    "Growth",
+    "Marketing",
     3,
     "The same business. Everywhere.",
     "Outdated local profiles send customers to the wrong place.",

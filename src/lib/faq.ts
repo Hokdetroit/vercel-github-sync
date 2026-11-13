@@ -1,4 +1,5 @@
 import type { FaqEntry } from "@/components/site/sections";
+import { PLANS, HIPAA_RESPONSIBILITY } from "./site-config";
 
 /** Verbatim from the existing homepage and /pricing FAQ sections. No new answers. */
 export const faqGroups: { id: string; title: string; items: FaqEntry[] }[] = [
@@ -8,15 +9,15 @@ export const faqGroups: { id: string; title: string; items: FaqEntry[] }[] = [
     items: [
       {
         q: "What does Studio Escrow cost?",
-        a: "Growth is $97/month, Scale is $197/month, and Medical Suite is $597/month per practice location. Mortgage Suite combines Scale at $197/month with a separate one-time buildout starting at $3,000. Messaging, calling, AI usage, and implementation may carry additional charges. Confirm your total cost, limits, and terms before subscribing; no annual savings or unlimited usage is promised here.",
+        a: `The Business plan is ${PLANS.business.label}. The Medical Suite is ${PLANS.medical.label}. The Custom Pricing Package has no public price and is built by consultation. Onboarding is quoted on the demo call. Calls, texts, email and AI usage are billed by usage, with rates reviewed on the demo call. Confirm your total cost, limits, and terms before subscribing; no annual savings or unlimited usage is promised here.`,
       },
       {
         q: "Which plan should I start with?",
-        a: "Most businesses start on Growth for the core CRM, inbox, websites and automation. Move to Scale when you want advanced workflows and AI Studio. Healthcare practices and loan officers should look at the dedicated suites.",
+        a: "Most businesses start on the Business plan for the core CRM, two-way messaging, scheduling, funnels and websites, workflows, forms, memberships, reputation tools and AI Studio with Claude. Healthcare practices should look at the Medical Suite, which includes everything in Business plus a HIPAA-ready environment with a signed BAA.",
       },
       {
         q: "Are there usage charges beyond the monthly price?",
-        a: "Yes. Messaging, calling, AI usage and implementation may carry additional charges. Confirm your total cost, limits and allowances with Studio Escrow before subscribing.",
+        a: "Yes. Calls, texts, email and AI usage are billed by usage, with rates reviewed on the demo call. Optional ongoing management is quoted on the demo call. Confirm your total cost, limits and allowances with Studio Escrow before subscribing.",
       },
       {
         q: "Can I change plans later?",
@@ -30,15 +31,7 @@ export const faqGroups: { id: string; title: string; items: FaqEntry[] }[] = [
     items: [
       {
         q: "Which industries is Studio Escrow built for?",
-        a: "Studio Escrow supports real estate, mortgage, medical and wellness, home services, agencies, e-commerce, restaurants, events, and professional services. Industry-specific setups connect your pipeline, communications, and workflows.",
-      },
-      {
-        q: "What is the Mortgage Suite?",
-        a: "The Mortgage Suite is a done-for-you CRM and marketing setup for loan officers, built by House of Karma. It can include branding, a website, CRM setup, lead connections, trained AI agents, and mortgage nurture workflows. Scale is $197/month; buildouts start at $3,000.",
-      },
-      {
-        q: "What does the Mortgage Suite buildout include?",
-        a: "House of Karma builds your branding, website, CRM setup and lead-source connections on the Scale plan. Buildouts start at $3,000 as a one-time cost, alongside Scale at $197 per month.",
+        a: "Studio Escrow supports medical and wellness practices, med spas, hormone clinics, men's health, real estate, mortgage, home services, agencies, e-commerce, restaurants, events, and professional services. Industry-specific setups connect your pipeline, communications, and workflows.",
       },
     ],
   },
@@ -48,7 +41,7 @@ export const faqGroups: { id: string; title: string; items: FaqEntry[] }[] = [
     items: [
       {
         q: "What can the AI tools do?",
-        a: "Studio Escrow advertises AI tools for reception, conversations, follow-up, content, reporting, and workflow assistance. Scale includes AI Studio and Claude integration. Confirm availability, usage allowances, and charges for your plan. Configure the tools for your business and review AI outputs; they do not replace professional judgment.",
+        a: "Studio Escrow includes AI tools for reception, conversations, follow-up, content, reporting, and workflow assistance. The Business plan includes AI Studio with Claude. Configure the tools for your business and review AI outputs; they do not replace professional judgment, and AI features never diagnose or give medical advice.",
       },
     ],
   },
@@ -58,11 +51,11 @@ export const faqGroups: { id: string; title: string; items: FaqEntry[] }[] = [
     items: [
       {
         q: "What is included in the Medical Suite?",
-        a: "Medical Suite includes a HIPAA-ready CRM, BAA, encrypted patient communications, AI receptionist, secure scheduling, review generation, and referral tracking. It complements your EHR. Each practice remains responsible for its own comprehensive HIPAA compliance program.",
+        a: `The Medical Suite includes everything in the Business plan plus a HIPAA-ready environment with a signed Business Associate Agreement (BAA), patient CRM and referral tracking, AI medical receptionist, patient portals, lab report AI, HIPAA dashboard, EMR integrations scoped to your practice, and the full Workforce suite. ${HIPAA_RESPONSIBILITY}`,
       },
       {
         q: "How is the Medical Suite priced for multiple locations?",
-        a: "The Medical Suite is $597 per month for each practice location, and every location is covered by a BAA. It works alongside your existing EHR, and your practice remains responsible for its HIPAA compliance program.",
+        a: `The Medical Suite is ${PLANS.medical.label}, and every location is covered by a BAA. It works alongside your existing EMR or EHR, and ${HIPAA_RESPONSIBILITY.toLowerCase()}`,
       },
     ],
   },

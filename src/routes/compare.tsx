@@ -477,8 +477,8 @@ function ComparePageComponent() {
               <div className={s.headPrice}>{currentCompetitor.startingPrice}</div>
             </div>
             <div className={s.escrowHead}>
-              <div className={s.headName}>EscrowOS</div>
-              <div className={s.headPrice}>Starting at $97/mo</div>
+              <div className={s.headName}>Studio Escrow</div>
+              <div className={s.headPrice}>Starting at $197/mo</div>
             </div>
           </div>
 
@@ -513,9 +513,9 @@ function ComparePageComponent() {
             </div>
             <div className={s.escrowCost}>
               <span className={s.costLabel}>Total Cost</span>
-              <span className={s.escrowCostValue}>from $97</span>
+              <span className={s.escrowCostValue}>from $197</span>
               <span className={s.escrowCostNote}>
-                Even our most advanced plan maxes out at $497/mo
+                The Business plan is $197/mo; the Medical Suite starts at $597/mo per location.
               </span>
             </div>
           </div>

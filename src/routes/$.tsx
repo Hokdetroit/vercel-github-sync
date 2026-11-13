@@ -1,37 +1,85 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 
 /**
- * Catch-all route serving the other Studio Escrow mirror pages as 1:1 clones.
- * Each mirror HTML in /public/mirror was copied to a `<name>-clone.html` with
- * missing media rewritten to the Webflow CDN. We load the matching clone in a
- * full-viewport iframe so every <script> (GSAP, Lenis, ScrollTrigger, video
- * lifecycle, inline animations) executes verbatim, exactly as the source.
+ * Catch-all route.
  *
- * URL -> clone mapping:
- *   /about-us            -> /about-us-clone.html
- *   /blog/<slug>         -> /blog/<slug>-clone.html
- *   /case-studies/<slug> -> /case-studies/<slug>-clone.html
+ * - `/index-clone` → 301 redirect to `/` (the homepage content now lives at /).
+ * - A known set of mirror slugs → the matching `<slug>-clone.html` served in a
+ *   full-viewport iframe so every <script> executes verbatim.
+ * - Anything else → a real 404 status with a helpful page linking to the
+ *   Medical Suite, Platform, Pricing and Book a demo.
  */
+
+const MIRROR_SLUGS = new Set([
+  "about-us",
+  "get-started",
+  "privacy-policy",
+  "terms-of-service",
+  "industries/health-cpg",
+  "industries/health-tech",
+  "industries/research-peptides",
+  "industries/telehealth",
+  "partners/downloads/healthcare-application-checklist",
+  "partners/downloads/healthcare-certification-step-by-step-guide",
+  "partners/downloads/legitscript-101-guide",
+  "partners/downloads/legitscript-certification-for-telehealth-healthcare",
+  "partners/downloads/legitscript-enterprise-partner-for-healthcare-telehealth",
+  "case-studies/anagen",
+  "case-studies/conditionstick",
+  "case-studies/drwell",
+  "case-studies/eve-health",
+  "case-studies/find-lina",
+  "case-studies/genoplex",
+  "case-studies/graymatter",
+  "case-studies/hyperfuel",
+  "case-studies/mevo-health",
+  "case-studies/nudalabs",
+  "case-studies/olivara",
+  "case-studies/peptilab",
+  "case-studies/saga",
+  "case-studies/trimrx",
+  "case-studies/verve",
+  "case-studies/vetgo",
+  "case-studies/vitalharmony",
+  "case-studies/wellvia",
+  "case-studies/zaon",
+]);
+
 export const Route = createFileRoute("/$")({
-  head: ({ params }) => {
-    const slug = params._splat ?? "";
-    return {
-      meta: [
-        { title: `Studio Escrow — ${slug}` },
-        {
-          name: "description",
-          content: "Studio Escrow — All-in-One CRM, AI & Business Automation.",
-        },
-        { property: "og:type", content: "website" },
-      ],
-    };
+  head: () => ({
+    meta: [
+      { title: "Page not found | Studio Escrow" },
+      {
+        name: "description",
+        content:
+          "This page could not be found. Explore the Medical Suite, Platform, Pricing, or book a demo.",
+      },
+      { property: "og:type", content: "website" },
+    ],
+  }),
+  beforeLoad: ({ params }) => {
+    const slug = (params._splat ?? "").replace(/\/+$/, "");
+    // The old homepage mirror is now the real homepage.
+    if (slug === "index-clone") {
+      throw redirect({ to: "/" });
+    }
+    if (slug && MIRROR_SLUGS.has(slug)) {
+      return { mirrorSlug: slug, isNotFound: false };
+    }
+    // Unknown URL → render the 404 component (real 404 status).
+    return { mirrorSlug: "", isNotFound: true };
   },
   component: MirrorPage,
 });
 
 function MirrorPage() {
   const { _splat } = Route.useParams();
-  const slug = (_splat ?? "").replace(/\/+$/, "");
+  const ctx = Route.useRouteContext();
+  if (ctx.isNotFound) {
+    return <NotFound />;
+  }
+  const slug = (ctx.mirrorSlug ?? (_splat ?? "")).replace(/\/+$/, "");
   const src = `/${slug}-clone.html`;
   return (
     <iframe
@@ -51,3 +99,80 @@ function MirrorPage() {
     />
   );
 }
+
+function NotFound() {
+  const navigate = useNavigate();
+  return (
+    <section
+      style={{
+        minHeight: "70vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "2rem",
+      }}
+    >
+      <div style={{ maxWidth: 560, textAlign: "center" }}>
+        <p
+          style={{
+            color: "var(--blue)",
+            fontWeight: 600,
+            letterSpacing: "0.06em",
+            textTransform: "uppercase",
+            fontSize: 13,
+          }}
+        >
+          404 — Page not found
+        </p>
+        <h1
+          style={{
+            fontSize: "clamp(28px, 5vw, 44px)",
+            margin: "0.5rem 0 1rem",
+            letterSpacing: "-0.03em",
+          }}
+        >
+          We couldn't find that page.
+        </h1>
+        <p style={{ color: "var(--grey)", margin: "0 0 1.75rem", lineHeight: 1.6 }}>
+          The link may be old or moved. Here's where to go from here.
+        </p>
+        <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", justifyContent: "center" }}>
+          <Link to="/medical-suite" style={linkBtn}>
+            Explore the Medical Suite
+          </Link>
+          <Link to="/features" style={linkBtn}>
+            Platform & features
+          </Link>
+          <Link to="/pricing" style={linkBtn}>
+            See pricing
+          </Link>
+          <button
+            type="button"
+            onClick={() => navigate({ to: "/schedule-demo" })}
+            style={{ ...linkBtn, background: "var(--ink)", color: "#fff", borderColor: "var(--ink)" }}
+          >
+            Book a demo
+          </button>
+        </div>
+        <div style={{ marginTop: "1.5rem" }}>
+          <Link to="/" style={{ color: "var(--blue)", textDecoration: "none" }}>
+            ← Back to home
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const linkBtn = {
+  display: "inline-flex",
+  alignItems: "center",
+  padding: "0.6rem 1.1rem",
+  border: "1px solid var(--line)",
+  borderRadius: 99,
+  background: "#fff",
+  color: "var(--ink)",
+  textDecoration: "none",
+  fontSize: 15,
+  fontWeight: 500,
+} as const;

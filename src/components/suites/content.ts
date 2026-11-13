@@ -199,7 +199,7 @@ export const suites = {
     connectionLabel: "Explore the real estate nurture system",
     bandTitle: "Not another tool to set up. A system built around you.",
     bandBody:
-      "The Mortgage Suite pairs the Scale platform with a done-for-you buildout. Map your lead sources, tailor your pipeline and launch follow-up workflows with a team that handles the implementation.",
+      "The Mortgage Suite pairs the Business platform with a done-for-you buildout. Map your lead sources, tailor your pipeline and launch follow-up workflows with a team that handles the implementation.",
     faqs: [
       [
         "Is this a loan origination system?",

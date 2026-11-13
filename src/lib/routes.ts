@@ -1,292 +1,50 @@
 /**
- * Single source of truth for every built route. Header (mega menu), footer,
- * breadcrumbs, sitemap, canonical tags and link rewriting all read from here.
+ * Single source of truth for every route — built and planned.
+ *
+ * Header (mega menu), footer, breadcrumbs, sitemap, canonical tags, the 404
+ * page, link rewriting and QA all read from here. Planned pages never appear
+ * in menus or the sitemap.
+ *
+ * The registry data lives in route-registry-a.ts and route-registry-b.ts;
+ * this module is the accessor layer that combines them and re-exports the
+ * existing API so existing imports keep working.
  */
+import { SITE_URL as CONFIG_URL } from "./site-config";
+import { routeRegistryPartA, type SiteRoute } from "./route-registry-a";
+import { routeRegistryPartB } from "./route-registry-b";
 
-export const SITE_URL = "https://studioescrow.cloud";
+export type { SiteRoute, RouteStatus, Section } from "./route-registry-a";
+
+export const SITE_URL = CONFIG_URL;
 
 /** Version both assets together to prevent stale styles from mismatching the menu markup. */
-const MEGA_MENU_VERSION = "8";
+const MEGA_MENU_VERSION = "9";
 export const MEGA_MENU_SRC = `/assets/mega-menu/mega-menu.js?v=${MEGA_MENU_VERSION}`;
 export const MEGA_MENU_CSS = `/assets/mega-menu/mega-menu.css?v=${MEGA_MENU_VERSION}`;
 export const SITE_NAME = "Studio Escrow";
 
 export const INDEXING_ENABLED = import.meta.env.VITE_INDEXING_ENABLED === "true";
 
-export type RouteStatus = "built";
-
-export interface SiteRoute {
-  path: string;
-  name: string;
-  title: string;
-  description: string;
-  status: RouteStatus;
-  /** "mirror" = existing designed page served from the original HTML; "app" = React page. */
-  source: "mirror" | "app";
-  mirrorFile?: string;
-}
-
-export const routes = {
-  home: {
-    path: "/",
-    name: "Home",
-    title: "Studio Escrow — All-in-One CRM, AI & Business Automation",
-    description:
-      "Run your CRM, marketing, sales, communications, workflows, and AI in one connected platform. Explore Studio Escrow Growth, Scale, Medical, and Mortgage suites.",
-    status: "built",
-    source: "mirror",
-    mirrorFile: "index",
-  },
-  features: {
-    path: "/features",
-    name: "Features",
-    title: "Features | Studio Escrow",
-    description:
-      "Explore Studio Escrow CRM, marketing, AI and automation in an interactive feature universe. Discover custom Medical Suite EMRs, patient portals, dashboards and integrations.",
-    status: "built",
-    source: "app",
-  },
-  integrations: {
-    path: "/integrations",
-    name: "Integrations",
-    title: "Integrations & Connections | Studio Escrow",
-    description:
-      "Studio Escrow connects natively with 50+ platforms and through Zapier, Make, and webhooks with 6,000+ apps. Browse payment, social, CRM, and healthcare integrations.",
-    status: "built",
-    source: "app",
-  },
-  reputation: {
-    path: "/reputation",
-    name: "Reputation & Local SEO",
-    title: "Reputation & Local SEO | Studio Escrow",
-    description:
-      "Dominate local search and automate 5-star reviews. Review gating, SEO boost, Yext directory sync, and AI auto-posting with Studio Escrow.",
-    status: "built",
-    source: "app",
-  },
-  pricing: {
-    path: "/pricing",
-    name: "Pricing",
-    title: "Pricing | Studio Escrow",
-    description:
-      "Compare Studio Escrow Growth, Scale, Medical Suite, and Mortgage Suite plans. Simple monthly pricing with usage-based services billed separately.",
-    status: "built",
-    source: "app",
-  },
-  crmAutomations: {
-    path: "/crm-automations",
-    name: "CRM & Automations",
-    title: "CRM & Automations | Studio Escrow",
-    description:
-      "Contacts, pipelines and every conversation in one CRM, with multi-step workflows that capture, nurture, convert and retain customers automatically.",
-    status: "built",
-    source: "app",
-  },
-  aiAgents: {
-    path: "/ai-agents",
-    name: "AI Agents",
-    title: "AI Agents | Studio Escrow",
-    description:
-      "AI agents that triage, respond, resolve and escalate — handling repeatable conversations around the clock while your team stays in control.",
-    status: "built",
-    source: "app",
-  },
-  aiStudio: {
-    path: "/ai-studio",
-    name: "AI Studio",
-    title: "AI Studio | Studio Escrow",
-    description:
-      "Explore Ask AI, no-code tools, business knowledge and connected agent workflows. See how AI Studio brings your CRM and automation together.",
-    status: "built",
-    source: "app",
-  },
-  medicalSuite: {
-    path: "/medical-suite",
-    name: "Medical Suite",
-    title: "Medical Suite | Studio Escrow",
-    description:
-      "Connect patient CRM, AI receptionist, scheduling, intake and follow-up with a managed, HIPAA-ready Medical Suite for your practice.",
-    status: "built",
-    source: "app",
-  },
-  mortgageSuite: {
-    path: "/mortgage-suite",
-    name: "Mortgage Suite",
-    title: "Mortgage Suite | Studio Escrow",
-    description:
-      "Connect lead capture, CRM, AI-assisted response, long-term nurture and referral follow-up with a done-for-you Mortgage Suite.",
-    status: "built",
-    source: "app",
-  },
-  realEstateSuite: {
-    path: "/real-estate-suite",
-    name: "Real Estate Suite",
-    title: "Real Estate Suite | Studio Escrow",
-    description:
-      "Connect buyer and seller leads, real estate CRM, AI-assisted follow-up, listing campaigns and past-client referrals in one done-for-you workspace.",
-    status: "built",
-    source: "app",
-  },
-  scheduleDemo: {
-    path: "/schedule-demo",
-    name: "Book a Demo",
-    title: "Book a Demo | Studio Escrow",
-    description:
-      "Book a Studio Escrow demo. Tell us about your business and the tools you use today, and we will walk you through the right setup.",
-    status: "built",
-    source: "app",
-  },
-  contact: {
-    path: "/contact",
-    name: "Contact",
-    title: "Contact | Studio Escrow",
-    description:
-      "Get in touch with the Studio Escrow team with questions about the platform, plans, or getting set up.",
-    status: "built",
-    source: "app",
-  },
-  about: {
-    path: "/about",
-    name: "About",
-    title: "About | Studio Escrow",
-    description:
-      "Studio Escrow is a connected business operating system for CRM, AI agents, automation, workforce operations, websites and healthcare systems.",
-    status: "built",
-    source: "app",
-  },
-  caseStudies: {
-    path: "/case-studies",
-    name: "Case Studies",
-    title: "Case Studies | Studio Escrow",
-    description:
-      "Case studies from businesses running on Studio Escrow. New stories are being prepared and will be published here.",
-    status: "built",
-    source: "app",
-  },
-  faq: {
-    path: "/faq",
-    name: "FAQ",
-    title: "FAQ | Studio Escrow",
-    description:
-      "Answers to common questions about Studio Escrow pricing, the platform, AI tools, the Medical Suite, and getting started.",
-    status: "built",
-    source: "app",
-  },
-  complianceSecurity: {
-    path: "/compliance-security",
-    name: "Compliance and Security",
-    title: "Compliance and Security | Studio Escrow",
-    description:
-      "How Studio Escrow approaches data protection and access controls, plus the HIPAA-ready Medical Suite with a Business Associate Agreement available.",
-    status: "built",
-    source: "app",
-  },
-  doItForYou: {
-    path: "/do-it-for-you",
-    name: "Do It For You",
-    title: "Do It For You | Studio Escrow",
-    description:
-      "Done-for-you Studio Escrow implementation: branding, website, CRM setup, lead-source connections, AI agent setup and workflow builds.",
-    status: "built",
-    source: "app",
-  },
-  unifiedInbox: {
-    path: "/unified-inbox",
-    name: "Unified Inbox",
-    title: "Unified Inbox | Studio Escrow",
-    description:
-      "One inbox for SMS, email, social, webchat and calls — matched to one CRM contact record, with AI triage, routing, workflows and built-in consent controls.",
-    status: "built",
-    source: "app",
-  },
-  knowledgeBase: {
-    path: "/knowledge-base",
-    name: "Knowledge Base",
-    title: "Knowledge Base | Studio Escrow",
-    description:
-      "Studio Escrow help center. Guides for getting started, CRM and pipelines, communications, automations, AI tools and the Medical Suite.",
-    status: "built",
-    source: "app",
-  },
-  enterprisePricing: {
-    path: "/enterprise-pricing",
-    name: "Enterprise Pricing",
-    title: "Enterprise Pricing | Studio Escrow",
-    description:
-      "Custom Studio Escrow pricing for larger teams and multi-location groups, with custom integrations, portals and dedicated onboarding.",
-    status: "built",
-    source: "app",
-  },
-  calculator: {
-    path: "/calculator",
-    name: "Savings Calculator",
-    title: "Savings Calculator | Studio Escrow",
-    description:
-      "Estimate what consolidating your tools into Studio Escrow could look like, based entirely on the figures you enter.",
-    status: "built",
-    source: "app",
-  },
-  compare: {
-    path: "/compare",
-    name: "Compare",
-    title: "Compare | Studio Escrow",
-    description:
-      "A plain-language look at running your business on Studio Escrow versus using separate, disconnected tools.",
-    status: "built",
-    source: "app",
-  },
-  privacy: {
-    path: "/privacy",
-    name: "Privacy Policy",
-    title: "Privacy Policy | Studio Escrow",
-    description: "The Studio Escrow privacy policy.",
-    status: "built",
-    source: "app",
-  },
-  terms: {
-    path: "/terms",
-    name: "Terms of Service",
-    title: "Terms of Service | Studio Escrow",
-    description: "The Studio Escrow terms of service.",
-    status: "built",
-    source: "app",
-  },
-  agenciesConsultants: {
-    path: "/agencies-consultants",
-    name: "Agencies & Consultants",
-    title: "Agencies & Consultants | Scale Your Expertise | Studio Escrow",
-    description:
-      "Automate lead generation, sell high-ticket courses, and manage your consulting pipeline all from one powerful platform. Calculate your churn reduction savings.",
-    status: "built",
-    source: "app",
-  },
-  patientPortals: {
-    path: "/patient-portals",
-    name: "Custom Patient Portals",
-    title: "Custom Patient Portals & EMR | Studio Escrow",
-    description:
-      "Custom EMR systems, authenticated patient portals, encrypted cloud storage and HIPAA-ready workflows — built around your practice, with at-home diagnostic integrations.",
-    status: "built",
-    source: "app",
-  },
-} as const satisfies Record<string, SiteRoute>;
+export const routes = { ...routeRegistryPartA, ...routeRegistryPartB } as const satisfies Record<
+  string,
+  SiteRoute
+>;
 
 export type RouteId = keyof typeof routes;
 
 export const allRoutes: SiteRoute[] = Object.values(routes);
-
-export const builtPaths: string[] = allRoutes
-  .filter((r) => r.status === "built")
-  .map((r) => r.path);
+export const liveRoutes: SiteRoute[] = allRoutes.filter((r) => r.status === "live");
+export const plannedRoutes: SiteRoute[] = allRoutes.filter((r) => r.status === "planned");
+export const livePaths: string[] = liveRoutes.map((r) => r.path);
 
 export const href = (id: RouteId): string => routes[id].path;
 
 export const canonicalUrl = (path: string): string =>
   path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
 
-/** Pages that are not built yet in this project resolve to the same path on the live site. */
+/** Pages that are not built yet resolve to the same path on the live site. */
 export const resolvePath = (path: string): string =>
-  builtPaths.includes(path) ? path : `${SITE_URL}${path}`;
+  livePaths.includes(path) ? path : `${SITE_URL}${path}`;
 
 export const footerLinks: { id: RouteId; label: string }[] = [
   { id: "features", label: "Features" },
@@ -305,6 +63,11 @@ export const footerLinks: { id: RouteId; label: string }[] = [
 
 /** Fallback nav shown inside <noscript> before the mega menu script mounts. */
 export const noscriptNavLinks: RouteId[] = ["home", "features", "pricing", "scheduleDemo"];
+
+/** Look up a route by its exact path. */
+export function routeByPath(path: string): SiteRoute | undefined {
+  return allRoutes.find((r) => r.path === path);
+}
 
 export function routeMetadata(id: RouteId) {
   const route = routes[id];
