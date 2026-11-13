@@ -79,7 +79,7 @@ function MirrorPage() {
   if (ctx.isNotFound) {
     return <NotFound />;
   }
-  const slug = (ctx.mirrorSlug ?? (_splat ?? "")).replace(/\/+$/, "");
+  const slug = (ctx.mirrorSlug ?? _splat ?? "").replace(/\/+$/, "");
   const src = `/${slug}-clone.html`;
   return (
     <iframe
@@ -149,7 +149,12 @@ function NotFound() {
           <button
             type="button"
             onClick={() => navigate({ to: "/schedule-demo" })}
-            style={{ ...linkBtn, background: "var(--ink)", color: "#fff", borderColor: "var(--ink)" }}
+            style={{
+              ...linkBtn,
+              background: "var(--ink)",
+              color: "#fff",
+              borderColor: "var(--ink)",
+            }}
           >
             Book a demo
           </button>

@@ -42,7 +42,10 @@ export function FaqBlock({ items, routeId }: { items: FaqItem[]; routeId: RouteI
         </div>
       </div>
       <JsonLd data={jsonLd} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ url }) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({ url }) }}
+      />
     </section>
   );
 }

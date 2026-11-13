@@ -5,13 +5,7 @@
 import type { Lane } from "./site-config";
 
 export type RouteStatus = "live" | "planned";
-export type Section =
-  | "Core"
-  | "Medical Suite"
-  | "Workforce"
-  | "Platform"
-  | "AI"
-  | "Resources";
+export type Section = "Core" | "Medical Suite" | "Workforce" | "Platform" | "AI" | "Resources";
 
 export interface SiteRoute {
   path: string;
@@ -329,8 +323,7 @@ export const routeRegistryPartA = {
     path: "/workforce/projects",
     name: "Projects",
     title: "Projects | Studio Escrow",
-    description:
-      "Projects, notes and tasks connected to your CRM contacts and team.",
+    description: "Projects, notes and tasks connected to your CRM contacts and team.",
     status: "planned",
     section: "Workforce",
     lane: "workforce",

@@ -35,10 +35,7 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <MirroredPage
-        src="/index-clone.html"
-        title={routes.home.title}
-      />
+      <MirroredPage src="/index-clone.html" title={routes.home.title} />
       {/* Server-rendered, crawlable content behind the iframe. Visually hidden
           from sighted users but present in the initial HTML for text readers
           and crawlers. */}

@@ -9,7 +9,9 @@ export function Breadcrumbs({ routeId }: { routeId: RouteId }) {
   const home = routes.home;
   const page = routes[routeId];
   const showSection = page.section !== "Core";
-  const sectionRoute = Object.values(routes).find((r) => r.section === page.section && r.path !== page.path);
+  const sectionRoute = Object.values(routes).find(
+    (r) => r.section === page.section && r.path !== page.path,
+  );
 
   const items = [
     { name: home.name, url: canonicalUrl(home.path) },

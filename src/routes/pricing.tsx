@@ -53,13 +53,23 @@ const COMPARISON: ComparisonGroup[] = [
   {
     group: "Medical Suite",
     rows: [
-      { name: "HIPAA-ready environment with a signed BAA", business: false, medical: true, custom: true },
+      {
+        name: "HIPAA-ready environment with a signed BAA",
+        business: false,
+        medical: true,
+        custom: true,
+      },
       { name: "Patient CRM and referral tracking", business: false, medical: true, custom: true },
       { name: "AI medical receptionist", business: false, medical: true, custom: true },
       { name: "Patient portals", business: false, medical: true, custom: true },
       { name: "Lab report AI", business: false, medical: true, custom: true },
       { name: "HIPAA dashboard", business: false, medical: true, custom: true },
-      { name: "EMR integrations scoped to your practice", business: false, medical: true, custom: true },
+      {
+        name: "EMR integrations scoped to your practice",
+        business: false,
+        medical: true,
+        custom: true,
+      },
       { name: "Full Workforce suite", business: false, medical: true, custom: true },
     ],
   },
@@ -86,7 +96,10 @@ const USAGE_ITEMS = [
   { title: "Messaging", body: "SMS and email sending is billed by usage on top of your plan." },
   { title: "Calling", body: "Voice minutes and phone numbers are charged as you use them." },
   { title: "AI usage", body: "AI agent conversations and generation draw from usage allowances." },
-  { title: "Onboarding", body: "Onboarding is quoted on the demo call. Optional ongoing management is quoted on the demo call." },
+  {
+    title: "Onboarding",
+    body: "Onboarding is quoted on the demo call. Optional ongoing management is quoted on the demo call.",
+  },
 ];
 
 const FAQS = [

@@ -43,7 +43,17 @@ export function StepsList({ steps }: { steps: { title: string; body: ReactNode }
   return (
     <ol className="se-steps" style={{ counterReset: "step", padding: 0, listStyle: "none" }}>
       {steps.map((step, i) => (
-        <li key={i} data-reveal="true" style={{ display: "grid", gridTemplateColumns: "2.5rem 1fr", gap: "1rem", padding: "1rem 0", borderBottom: "1px solid var(--line)" }}>
+        <li
+          key={i}
+          data-reveal="true"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "2.5rem 1fr",
+            gap: "1rem",
+            padding: "1rem 0",
+            borderBottom: "1px solid var(--line)",
+          }}
+        >
           <span style={{ fontWeight: 600, color: "var(--blue)" }}>{i + 1}.</span>
           <div>
             <h3 className="ma3IoW_h5">{step.title}</h3>
@@ -67,11 +77,23 @@ export function SpecTable({
 }) {
   return (
     <table className="se-spec" style={{ width: "100%", borderCollapse: "collapse" }}>
-      {caption ? <caption style={{ textAlign: "left", padding: "0.5rem 0", color: "var(--grey)" }}>{caption}</caption> : null}
+      {caption ? (
+        <caption style={{ textAlign: "left", padding: "0.5rem 0", color: "var(--grey)" }}>
+          {caption}
+        </caption>
+      ) : null}
       <thead>
         <tr>
           {headers.map((h, i) => (
-            <th key={i} scope="col" style={{ textAlign: "left", padding: "0.75rem", borderBottom: "2px solid var(--ink)" }}>
+            <th
+              key={i}
+              scope="col"
+              style={{
+                textAlign: "left",
+                padding: "0.75rem",
+                borderBottom: "2px solid var(--ink)",
+              }}
+            >
               {h}
             </th>
           ))}
@@ -100,10 +122,31 @@ export function LimitsSection({ items }: { items: ReactNode[] }) {
         <h2 id="limits-title" className="ma3IoW_h2" data-reveal="true">
           What it doesn't do
         </h2>
-        <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: "0.75rem", marginTop: "1.5rem" }}>
+        <ul
+          style={{
+            listStyle: "none",
+            padding: 0,
+            display: "grid",
+            gap: "0.75rem",
+            marginTop: "1.5rem",
+          }}
+        >
           {items.map((item, i) => (
-            <li key={i} data-reveal="true" style={{ display: "grid", gridTemplateColumns: "1.5rem 1fr", gap: "0.5rem", padding: "0.75rem", border: "1px solid var(--line)", borderRadius: 12 }}>
-              <span aria-hidden="true" style={{ color: "var(--grey)" }}>—</span>
+            <li
+              key={i}
+              data-reveal="true"
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1.5rem 1fr",
+                gap: "0.5rem",
+                padding: "0.75rem",
+                border: "1px solid var(--line)",
+                borderRadius: 12,
+              }}
+            >
+              <span aria-hidden="true" style={{ color: "var(--grey)" }}>
+                —
+              </span>
               <span className="ma3IoW_bodyM">{item}</span>
             </li>
           ))}

@@ -120,8 +120,7 @@ export const routeRegistryPartB = {
     path: "/payments-invoicing",
     name: "Payments & Invoicing",
     title: "Payments & Invoicing | Studio Escrow",
-    description:
-      "Send invoices, collect payments and track payment status connected to your CRM.",
+    description: "Send invoices, collect payments and track payment status connected to your CRM.",
     status: "planned",
     section: "Platform",
     lane: "general",
@@ -144,8 +143,7 @@ export const routeRegistryPartB = {
     path: "/call-tracking",
     name: "Call Tracking",
     title: "Call Tracking | Studio Escrow",
-    description:
-      "Call tracking and recording connected to your CRM contacts and workflows.",
+    description: "Call tracking and recording connected to your CRM contacts and workflows.",
     status: "planned",
     section: "Platform",
     lane: "general",
@@ -220,8 +218,7 @@ export const routeRegistryPartB = {
     path: "/glossary",
     name: "Glossary",
     title: "Glossary | Studio Escrow",
-    description:
-      "Plain-language definitions for healthcare CRM, HIPAA and automation terms.",
+    description: "Plain-language definitions for healthcare CRM, HIPAA and automation terms.",
     status: "planned",
     section: "Resources",
     lane: "general",
