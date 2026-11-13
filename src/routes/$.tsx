@@ -1,9 +1,11 @@
 import { createFileRoute, notFound, redirect, useNavigate } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
+import { ComponentsReview } from "@/components/site/components-review";
 
 /**
  * Catch-all route.
  *
+ * - `/_components` → hidden component review page (noindex, not in sitemap).
  * - `/index-clone` → 301 redirect to `/` (the homepage content now lives at /).
  * - A known set of mirror slugs → the matching `<slug>-clone.html` served in a
  *   full-viewport iframe so every <script> executes verbatim.
@@ -47,29 +49,34 @@ const MIRROR_SLUGS = new Set([
 ]);
 
 export const Route = createFileRoute("/$")({
-  head: () => ({
-    meta: [
-      { title: "Page not found | Studio Escrow" },
-      {
-        name: "description",
-        content:
-          "This page could not be found. Explore the Medical Suite, Platform, Pricing, or book a demo.",
-      },
-      { property: "og:type", content: "website" },
-    ],
-  }),
+  head: ({ params }) => {
+    const slug = (params._splat ?? "").replace(/\/+$/, "");
+    const isReview = slug === "_components";
+    const title = isReview ? "Component review | Studio Escrow" : "Page not found | Studio Escrow";
+    const description = isReview
+      ? "Internal component review page. Not indexed."
+      : "This page could not be found. Explore the Medical Suite, Platform, Pricing, or book a demo.";
+    const robots = isReview ? "noindex, nofollow" : "index, follow";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { name: "robots", content: robots },
+        { property: "og:type", content: "website" },
+      ],
+    };
+  },
   beforeLoad: ({ params }) => {
     const slug = (params._splat ?? "").replace(/\/+$/, "");
     // The old homepage mirror is now the real homepage.
     if (slug === "index-clone") {
       throw redirect({ to: "/", statusCode: 301 });
     }
-    if (slug && MIRROR_SLUGS.has(slug)) {
-      return { mirrorSlug: slug };
+    // Hidden internal review page and known mirror slugs render in the
+    // component below. Anything else → a real 404 status.
+    if (slug !== "_components" && !(slug && MIRROR_SLUGS.has(slug))) {
+      throw notFound();
     }
-    // Unknown URL → real 404. notFound() is caught by the nearest not-found
-    // boundary and TanStack Start serves it with a 404 HTTP status.
-    throw notFound();
   },
   component: MirrorPage,
   notFoundComponent: NotFound,
@@ -77,8 +84,13 @@ export const Route = createFileRoute("/$")({
 
 function MirrorPage() {
   const { _splat } = Route.useParams();
-  const ctx = Route.useRouteContext();
-  const slug = (ctx.mirrorSlug ?? _splat ?? "").replace(/\/+$/, "");
+  const slug = (_splat ?? "").replace(/\/+$/, "");
+
+  // Hidden internal component review page.
+  if (slug === "_components") {
+    return <ComponentsReview />;
+  }
+
   const src = `/${slug}-clone.html`;
   return (
     <iframe
