@@ -33,6 +33,7 @@ export function SiteHeader() {
               {id === "home" ? "Studio Escrow" : routes[id].name}
             </a>
           ))}
+          <a href="/schedule-demo?lane=general">Book a demo</a>
         </nav>
       </noscript>
     </header>

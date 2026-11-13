@@ -18,7 +18,7 @@ export type { SiteRoute, RouteStatus, Section } from "./route-registry-a";
 export const SITE_URL = CONFIG_URL;
 
 /** Version both assets together to prevent stale styles from mismatching the menu markup. */
-const MEGA_MENU_VERSION = "9";
+const MEGA_MENU_VERSION = "10";
 export const MEGA_MENU_SRC = `/assets/mega-menu/mega-menu.js?v=${MEGA_MENU_VERSION}`;
 export const MEGA_MENU_CSS = `/assets/mega-menu/mega-menu.css?v=${MEGA_MENU_VERSION}`;
 export const SITE_NAME = "Studio Escrow";
@@ -62,7 +62,14 @@ export const footerLinks: { id: RouteId; label: string }[] = [
 ];
 
 /** Fallback nav shown inside <noscript> before the mega menu script mounts. */
-export const noscriptNavLinks: RouteId[] = ["home", "features", "pricing", "scheduleDemo"];
+export const noscriptNavLinks: RouteId[] = [
+  "home",
+  "medicalSuite",
+  "features",
+  "aiAgents",
+  "pricing",
+  "resources",
+];
 
 /** Look up a route by its exact path. */
 export function routeByPath(path: string): SiteRoute | undefined {
