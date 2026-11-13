@@ -66,7 +66,7 @@ export const Route = createFileRoute("/$")({
       ],
     };
   },
-  beforeLoad: ({ params }) => {
+  beforeLoad: ({ params }): never => {
     const slug = (params._splat ?? "").replace(/\/+$/, "");
     // The old homepage mirror is now the real homepage.
     if (slug === "index-clone") {
@@ -77,6 +77,8 @@ export const Route = createFileRoute("/$")({
     if (slug !== "_components" && !(slug && MIRROR_SLUGS.has(slug))) {
       throw notFound();
     }
+    // Non-throwing paths (review page + mirror slugs) contribute no context.
+    return undefined as never;
   },
   component: MirrorPage,
   notFoundComponent: NotFound,
