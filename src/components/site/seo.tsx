@@ -1,6 +1,4 @@
-import type { ReactNode } from "react";
 import { canonicalUrl, routes, type RouteId } from "@/lib/routes";
-import { JsonLd } from "./json-ld";
 
 /**
  * Sets title, description, canonical, Open Graph and Twitter meta for a page.
@@ -44,5 +42,3 @@ export function Seo({
     </>
   );
 }
-
-export type { ReactNode };

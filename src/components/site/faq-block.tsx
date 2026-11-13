@@ -1,5 +1,4 @@
 import { JsonLd } from "./json-ld";
-import { canonicalUrl, routes, type RouteId } from "@/lib/routes";
 
 export interface FaqItem {
   q: string;
@@ -11,8 +10,7 @@ export interface FaqItem {
  * so the two can never drift. Collapsed visually (details/summary) but the
  * full text is in the HTML on load.
  */
-export function FaqBlock({ items, routeId }: { items: FaqItem[]; routeId: RouteId }) {
-  const url = canonicalUrl(routes[routeId].path);
+export function FaqBlock({ items }: { items: FaqItem[] }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -42,10 +40,6 @@ export function FaqBlock({ items, routeId }: { items: FaqItem[]; routeId: RouteI
         </div>
       </div>
       <JsonLd data={jsonLd} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify({ url }) }}
-      />
     </section>
   );
 }
