@@ -126,7 +126,7 @@ export function MedicalSuitePage() {
   };
 
   return (
-    <main id="main" className={`${s.page} font-sans`}>
+    <div className={`${s.page} font-sans`}>
       <Seo
         routeId="medicalSuite"
         title="Medical Suite | Studio Escrow"
@@ -379,6 +379,6 @@ export function MedicalSuitePage() {
       <div className={s.msLastUpdated}>
         <LastUpdated date={TODAY} />
       </div>
-    </main>
+    </div>
   );
 }

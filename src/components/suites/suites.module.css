@@ -987,7 +987,8 @@
   margin-top: 28px;
 }
 .msModule,
-.msModuleLink {
+.msModuleLink,
+.msModuleCard {
   background: var(--card, #fff);
   border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
   border-radius: 14px;
@@ -1000,10 +1001,25 @@
     box-shadow 0.2s ease,
     border-color 0.2s ease;
 }
-.msModuleLink:hover {
+.msModuleLink:hover,
+.msModuleCard:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--blue) 35%, transparent);
   border-color: color-mix(in srgb, var(--blue) 40%, transparent);
+}
+.msModule h3,
+.msModuleLink h3,
+.msModuleCard h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.msModule p,
+.msModuleLink p,
+.msModuleCard p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
 }
 .msModule h3,
 .msModuleLink h3 {

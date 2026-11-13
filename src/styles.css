@@ -73,6 +73,7 @@
   --line: #e3e3e3;
   --paper: #fff;
   --soft: #f4f6f7;
+  --surface: #eef1f3;
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
