@@ -1,5 +1,7 @@
 import { href } from "@/lib/routes";
 import { MortgagePartners, MortgageIntegrations } from "@/components/mortgage/mortgage-ecosystem";
+import { MortgageNurture } from "@/components/mortgage/mortgage-nurture";
+import { MortgageCalculator } from "@/components/mortgage/mortgage-calculator";
 import { MedicalAdvancedFeatures } from "./medical-advanced";
 import s from "../mortgage/mortgage.module.css";
 
@@ -35,7 +37,7 @@ export function MedicalSuitePage() {
               <a className={s.primary} href="/schedule-demo?lane=medical&from=medicalSuite">
                 Build your medical system <span aria-hidden="true">→</span>
               </a>
-              <a className={s.textLink} href="#how-it-works">
+              <a className={s.textLink} href="#nurture">
                 Explore the patient journey ↓
               </a>
             </div>
@@ -60,15 +62,15 @@ export function MedicalSuitePage() {
       </section>
       <MortgagePartners />
       <nav className={s.sectionNav} aria-label="Medical Suite sections">
-        <a href="#how-it-works">The patient journey</a>
+        <a href="#nurture">The patient journey</a>
         <a href="#features">Your toolkit</a>
         <a href="#clinical-infrastructure">Clinical infrastructure</a>
         <a href="#integrations">Integrations</a>
         <a href="#calculator">Explore the numbers</a>
       </nav>
 
-      {/* Patient journey — mirrors the mortgage nurture section */}
-      <MedicalJourney />
+      {/* Patient journey — interactive scroll-driven, same as mortgage */}
+      <MortgageNurture industry="healthcare" />
 
       {/* Features accordion — mirrors the mortgage feature section */}
       <section id="features" className={`${s.section} ${s.featureSection}`}>
@@ -151,8 +153,8 @@ export function MedicalSuitePage() {
       {/* Integrations directory — healthcare-aware */}
       <MortgageIntegrations industry="healthcare" />
 
-      {/* Calculator — medical ROI, mirrors the mortgage calculator layout */}
-      <MedicalCalculator />
+      {/* Calculator — interactive, same as mortgage */}
+      <MortgageCalculator />
 
       <section className={s.cta}>
         <span className={s.eyebrow}>Built for your practice. Managed with you.</span>
@@ -224,126 +226,5 @@ export function MedicalSuitePage() {
         </div>
       </section>
     </main>
-  );
-}
-
-/* ── Medical patient journey — mirrors the mortgage nurture layout ── */
-function MedicalJourney() {
-  return (
-    <section id="how-it-works" className={s.nurture}>
-      <div className={s.sectionHeading}>
-        <span className={s.eyebrow}>From first hello to ongoing care</span>
-        <h2>
-          A patient arrives.
-          <br />A relationship begins.
-        </h2>
-        <p>
-          Follow a typical patient journey — from the first inquiry through booking, the visit and
-          the follow-up that keeps them coming back. Your implementation is tailored to your
-          practice.
-        </p>
-      </div>
-      <div className={s.journeyGrid}>
-        <div className={s.journeySteps}>
-          {[
-            [
-              "An inquiry arrives",
-              "A call, website form or campaign starts a patient relationship in your CRM.",
-            ],
-            [
-              "A conversation starts",
-              "Your AI receptionist supports the first response and hands off when needed.",
-            ],
-            [
-              "The visit is booked",
-              "Scheduling, intake and reminders work together before the appointment.",
-            ],
-            [
-              "The relationship continues",
-              "Follow-up, recall and review requests keep the experience connected.",
-            ],
-          ].map(([title, body], i) => (
-            <article key={i} className={s.journeyStep}>
-              <span className={s.eyebrow}>Step {String(i + 1).padStart(2, "0")}</span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-              <span className={s.stepLabel}>{String(i + 1).padStart(2, "0")} / 04</span>
-            </article>
-          ))}
-        </div>
-        <div className={s.stickyPreview}>
-          <div className={s.workspaceHeader}>
-            <span>Patient workspace</span>
-            <span className={s.exampleTag}>Illustrative preview</span>
-          </div>
-          <div className={s.contact}>
-            <span className={s.avatar}>SJ</span>
-            <div>
-              <strong>Sarah Jenkins</strong>
-              <p>Example patient · New inquiry</p>
-            </div>
-          </div>
-          <div className={s.status}>
-            <span>Pipeline stage</span>
-            <strong>Appointment booked</strong>
-          </div>
-          <div className={s.message}>
-            <span className={s.eyebrow}>AI receptionist</span>
-            <p>
-              Thanks for reaching out! I&apos;ve found an opening Tuesday at 10:30 AM with Dr.
-              Vance. Would you like me to book that for you?
-            </p>
-          </div>
-          <div className={s.nextAction}>
-            <span className={s.eyebrow}>Next action</span>
-            <p>Send intake forms and a reminder 24 hours before the visit.</p>
-          </div>
-          <p className={s.note}>
-            Workflow example, not a live account. The AI receptionist never gives medical advice;
-            clinical questions are escalated to your care team.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ── Medical calculator — mirrors the mortgage calculator layout ── */
-function MedicalCalculator() {
-  return (
-    <section id="calculator" className={`${s.section} ${s.calculator}`}>
-      <div className={s.sectionHeading}>
-        <span className={s.eyebrow}>Explore a possibility. Not a promise.</span>
-        <h2>
-          What could fewer
-          <br />
-          missed calls mean?
-        </h2>
-        <p>
-          Put your own assumptions into the picture. This scenario calculator estimates potential
-          additional patient revenue — not profit or guaranteed results.
-        </p>
-      </div>
-      <div className={s.calculatorGrid}>
-        <div className={s.sliders}>
-          <p className={s.note}>
-            Drag the sliders to model how faster follow-up and fewer missed calls could affect
-            monthly patient volume. Assumptions are yours to adjust.
-          </p>
-        </div>
-        <div className={s.calculatorResults} aria-live="polite" aria-atomic="true">
-          <span className={s.eyebrow}>Why this matters</span>
-          <p>
-            Every missed call is a patient who went elsewhere. The Medical Suite connects your CRM,
-            AI receptionist, scheduling and follow-up so inquiries get answered fast — and visits
-            get booked before the patient moves on.
-          </p>
-          <p className={s.note}>
-            This is an illustrative model, not a guarantee. Actual results depend on your practice,
-            volume, conversion and operational setup.
-          </p>
-        </div>
-      </div>
-    </section>
   );
 }

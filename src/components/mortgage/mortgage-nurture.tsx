@@ -6,96 +6,140 @@ import s from "./mortgage.module.css";
 export function MortgageNurture({
   industry = "mortgage",
 }: {
-  industry?: "mortgage" | "real-estate";
+  industry?: "mortgage" | "real-estate" | "healthcare";
 }) {
   const isRealEstate = industry === "real-estate";
+  const isHealthcare = industry === "healthcare";
   const [windowDays, setWindowDays] = useState(60);
   const [active, setActive] = useState(0);
   const root = useRef<HTMLElement>(null);
-  const steps = isRealEstate
+  const steps = isHealthcare
     ? [
         {
-          time: "Day 0 · A new opportunity",
-          title: "An inquiry arrives. A connection begins.",
-          body: "Capture a listing inquiry, open-house visitor or referral. Gather buying or selling goals and a moving timeline, then connect the contact with the right agent.",
+          time: "Day 0 · A new inquiry",
+          title: "A patient arrives. A relationship begins.",
+          body: "Capture an inquiry from a call, website form or campaign. Your AI receptionist supports the first response and hands off when needed, while your CRM keeps the full conversation history together.",
           channel: "Lead intake",
           status: "New inquiry",
           message:
-            "Thanks for reaching out. Are you looking to buy, sell, or explore your options? What timing do you have in mind?",
-          next: "Assign an agent and confirm the client’s goals and follow-up preferences.",
+            "Thanks for reaching out! I've found an opening Tuesday at 10:30 AM with Dr. Vance. Would you like me to book that for you?",
+          next: "Send intake forms and a reminder 24 hours before the visit.",
         },
         {
-          time: `Days 1–${windowDays - 1} · Keep building trust`,
-          title: "Helpful guidance. No pressure.",
-          body: "Share buyer checklists, seller preparation tips and relevant market updates. Tailor outreach to stated preferences and keep the conversation personal while plans take shape.",
-          channel: "Educational email",
+          time: `Days 1–${windowDays - 1} · Stay top of mind`,
+          title: "Helpful guidance. Thoughtful pacing.",
+          body: "Share pre-visit instructions, educational content and appointment reminders. Keep your practice familiar without asking your front desk to remember every touchpoint.",
+          channel: "Automated reminder",
           status: "Nurturing",
           message:
-            "Planning your next move? Here’s a checklist to help you prepare. I’m here whenever you’re ready to talk.",
-          next: "Pause the sequence when the client replies or books a consultation.",
+            "Your appointment is coming up. Here's what to bring and how to prepare. We're looking forward to seeing you.",
+          next: "Adjust the sequence when the patient replies or confirms.",
         },
         {
-          time: `Day ${windowDays} · Time to reconnect`,
-          title: "Their plans evolve. You’re ready.",
-          body: "Send a personal check-in at the agreed time. Offer a buyer consultation, showing or listing appointment, and keep the agent informed of the next step.",
-          channel: "Personal check-in",
-          status: "Follow-up due",
+          time: `Day ${windowDays} · The visit is booked`,
+          title: "Scheduling, intake and reminders work together.",
+          body: "Trigger a check-in when the appointment date arrives. Coordinate provider and room calendars, send SMS and email reminders automatically, and trigger no-show recovery if needed.",
+          channel: "Visit confirmed",
+          status: "Appointment booked",
           message:
-            "How are your moving plans coming along? Let’s find a time to talk about what’s next for you.",
-          next: "Create an agent call task if no appointment follows.",
+            "Your visit is confirmed for Tuesday at 10:30 AM. You can complete your intake forms online to save time when you arrive.",
+          next: "If the patient doesn't confirm, trigger a no-show recovery sequence.",
         },
         {
-          time: `Day ${windowDays}+ · Beyond the transaction`,
-          title: "A successful move. A lasting connection.",
-          body: "Give the agent a clear conversation history for the handoff. Keep the relationship going with post-close check-ins, home anniversaries and thoughtful referral outreach.",
-          channel: "Agent handoff",
-          status: "Agent review",
+          time: `Day ${windowDays}+ · Ongoing care`,
+          title: "A relationship that continues.",
+          body: "Follow-up, recall and review requests keep the experience connected. Send recall sequences for refills, touch-ups and annual checks, and request reviews at the right moment after a visit.",
+          channel: "Follow-up & recall",
+          status: "Ongoing care",
           message:
-            "Follow-up task: review their goals, confirm communication preferences and reach out personally.",
-          next: "Continue with showings, a listing consultation or tailored long-term nurture.",
+            "Hope your visit went well! We'd love your feedback — and when you're ready, we'll reach out about your next check-up.",
+          next: "Schedule recall sequences for refills, touch-ups and annual wellness checks.",
         },
       ]
-    : [
-        {
-          time: "Day 0 · A new opportunity",
-          title: "A lead arrives. The conversation starts.",
-          body: "Capture the inquiry from a form, campaign or referral. AI-assisted response collects goals and timing, while your CRM keeps the contact history together.",
-          channel: "Lead intake",
-          status: "New inquiry",
-          message: "Thanks for reaching out. Are you exploring a home purchase or a refinance?",
-          next: "Assign a loan officer and confirm the follow-up window.",
-        },
-        {
-          time: `Days 1–${windowDays - 1} · Keep building trust`,
-          title: "Useful guidance. At the right pace.",
-          body: "Share educational content on preparing to apply, credit considerations and down payments. Keep your name familiar without asking your team to remember every touchpoint.",
-          channel: "Educational email",
-          status: "Nurturing",
-          message:
-            "A little preparation goes a long way. Here are a few things to discuss with your loan officer before applying.",
-          next: "Adjust the sequence when the lead replies or books.",
-        },
-        {
-          time: `Day ${windowDays} · Time to reconnect`,
-          title: "The window opens. Your team is ready.",
-          body: "Trigger a check-in when the configured date arrives. Include a booking link, update the CRM stage and let your team confirm the borrower’s next steps.",
-          channel: "Personal check-in",
-          status: "Follow-up due",
-          message:
-            "It’s time for our check-in. Want to review your options together? Choose a time that works for you.",
-          next: "If no booking follows, create a personal call task.",
-        },
-        {
-          time: `Day ${windowDays}+ · Keep it personal`,
-          title: "A human touch. A lasting relationship.",
-          body: "Bring the loan officer back into the loop with conversation notes and a clear next action. Follow with a relevant realtor introduction when appropriate, and keep relationships alive after closing.",
-          channel: "Team handoff",
-          status: "Officer review",
-          message:
-            "Follow-up task: review the conversation, confirm consent and reach out personally.",
-          next: "Continue with a consultation, referral or tailored nurture.",
-        },
-      ];
+    : isRealEstate
+      ? [
+          {
+            time: "Day 0 · A new opportunity",
+            title: "An inquiry arrives. A connection begins.",
+            body: "Capture a listing inquiry, open-house visitor or referral. Gather buying or selling goals and a moving timeline, then connect the contact with the right agent.",
+            channel: "Lead intake",
+            status: "New inquiry",
+            message:
+              "Thanks for reaching out. Are you looking to buy, sell, or explore your options? What timing do you have in mind?",
+            next: "Assign an agent and confirm the client's goals and follow-up preferences.",
+          },
+          {
+            time: `Days 1–${windowDays - 1} · Keep building trust`,
+            title: "Helpful guidance. No pressure.",
+            body: "Share buyer checklists, seller preparation tips and relevant market updates. Tailor outreach to stated preferences and keep the conversation personal while plans take shape.",
+            channel: "Educational email",
+            status: "Nurturing",
+            message:
+              "Planning your next move? Here's a checklist to help you prepare. I'm here whenever you're ready to talk.",
+            next: "Pause the sequence when the client replies or books a consultation.",
+          },
+          {
+            time: `Day ${windowDays} · Time to reconnect`,
+            title: "Their plans evolve. You're ready.",
+            body: "Send a personal check-in at the agreed time. Offer a buyer consultation, showing or listing appointment, and keep the agent informed of the next step.",
+            channel: "Personal check-in",
+            status: "Follow-up due",
+            message:
+              "How are your moving plans coming along? Let's find a time to talk about what's next for you.",
+            next: "Create an agent call task if no appointment follows.",
+          },
+          {
+            time: `Day ${windowDays}+ · Beyond the transaction`,
+            title: "A successful move. A lasting connection.",
+            body: "Give the agent a clear conversation history for the handoff. Keep the relationship going with post-close check-ins, home anniversaries and thoughtful referral outreach.",
+            channel: "Agent handoff",
+            status: "Agent review",
+            message:
+              "Follow-up task: review their goals, confirm communication preferences and reach out personally.",
+            next: "Continue with showings, a listing consultation or tailored long-term nurture.",
+          },
+        ]
+      : [
+          {
+            time: "Day 0 · A new opportunity",
+            title: "A lead arrives. The conversation starts.",
+            body: "Capture the inquiry from a form, campaign or referral. AI-assisted response collects goals and timing, while your CRM keeps the contact history together.",
+            channel: "Lead intake",
+            status: "New inquiry",
+            message: "Thanks for reaching out. Are you exploring a home purchase or a refinance?",
+            next: "Assign a loan officer and confirm the follow-up window.",
+          },
+          {
+            time: `Days 1–${windowDays - 1} · Keep building trust`,
+            title: "Useful guidance. At the right pace.",
+            body: "Share educational content on preparing to apply, credit considerations and down payments. Keep your name familiar without asking your team to remember every touchpoint.",
+            channel: "Educational email",
+            status: "Nurturing",
+            message:
+              "A little preparation goes a long way. Here are a few things to discuss with your loan officer before applying.",
+            next: "Adjust the sequence when the lead replies or books.",
+          },
+          {
+            time: `Day ${windowDays} · Time to reconnect`,
+            title: "The window opens. Your team is ready.",
+            body: "Trigger a check-in when the configured date arrives. Include a booking link, update the CRM stage and let your team confirm the borrower's next steps.",
+            channel: "Personal check-in",
+            status: "Follow-up due",
+            message:
+              "It's time for our check-in. Want to review your options together? Choose a time that works for you.",
+            next: "If no booking follows, create a personal call task.",
+          },
+          {
+            time: `Day ${windowDays}+ · Keep it personal`,
+            title: "A human touch. A lasting relationship.",
+            body: "Bring the loan officer back into the loop with conversation notes and a clear next action. Follow with a relevant realtor introduction when appropriate, and keep relationships alive after closing.",
+            channel: "Team handoff",
+            status: "Officer review",
+            message:
+              "Follow-up task: review the conversation, confirm consent and reach out personally.",
+            next: "Continue with a consultation, referral or tailored nurture.",
+          },
+        ];
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -153,14 +197,26 @@ export function MortgageNurture({
         </div>
         <div className={s.stickyPreview}>
           <div className={s.workspaceHeader}>
-            <span>{isRealEstate ? "Real estate workspace" : "Mortgage workspace"}</span>
+            <span>
+              {isHealthcare
+                ? "Patient workspace"
+                : isRealEstate
+                  ? "Real estate workspace"
+                  : "Mortgage workspace"}
+            </span>
             <span className={s.exampleTag}>Illustrative preview</span>
           </div>
           <div className={s.contact}>
-            <span className={s.avatar}>JD</span>
+            <span className={s.avatar}>{isHealthcare ? "SJ" : "JD"}</span>
             <div>
-              <strong>Jordan Davis</strong>
-              <p>Example contact · Home purchase</p>
+              <strong>{isHealthcare ? "Sarah Jenkins" : "Jordan Davis"}</strong>
+              <p>
+                {isHealthcare
+                  ? "Example patient · New inquiry"
+                  : isRealEstate
+                    ? "Example contact · Home purchase"
+                    : "Example contact · Home purchase"}
+              </p>
             </div>
           </div>
           <div className={s.status}>
@@ -192,9 +248,11 @@ export function MortgageNurture({
             ))}
           </div>
           <p className={s.note}>
-            {isRealEstate
-              ? "Workflow example, not a live account. Timing is configurable; your licensed team reviews messaging and provides real estate advice."
-              : "Workflow example, not a live account. Timing is configurable; eligibility is reviewed by your licensed team."}
+            {isHealthcare
+              ? "Workflow example, not a live account. The AI receptionist never gives medical advice; clinical questions are escalated to your care team."
+              : isRealEstate
+                ? "Workflow example, not a live account. Timing is configurable; your licensed team reviews messaging and provides real estate advice."
+                : "Workflow example, not a live account. Timing is configurable; eligibility is reviewed by your licensed team."}
           </p>
         </div>
       </div>
