@@ -1,4 +1,4 @@
-import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect, useNavigate } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 
 /**
@@ -65,20 +65,19 @@ export const Route = createFileRoute("/$")({
       throw redirect({ to: "/" });
     }
     if (slug && MIRROR_SLUGS.has(slug)) {
-      return { mirrorSlug: slug, isNotFound: false };
+      return { mirrorSlug: slug };
     }
-    // Unknown URL → render the 404 component (real 404 status).
-    return { mirrorSlug: "", isNotFound: true };
+    // Unknown URL → real 404. notFound() is caught by the nearest not-found
+    // boundary and TanStack Start serves it with a 404 HTTP status.
+    throw notFound();
   },
   component: MirrorPage,
+  notFoundComponent: NotFound,
 });
 
 function MirrorPage() {
   const { _splat } = Route.useParams();
   const ctx = Route.useRouteContext();
-  if (ctx.isNotFound) {
-    return <NotFound />;
-  }
   const slug = (ctx.mirrorSlug ?? _splat ?? "").replace(/\/+$/, "");
   const src = `/${slug}-clone.html`;
   return (
@@ -137,11 +136,8 @@ function NotFound() {
           The link may be old or moved. Here's where to go from here.
         </p>
         <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", justifyContent: "center" }}>
-          <Link to="/medical-suite" style={linkBtn}>
-            Explore the Medical Suite
-          </Link>
-          <Link to="/features" style={linkBtn}>
-            Platform & features
+          <Link to="/" style={linkBtn}>
+            Back to home
           </Link>
           <Link to="/pricing" style={linkBtn}>
             See pricing
@@ -158,11 +154,6 @@ function NotFound() {
           >
             Book a demo
           </button>
-        </div>
-        <div style={{ marginTop: "1.5rem" }}>
-          <Link to="/" style={{ color: "var(--blue)", textDecoration: "none" }}>
-            ← Back to home
-          </Link>
         </div>
       </div>
     </section>
