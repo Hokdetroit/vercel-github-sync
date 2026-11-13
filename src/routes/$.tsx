@@ -62,7 +62,7 @@ export const Route = createFileRoute("/$")({
     const slug = (params._splat ?? "").replace(/\/+$/, "");
     // The old homepage mirror is now the real homepage.
     if (slug === "index-clone") {
-      throw redirect({ to: "/" });
+      throw redirect({ to: "/", statusCode: 301 });
     }
     if (slug && MIRROR_SLUGS.has(slug)) {
       return { mirrorSlug: slug };
