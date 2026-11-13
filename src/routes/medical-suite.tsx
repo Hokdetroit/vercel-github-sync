@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { routes } from "@/lib/routes";
+import { MedicalSuitePage } from "@/components/suites/medical-suite-page";
 
 export const Route = createFileRoute("/medical-suite")({
   head: () => {
@@ -18,9 +19,6 @@ export const Route = createFileRoute("/medical-suite")({
   component: PageComponent,
 });
 
-import { SuitePage } from "@/components/suites/suite-page";
-import { routeMetadata } from "@/lib/routes";
-
 function PageComponent() {
-  return <SuitePage kind="medical" />;
+  return <MedicalSuitePage />;
 }

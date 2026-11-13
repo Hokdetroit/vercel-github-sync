@@ -883,3 +883,252 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Medical Suite page (Task 4) ── */
+.msCrumb {
+  padding: 28px var(--pad) 0;
+}
+.msHero {
+  padding: 28px var(--pad) 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 920px;
+}
+.msH1 {
+  font-size: clamp(34px, 5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.msDefinition {
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+  max-width: 760px;
+}
+.msPunch {
+  font-size: clamp(18px, 1.8vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  max-width: 700px;
+}
+.msForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 720px;
+  margin-top: 12px;
+}
+.msFormRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.msField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+.msField input {
+  padding: 12px 14px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  background: var(--card, #fff);
+  color: var(--ink);
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.msField input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 14%, transparent);
+}
+.msForm button {
+  align-self: flex-start;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+.msForm button:hover {
+  background: color-mix(in srgb, var(--blue) 85%, #000);
+  transform: translateY(-1px);
+}
+.msFormNote {
+  font-size: 13px;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.msSection {
+  padding: 64px var(--pad);
+  max-width: 1100px;
+}
+.msSection + .msSection {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.msModules {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 28px;
+}
+.msModule,
+.msModuleLink {
+  background: var(--card, #fff);
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.msModuleLink:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--blue) 35%, transparent);
+  border-color: color-mix(in srgb, var(--blue) 40%, transparent);
+}
+.msModule h3,
+.msModuleLink h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.msModuleBody {
+  font-size: 14px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+.msTwoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  margin-top: 24px;
+}
+.msCol h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+.msCol p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
+}
+.msLight {
+  font-size: 14px;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  margin-top: 18px;
+}
+.msSteps {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  counter-reset: step;
+}
+.msSteps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.msStepNum {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--blue) 14%, transparent);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.msHipaaList {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.msHipaaList li {
+  padding: 14px 18px;
+  background: var(--card, #fff);
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  border-radius: 10px;
+  font-size: 15px;
+}
+.msResponsibility {
+  margin-top: 22px;
+  font-size: 15px;
+  font-style: italic;
+  color: color-mix(in srgb, var(--ink) 68%, transparent);
+}
+.msTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+  font-size: 15px;
+}
+.msTable th,
+.msTable td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.msTable th {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  font-weight: 600;
+}
+.msTable td:first-child {
+  font-weight: 500;
+}
+.msLastUpdated {
+  padding: 40px var(--pad) 64px;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+@media (max-width: 960px) {
+  .msModules {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .msTwoCol {
+    grid-template-columns: 1fr;
+  }
+  .msHipaaList {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .msModules {
+    grid-template-columns: 1fr;
+  }
+  .msFormRow {
+    grid-template-columns: 1fr;
+  }
+}
