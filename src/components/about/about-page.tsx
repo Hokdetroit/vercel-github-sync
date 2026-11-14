@@ -39,11 +39,11 @@ export function AboutPage() {
           </div>
         </div>
         <div className={s.audience}>
-          <a href={href("realEstateSuite")}>Real estate</a>
-          <a href={href("mortgageSuite")}>Mortgage</a>
           <a href={href("medicalSuite")}>Medical & wellness</a>
-          <a href={href("doItForYou")}>Home services</a>
-          <a href={href("doItForYou")}>Agencies</a>
+          <a href={href("medicalSpas")}>Med spas</a>
+          <a href={href("cosmeticSurgery")}>Cosmetic surgery</a>
+          <a href={href("doItForYou")}>Done-for-you</a>
+          <a href="/agencies-consultants">Agencies</a>
           <a href={href("features")}>E-commerce</a>
         </div>
       </section>

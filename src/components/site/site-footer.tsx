@@ -40,7 +40,11 @@ export function SiteFooter() {
               { label: "Contact", to: "/contact" },
               { label: "Schedule Demo", to: "/schedule-demo" },
               { label: "FAQ", to: "/faq" },
-              { label: "Studio Escrow main site", to: "https://studioescrow.cloud", external: true },
+              {
+                label: "Studio Escrow main site",
+                to: "https://studioescrow.cloud",
+                external: true,
+              },
             ]}
           />
           <FooterColumn
@@ -59,7 +63,9 @@ export function SiteFooter() {
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-8">
           <div className="flex flex-col gap-6 border-t border-white/15 pt-10 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex flex-col gap-3">
-              <span className="text-sm font-medium tracking-wide text-white/60">Studio Escrow Health</span>
+              <span className="text-sm font-medium tracking-wide text-white/60">
+                Studio Escrow Health
+              </span>
               <span className="text-xs text-white/40">
                 © {year} Studio Escrow Health. All rights reserved.
               </span>
@@ -73,10 +79,7 @@ export function SiteFooter() {
               >
                 LinkedIn
               </a>
-              <a
-                href="/contact"
-                className="transition-colors hover:text-white"
-              >
+              <a href="/contact" className="transition-colors hover:text-white">
                 Contact
               </a>
               <a
@@ -122,7 +125,10 @@ function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) 
                 {link.label}
               </a>
             ) : (
-              <Link to={link.to} className="text-sm text-white/70 transition-colors hover:text-white">
+              <Link
+                to={link.to}
+                className="text-sm text-white/70 transition-colors hover:text-white"
+              >
                 {link.label}
               </Link>
             )}
