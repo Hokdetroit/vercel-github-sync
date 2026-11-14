@@ -8,14 +8,7 @@
  * Rules: every value must also appear visibly on the same page. Never add
  * AggregateRating, Review, telephone or email.
  */
-import {
-  SITE_URL,
-  MAIN_SITE_URL,
-  SITE_NAME,
-  SITE_LOGO,
-  SOCIAL_LINKS,
-  PLANS,
-} from "./site-config";
+import { SITE_URL, MAIN_SITE_URL, SITE_NAME, SITE_LOGO, SOCIAL_LINKS, PLANS } from "./site-config";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -117,8 +110,7 @@ export function webPageNode(opts: {
   dateModified: string;
   type?: string;
 }) {
-  const url =
-    opts.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${opts.path}`;
+  const url = opts.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${opts.path}`;
   return {
     "@context": "https://schema.org",
     "@type": opts.type ?? "WebPage",
@@ -166,9 +158,7 @@ export function faqPageNode(items: { q: string; a: string }[]) {
 }
 
 /** BreadcrumbList node from a trail of {name, url}. */
-export function breadcrumbListNode(
-  items: { name: string; url: string }[],
-) {
+export function breadcrumbListNode(items: { name: string; url: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

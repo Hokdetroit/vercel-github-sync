@@ -43,32 +43,32 @@ function PageComponent() {
     <>
       <PageSchema routeId="aiAgents" />
       <Breadcrumbs routeId="aiAgents" />
-    <main id="main" className={styles.page}>
-      <Hero />
-      <HorizontalScroll panels={2} viewports={3} label="What AI agents do">
-        <WhatPanel />
-        <WhyPanel />
-      </HorizontalScroll>
-      <ConnectedWorkspace />
-      <Stats />
-      <Statement />
-      <AiAgentRoadmap />
-      <TimingIntro />
-      <HorizontalScroll panels={2} viewports={4} label="Illustrative AI agent charts">
-        <ChartPanel>
-          <AiConversationsChart />
-        </ChartPanel>
-        <ChartPanel>
-          <AiResponseChart />
-          <p className={styles.chartNote}>
-            Illustrative model for explanation only. Not measured customer data.
-          </p>
-        </ChartPanel>
-      </HorizontalScroll>
-      <Band />
-      <ContactBubbles />
-    </main>
-    <LastUpdated date={routes.aiAgents.lastModified} />
+      <main id="main" className={styles.page}>
+        <Hero />
+        <HorizontalScroll panels={2} viewports={3} label="What AI agents do">
+          <WhatPanel />
+          <WhyPanel />
+        </HorizontalScroll>
+        <ConnectedWorkspace />
+        <Stats />
+        <Statement />
+        <AiAgentRoadmap />
+        <TimingIntro />
+        <HorizontalScroll panels={2} viewports={4} label="Illustrative AI agent charts">
+          <ChartPanel>
+            <AiConversationsChart />
+          </ChartPanel>
+          <ChartPanel>
+            <AiResponseChart />
+            <p className={styles.chartNote}>
+              Illustrative model for explanation only. Not measured customer data.
+            </p>
+          </ChartPanel>
+        </HorizontalScroll>
+        <Band />
+        <ContactBubbles />
+      </main>
+      <LastUpdated date={routes.aiAgents.lastModified} />
     </>
   );
 }

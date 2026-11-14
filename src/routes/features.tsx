@@ -36,67 +36,67 @@ function PageComponent() {
     <>
       <PageSchema routeId="features" />
       <Breadcrumbs routeId="features" />
-    <main id="main" className={`${s.page} font-sans`}>
-      <FeatureUniverse />
-      <nav className={s.sectionNav} aria-label="Features page sections">
-        <a href="#feature-explorer">
-          Explore the platform <ArrowUpRight size={15} />
-        </a>
-        <a href="#connected">How it connects</a>
-        <a href="#ask-ai">Ask AI</a>
-        <a href="#medical">Medical Suite</a>
-        <a href="#connections">Integrations</a>
-        <a href="/pricing">
-          Compare plans <ArrowUpRight size={15} />
-        </a>
-      </nav>
-      <FeatureExplorer />
-      <ConnectedSystem />
-      <AskAIShowcase />
-      <MedicalFeature />
-      <FeatureIntegrations />
-      <section className={s.suites}>
-        <span className={s.eyebrow}>One platform. Your world.</span>
-        <h2>
-          Built for the way
-          <br />
-          your industry works.
-        </h2>
-        <div>
-          <a href="/mortgage-suite">
-            <span>Mortgage Suite</span>
-            <p>From first inquiry to long-term borrower relationships.</p>
-            <ArrowUpRight />
+      <main id="main" className={`${s.page} font-sans`}>
+        <FeatureUniverse />
+        <nav className={s.sectionNav} aria-label="Features page sections">
+          <a href="#feature-explorer">
+            Explore the platform <ArrowUpRight size={15} />
           </a>
-          <a href="/real-estate-suite">
-            <span>Real Estate Suite</span>
-            <p>Buyers, sellers and the next referral. Connected.</p>
-            <ArrowUpRight />
-          </a>
-        </div>
-      </section>
-      <section className={s.cta}>
-        <span className={s.eyebrow}>Make room for what comes next</span>
-        <h2>
-          You bring the ambition.
-          <br />
-          We’ll connect the pieces.
-        </h2>
-        <p>
-          Tell us what is slowing you down. We’ll map the tools, workflows and custom solutions
-          around your business.
-        </p>
-        <div>
-          <a className={s.primary} href="/schedule-demo">
-            Build your workspace <ArrowUpRight size={18} />
-          </a>
+          <a href="#connected">How it connects</a>
+          <a href="#ask-ai">Ask AI</a>
+          <a href="#medical">Medical Suite</a>
+          <a href="#connections">Integrations</a>
           <a href="/pricing">
-            Find your plan <ArrowRight size={17} />
+            Compare plans <ArrowUpRight size={15} />
           </a>
-        </div>
-      </section>
-    </main>
-    <LastUpdated date={routes.features.lastModified} />
+        </nav>
+        <FeatureExplorer />
+        <ConnectedSystem />
+        <AskAIShowcase />
+        <MedicalFeature />
+        <FeatureIntegrations />
+        <section className={s.suites}>
+          <span className={s.eyebrow}>One platform. Your world.</span>
+          <h2>
+            Built for the way
+            <br />
+            your industry works.
+          </h2>
+          <div>
+            <a href="/mortgage-suite">
+              <span>Mortgage Suite</span>
+              <p>From first inquiry to long-term borrower relationships.</p>
+              <ArrowUpRight />
+            </a>
+            <a href="/real-estate-suite">
+              <span>Real Estate Suite</span>
+              <p>Buyers, sellers and the next referral. Connected.</p>
+              <ArrowUpRight />
+            </a>
+          </div>
+        </section>
+        <section className={s.cta}>
+          <span className={s.eyebrow}>Make room for what comes next</span>
+          <h2>
+            You bring the ambition.
+            <br />
+            We’ll connect the pieces.
+          </h2>
+          <p>
+            Tell us what is slowing you down. We’ll map the tools, workflows and custom solutions
+            around your business.
+          </p>
+          <div>
+            <a className={s.primary} href="/schedule-demo">
+              Build your workspace <ArrowUpRight size={18} />
+            </a>
+            <a href="/pricing">
+              Find your plan <ArrowRight size={17} />
+            </a>
+          </div>
+        </section>
+      </main>
+      <LastUpdated date={routes.features.lastModified} />
     </>
   );
 }

@@ -48,9 +48,9 @@ function PageComponent() {
                 AI tools, and more.
               </h2>
               <p>
-                Answers to common questions about Studio Escrow — pricing, the platform, AI tools, the
-                Medical Suite, and getting started. Pick a topic below or reach out and we will walk
-                through it with you.
+                Answers to common questions about Studio Escrow — pricing, the platform, AI tools,
+                the Medical Suite, and getting started. Pick a topic below or reach out and we will
+                walk through it with you.
               </p>
               <div className={s.actions}>
                 <a className={s.primary} href={href("scheduleDemo")}>
@@ -132,8 +132,8 @@ function PageComponent() {
             with you.
           </h2>
           <p>
-            Tell us about your business and the tools you use today, and we will walk you through the
-            right setup — no obligation, just a clear answer for your situation.
+            Tell us about your business and the tools you use today, and we will walk you through
+            the right setup — no obligation, just a clear answer for your situation.
           </p>
           <a className={s.lightButton} href={href("scheduleDemo")}>
             Book a demo <span aria-hidden="true">→</span>

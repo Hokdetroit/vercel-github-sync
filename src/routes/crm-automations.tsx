@@ -44,32 +44,32 @@ function PageComponent() {
     <>
       <PageSchema routeId="crmAutomations" />
       <Breadcrumbs routeId="crmAutomations" />
-    <main id="main" className={styles.page}>
-      <Hero />
-      <HorizontalScroll panels={2} viewports={3} label="What CRM and automations do">
-        <WhatPanel />
-        <WhyPanel />
-      </HorizontalScroll>
-      <ConnectedWorkspace />
-      <Stats />
-      <Statement />
-      <WorkflowRoadmap />
-      <TimingIntro />
-      <HorizontalScroll panels={2} viewports={4} label="Illustrative automation charts">
-        <ChartPanel>
-          <LeadsChart />
-        </ChartPanel>
-        <ChartPanel>
-          <ResponseChart />
-          <p className={styles.chartNote}>
-            Illustrative model for explanation only. Not measured customer data.
-          </p>
-        </ChartPanel>
-      </HorizontalScroll>
-      <Band />
-      <ContactBubbles />
-    </main>
-    <LastUpdated date={routes.crmAutomations.lastModified} />
+      <main id="main" className={styles.page}>
+        <Hero />
+        <HorizontalScroll panels={2} viewports={3} label="What CRM and automations do">
+          <WhatPanel />
+          <WhyPanel />
+        </HorizontalScroll>
+        <ConnectedWorkspace />
+        <Stats />
+        <Statement />
+        <WorkflowRoadmap />
+        <TimingIntro />
+        <HorizontalScroll panels={2} viewports={4} label="Illustrative automation charts">
+          <ChartPanel>
+            <LeadsChart />
+          </ChartPanel>
+          <ChartPanel>
+            <ResponseChart />
+            <p className={styles.chartNote}>
+              Illustrative model for explanation only. Not measured customer data.
+            </p>
+          </ChartPanel>
+        </HorizontalScroll>
+        <Band />
+        <ContactBubbles />
+      </main>
+      <LastUpdated date={routes.crmAutomations.lastModified} />
     </>
   );
 }

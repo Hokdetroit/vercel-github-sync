@@ -41,7 +41,6 @@ export const MEDICAL_FAQS: { q: string; a: string }[] = [
   },
 ];
 
-
 export function MedicalSuitePage() {
   return (
     <main id="main" className={`${s.page} font-sans`}>
