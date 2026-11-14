@@ -52,7 +52,7 @@ const PROMPT_PRESETS: PromptPreset[] = [
     id: "medical-intake",
     chipLabel: "Medical Patient Intake",
     prompt:
-      "Create a HIPAA-compliant consultation booking funnel for our wellness clinic with medical intake form and reminder workflows.",
+      "Create a HIPAA-ready consultation booking funnel for our wellness clinic with medical intake form and reminder workflows.",
     aiResponse:
       "Applying HIPAA-ready styling... Generating multi-step medical intake form... Routing booking calendar to Athenahealth/CRM sync... Live in 12s.",
     previewHeading: "New Patient Consultation",

@@ -30,7 +30,7 @@ export function SiteHeader() {
         <nav aria-label="Main">
           {noscriptNavLinks.map((id) => (
             <a key={id} href={routes[id].path}>
-              {id === "home" ? "Studio Escrow" : routes[id].name}
+              {id === "home" ? "Studio Escrow Health" : routes[id].name}
             </a>
           ))}
           <a href="/schedule-demo?lane=general">Book a demo</a>

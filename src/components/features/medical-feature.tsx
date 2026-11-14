@@ -114,7 +114,7 @@ export function MedicalFeature() {
       <div className={s.compliance}>
         <ShieldCheck size={24} />
         <div>
-          <strong>A HIPAA-compliant workflow takes more than a feature.</strong>
+          <strong>A HIPAA-ready workflow takes more than a feature.</strong>
           <p>
             Medical Suite projects can be scoped for HIPAA requirements. Before any protected health
             information is used, confirm the applicable BAA, hosting and service eligibility, access

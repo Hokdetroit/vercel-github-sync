@@ -16,12 +16,13 @@ import { routeRegistryPartB } from "./route-registry-b";
 export type { SiteRoute, RouteStatus, Section } from "./route-registry-a";
 
 export const SITE_URL = CONFIG_URL;
+export const MAIN_SITE_URL = "https://studioescrow.cloud";
 
 /** Version both assets together to prevent stale styles from mismatching the menu markup. */
-const MEGA_MENU_VERSION = "11";
+const MEGA_MENU_VERSION = "12";
 export const MEGA_MENU_SRC = `/assets/mega-menu/mega-menu.js?v=${MEGA_MENU_VERSION}`;
 export const MEGA_MENU_CSS = `/assets/mega-menu/mega-menu.css?v=${MEGA_MENU_VERSION}`;
-export const SITE_NAME = "Studio Escrow";
+export const SITE_NAME = "Studio Escrow Health";
 
 export const INDEXING_ENABLED = import.meta.env.VITE_INDEXING_ENABLED === "true";
 
@@ -50,10 +51,7 @@ export const footerLinks: { id: RouteId; label: string }[] = [
   { id: "features", label: "Features" },
   { id: "integrations", label: "Integrations" },
   { id: "pricing", label: "Pricing" },
-  { id: "doItForYou", label: "Do It For You" },
-  { id: "caseStudies", label: "Case Studies" },
   { id: "faq", label: "FAQ" },
-  { id: "knowledgeBase", label: "Knowledge Base" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
   { id: "complianceSecurity", label: "Compliance and Security" },

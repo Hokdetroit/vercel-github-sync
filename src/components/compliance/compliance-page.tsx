@@ -80,7 +80,7 @@ const infrastructure = [
 
 const faqs = [
   [
-    "Is Studio Escrow HIPAA compliant?",
+    "Is Studio Escrow HIPAA-ready?",
     "The Medical Suite is HIPAA-ready and a Business Associate Agreement is available. Each practice remains responsible for its own HIPAA compliance program — we provide the secure tools, you own the policies around them.",
   ],
   [

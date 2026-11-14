@@ -37,7 +37,7 @@ export function MedicalAdvancedFeatures() {
         </h2>
         <p>
           Beyond communication, Studio Escrow powers end-to-end clinical workflow: branded
-          self-service patient portals, a HIPAA-compliant EMR foundation with signed BAA, encrypted
+          self-service patient portals, a HIPAA-ready EMR foundation with signed BAA, encrypted
           patient records management, and seamless at-home blood test diagnostics integration with
           our laboratory partners.
         </p>
@@ -63,7 +63,7 @@ export function MedicalAdvancedFeatures() {
           className={activeTab === "emr" ? s.advTabActive : s.advTab}
         >
           <ShieldCheck size={16} />
-          <span>HIPAA-Compliant EMR</span>
+          <span>HIPAA-ready EMR</span>
         </button>
         <button
           type="button"
@@ -183,7 +183,7 @@ export function MedicalAdvancedFeatures() {
               <div className={s.pillTag}>
                 <Lock size={14} /> Signed BAA Included
               </div>
-              <h3>HIPAA-Compliant EMR System & Architecture</h3>
+              <h3>HIPAA-ready EMR System & Architecture</h3>
               <p>
                 Operate Studio Escrow either as your core front-desk EMR or bridge it
                 bi-directionally with existing systems like DrChrono, Nextech, ModMed, Aesthetic
@@ -455,7 +455,7 @@ export function MedicalAdvancedFeatures() {
           <div className={s.fourIconWrap}>
             <ShieldCheck size={22} />
           </div>
-          <h4>HIPAA-Compliant EMR</h4>
+          <h4>HIPAA-ready EMR</h4>
           <p>
             Executed Business Associate Agreement (BAA), end-to-end encryption, and role-based
             permissions standard.

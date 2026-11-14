@@ -28,11 +28,9 @@ import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as IntegrationsRouteImport } from './routes/integrations'
 import { Route as KnowledgeBaseRouteImport } from './routes/knowledge-base'
 import { Route as MedicalSuiteRouteImport } from './routes/medical-suite'
-import { Route as MortgageSuiteRouteImport } from './routes/mortgage-suite'
 import { Route as PatientPortalsRouteImport } from './routes/patient-portals'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as RealEstateSuiteRouteImport } from './routes/real-estate-suite'
 import { Route as ReputationRouteImport } from './routes/reputation'
 import { Route as ScheduleDemoRouteImport } from './routes/schedule-demo'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -134,11 +132,6 @@ const MedicalSuiteRoute = MedicalSuiteRouteImport.update({
   path: '/medical-suite',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MortgageSuiteRoute = MortgageSuiteRouteImport.update({
-  id: '/mortgage-suite',
-  path: '/mortgage-suite',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PatientPortalsRoute = PatientPortalsRouteImport.update({
   id: '/patient-portals',
   path: '/patient-portals',
@@ -152,11 +145,6 @@ const PricingRoute = PricingRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RealEstateSuiteRoute = RealEstateSuiteRouteImport.update({
-  id: '/real-estate-suite',
-  path: '/real-estate-suite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReputationRoute = ReputationRouteImport.update({
@@ -205,11 +193,9 @@ export interface FileRoutesByFullPath {
   '/integrations': typeof IntegrationsRoute
   '/knowledge-base': typeof KnowledgeBaseRoute
   '/medical-suite': typeof MedicalSuiteRoute
-  '/mortgage-suite': typeof MortgageSuiteRoute
   '/patient-portals': typeof PatientPortalsRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
-  '/real-estate-suite': typeof RealEstateSuiteRoute
   '/reputation': typeof ReputationRoute
   '/schedule-demo': typeof ScheduleDemoRoute
   '/terms': typeof TermsRoute
@@ -236,11 +222,9 @@ export interface FileRoutesByTo {
   '/integrations': typeof IntegrationsRoute
   '/knowledge-base': typeof KnowledgeBaseRoute
   '/medical-suite': typeof MedicalSuiteRoute
-  '/mortgage-suite': typeof MortgageSuiteRoute
   '/patient-portals': typeof PatientPortalsRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
-  '/real-estate-suite': typeof RealEstateSuiteRoute
   '/reputation': typeof ReputationRoute
   '/schedule-demo': typeof ScheduleDemoRoute
   '/terms': typeof TermsRoute
@@ -268,11 +252,9 @@ export interface FileRoutesById {
   '/integrations': typeof IntegrationsRoute
   '/knowledge-base': typeof KnowledgeBaseRoute
   '/medical-suite': typeof MedicalSuiteRoute
-  '/mortgage-suite': typeof MortgageSuiteRoute
   '/patient-portals': typeof PatientPortalsRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
-  '/real-estate-suite': typeof RealEstateSuiteRoute
   '/reputation': typeof ReputationRoute
   '/schedule-demo': typeof ScheduleDemoRoute
   '/terms': typeof TermsRoute
@@ -301,11 +283,9 @@ export interface FileRouteTypes {
     | '/integrations'
     | '/knowledge-base'
     | '/medical-suite'
-    | '/mortgage-suite'
     | '/patient-portals'
     | '/pricing'
     | '/privacy'
-    | '/real-estate-suite'
     | '/reputation'
     | '/schedule-demo'
     | '/terms'
@@ -332,11 +312,9 @@ export interface FileRouteTypes {
     | '/integrations'
     | '/knowledge-base'
     | '/medical-suite'
-    | '/mortgage-suite'
     | '/patient-portals'
     | '/pricing'
     | '/privacy'
-    | '/real-estate-suite'
     | '/reputation'
     | '/schedule-demo'
     | '/terms'
@@ -363,11 +341,9 @@ export interface FileRouteTypes {
     | '/integrations'
     | '/knowledge-base'
     | '/medical-suite'
-    | '/mortgage-suite'
     | '/patient-portals'
     | '/pricing'
     | '/privacy'
-    | '/real-estate-suite'
     | '/reputation'
     | '/schedule-demo'
     | '/terms'
@@ -395,11 +371,9 @@ export interface RootRouteChildren {
   IntegrationsRoute: typeof IntegrationsRoute
   KnowledgeBaseRoute: typeof KnowledgeBaseRoute
   MedicalSuiteRoute: typeof MedicalSuiteRoute
-  MortgageSuiteRoute: typeof MortgageSuiteRoute
   PatientPortalsRoute: typeof PatientPortalsRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
-  RealEstateSuiteRoute: typeof RealEstateSuiteRoute
   ReputationRoute: typeof ReputationRoute
   ScheduleDemoRoute: typeof ScheduleDemoRoute
   TermsRoute: typeof TermsRoute
@@ -542,13 +516,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MedicalSuiteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/mortgage-suite': {
-      id: '/mortgage-suite'
-      path: '/mortgage-suite'
-      fullPath: '/mortgage-suite'
-      preLoaderRoute: typeof MortgageSuiteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/patient-portals': {
       id: '/patient-portals'
       path: '/patient-portals'
@@ -568,13 +535,6 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/real-estate-suite': {
-      id: '/real-estate-suite'
-      path: '/real-estate-suite'
-      fullPath: '/real-estate-suite'
-      preLoaderRoute: typeof RealEstateSuiteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reputation': {
@@ -635,11 +595,9 @@ const rootRouteChildren: RootRouteChildren = {
   IntegrationsRoute: IntegrationsRoute,
   KnowledgeBaseRoute: KnowledgeBaseRoute,
   MedicalSuiteRoute: MedicalSuiteRoute,
-  MortgageSuiteRoute: MortgageSuiteRoute,
   PatientPortalsRoute: PatientPortalsRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
-  RealEstateSuiteRoute: RealEstateSuiteRoute,
   ReputationRoute: ReputationRoute,
   ScheduleDemoRoute: ScheduleDemoRoute,
   TermsRoute: TermsRoute,

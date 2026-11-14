@@ -183,7 +183,7 @@ export function MedicalSuitePage() {
         <div>
           {[
             [
-              "Is the Medical Suite HIPAA compliant?",
+              "Is the Medical Suite HIPAA-ready?",
               "The Medical Suite is HIPAA-ready and comes with a signed Business Associate Agreement (BAA). Your practice remains responsible for its own HIPAA compliance program.",
             ],
             [

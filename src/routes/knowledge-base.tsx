@@ -6,9 +6,10 @@ export const Route = createFileRoute("/knowledge-base")({
     const meta = routes["knowledgeBase"];
     return {
       meta: [
-        { title: meta ? meta.title : "Studio Escrow" },
+        { title: meta ? meta.title : "Studio Escrow Health" },
         { name: "description", content: meta ? meta.description : "" },
-        { property: "og:title", content: meta ? meta.title : "Studio Escrow" },
+        { name: "robots", content: "noindex, follow" },
+        { property: "og:title", content: meta ? meta.title : "Studio Escrow Health" },
         { property: "og:description", content: meta ? meta.description : "" },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },

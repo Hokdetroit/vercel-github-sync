@@ -13,7 +13,7 @@ export const suites = {
       "Attract patients through ads, search and social. Help them book with fast responses and simple scheduling. Connect appointment activity to follow-up, reviews and recall. Your team gets the full picture, while patients get a consistent experience from first click to next visit.",
     features: [
       [
-        "HIPAA-Compliant Patient CRM",
+        "HIPAA-ready Patient CRM",
         "Secure patient management with BAA, custom medical pipelines, and encrypted PHI storage. Keep referral sources and patient charts together in one place.",
       ],
       [
@@ -38,7 +38,7 @@ export const suites = {
       ],
       [
         "Digital Intake & Consent Forms",
-        "HIPAA-compliant online intake forms and digital signatures that feed directly into your patient CRM and clinical pipelines.",
+        "HIPAA-ready online intake forms and digital signatures that feed directly into your patient CRM and clinical pipelines.",
       ],
       [
         "Recall, Reactivation & Retention",
@@ -98,7 +98,7 @@ export const suites = {
         "Your clinic receives a whitelabel, mobile-ready web portal hosted on your custom domain (e.g. portal.yourclinic.com). Patients can log in passwordlessly with biometric or magic links to fill intake forms, view upcoming appointments, view care instructions, check lab results, and pay invoices.",
       ],
       [
-        "Can Studio Escrow act as our primary HIPAA-compliant EMR?",
+        "Can Studio Escrow act as our primary HIPAA-ready EMR?",
         "Yes. Studio Escrow provides full patient record management, digital charts, intake document vaults, appointment tracking, and clinical communication covered by an executed Business Associate Agreement (BAA). We can also operate alongside legacy EMRs (such as DrChrono, Nextech, ModMed, or Aesthetic Record) with bi-directional sync.",
       ],
       [
@@ -119,102 +119,7 @@ export const suites = {
       ],
     ],
   },
-  mortgage: {
-    name: "Mortgage",
-    eyebrow: "For brokers. For lasting relationships.",
-    tagline: "Stay connected. From inquiry to closing.",
-    intro:
-      "One home for your leads, conversations and follow-up. Connect your CRM with AI-assisted response and nurture workflows, so your team can build relationships instead of chasing the next task.",
-    image: "/medical-suite/intro.png",
-    imageAlt: "A transparent glass house with blue reflections",
-    audience: ["Mortgage brokers", "Loan officers", "Real estate teams", "Referral partners"],
-    heading: "A longer sales cycle. A shorter to-do list.",
-    description:
-      "Not every lead is ready today. Build on the capture, nurture and referral approach behind our real estate platform, with a done-for-you workflow designed around your mortgage business.",
-    features: [
-      [
-        "Connected lead pipeline",
-        "Bring inquiries, notes, conversations and next steps together. Keep every relationship visible from first contact through your configured stages.",
-      ],
-      [
-        "AI-assisted follow-up",
-        "Support fast initial responses and collect the context your team needs before a personal conversation.",
-      ],
-      [
-        "Long-term nurture",
-        "Use the 40- and 70-day nurture approach featured in our real estate platform, adapted to your audience and follow-up requirements.",
-      ],
-      [
-        "Intent-based routing",
-        "Use replies and engagement signals to flag interested leads and prompt a timely handoff to the right person.",
-      ],
-      [
-        "One conversation history",
-        "Keep SMS and email touchpoints connected to the contact record, so your team can pick up where the last conversation ended.",
-      ],
-      [
-        "Referral relationships",
-        "Maintain partner relationships and continue post-close follow-up with review requests and referral workflows.",
-      ],
-    ],
-    journeyTitle: "From a new lead to the next referral.",
-    steps: [
-      [
-        "Capture the opportunity",
-        "Website forms, campaigns and referral sources feed your pipeline.",
-        "Every inquiry has a home",
-        "Connect your lead sources and preserve the source, contact details and context. Assign an owner and start the appropriate follow-up workflow.",
-      ],
-      [
-        "Start the conversation",
-        "AI-assisted response opens the conversation while interest is fresh.",
-        "Respond with context",
-        "Collect a lead’s goals and timing, then route the conversation to your team. Your licensed professionals remain responsible for lending advice and decisions.",
-      ],
-      [
-        "Stay top of mind",
-        "Nurture sequences keep the relationship moving until the timing is right.",
-        "Consistency without the chasing",
-        "Combine educational emails, text follow-ups and personal call tasks. Adjust the sequence when a lead replies or shows interest, rather than continuing a generic drip.",
-      ],
-      [
-        "Close the loop",
-        "Keep the relationship alive beyond the transaction.",
-        "The closing is not the end",
-        "Coordinate post-close check-ins, review requests and referral touchpoints. Stay connected to past clients and the partners who introduced them.",
-      ],
-    ],
-    connectionTitle: "Your relationships. One connected view.",
-    connectionBody:
-      "Start with the channels you already use. We scope lead-source connections, pipeline stages and handoffs around your team. Any loan-system connection is reviewed separately for compatibility and access.",
-    connections: [
-      "Website forms",
-      "Email",
-      "SMS",
-      "Calendars",
-      "Referral sources",
-      "Workflow automation",
-    ],
-    connectionLink: "https://studioescrow.cloud/real-estate",
-    connectionLabel: "Explore the real estate nurture system",
-    bandTitle: "Not another tool to set up. A system built around you.",
-    bandBody:
-      "The Mortgage Suite pairs the Business platform with a done-for-you buildout. Map your lead sources, tailor your pipeline and launch follow-up workflows with a team that handles the implementation.",
-    faqs: [
-      [
-        "Is this a loan origination system?",
-        "This page describes CRM, communications and relationship automation, not a replacement for your loan origination system. Discuss your existing software and required connections during your demo.",
-      ],
-      [
-        "Can nurture sequences match our process?",
-        "Yes. The 40- and 70-day sequences on the real estate platform provide a starting approach. Messaging, timing and handoffs should be configured for your business, consent requirements and compliance review.",
-      ],
-      [
-        "Does AI make lending decisions?",
-        "No lending decision-making is described here. AI supports communication and initial information collection; your licensed team handles advice, eligibility, underwriting and lending decisions.",
-      ],
-    ],
-  },
+  // mortgage suite removed — health-only site
   agencies: {
     name: "Agencies",
     eyebrow: "For agencies, consultants & coaches",

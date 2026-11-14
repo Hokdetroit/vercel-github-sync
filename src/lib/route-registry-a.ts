@@ -20,14 +20,14 @@ export interface SiteRoute {
   lastModified: string;
 }
 
-const TODAY = "2026-11-13";
+const TODAY = "2026-11-14";
 
 export const routeRegistryPartA = {
   // ---- Core ----
   home: {
     path: "/",
     name: "Home",
-    title: "Studio Escrow — All-in-One CRM, AI & Business Automation",
+    title: "Studio Escrow Health: CRM, Marketing and Charting for Healthcare",
     description:
       "Run your CRM, marketing, sales, communications, workflows, and AI in one connected platform. Explore the Business plan, Medical Suite, and Custom Pricing Package.",
     status: "live",
@@ -40,7 +40,7 @@ export const routeRegistryPartA = {
   pricing: {
     path: "/pricing",
     name: "Pricing",
-    title: "Pricing | Studio Escrow",
+    title: "Pricing | Studio Escrow Health",
     description:
       "Compare Studio Escrow plans: Business at $197/month, Medical Suite starting at $597/month per location, and a Custom Pricing Package. Usage-based services billed separately.",
     status: "live",
@@ -52,7 +52,7 @@ export const routeRegistryPartA = {
   scheduleDemo: {
     path: "/schedule-demo",
     name: "Book a Demo",
-    title: "Book a Demo | Studio Escrow",
+    title: "Book a Demo | Studio Escrow Health",
     description:
       "Book a Studio Escrow demo. Tell us about your practice and the tools you use today, and we will walk you through the right setup.",
     status: "live",
@@ -64,7 +64,7 @@ export const routeRegistryPartA = {
   about: {
     path: "/about",
     name: "About",
-    title: "About | Studio Escrow",
+    title: "About | Studio Escrow Health",
     description:
       "Studio Escrow is a connected business operating system for CRM, AI agents, automation, workforce operations, websites and healthcare systems.",
     status: "live",
@@ -76,7 +76,7 @@ export const routeRegistryPartA = {
   contact: {
     path: "/contact",
     name: "Contact",
-    title: "Contact | Studio Escrow",
+    title: "Contact | Studio Escrow Health",
     description:
       "Get in touch with the Studio Escrow team with questions about the platform, plans, or getting set up.",
     status: "live",
@@ -88,7 +88,7 @@ export const routeRegistryPartA = {
   faq: {
     path: "/faq",
     name: "FAQ",
-    title: "FAQ | Studio Escrow",
+    title: "FAQ | Studio Escrow Health",
     description:
       "Answers to common questions about Studio Escrow pricing, the platform, AI tools, the Medical Suite, and getting started.",
     status: "live",
@@ -100,7 +100,7 @@ export const routeRegistryPartA = {
   complianceSecurity: {
     path: "/compliance-security",
     name: "Compliance and Security",
-    title: "Compliance and Security | Studio Escrow",
+    title: "Compliance and Security | Studio Escrow Health",
     description:
       "How Studio Escrow approaches data protection and access controls, plus the HIPAA-ready Medical Suite with a Business Associate Agreement available.",
     status: "live",
@@ -114,7 +114,7 @@ export const routeRegistryPartA = {
   medicalSuite: {
     path: "/medical-suite",
     name: "Medical Suite",
-    title: "Medical Suite | Studio Escrow",
+    title: "Medical Suite | Studio Escrow Health",
     description:
       "Connect patient CRM, AI receptionist, scheduling, intake and follow-up with a managed, HIPAA-ready Medical Suite for your practice.",
     status: "live",
@@ -126,7 +126,7 @@ export const routeRegistryPartA = {
   patientCrm: {
     path: "/medical-suite/patient-crm",
     name: "Patient CRM",
-    title: "Patient CRM | Studio Escrow",
+    title: "Patient CRM | Studio Escrow Health",
     description:
       "A HIPAA-ready patient CRM with referral tracking, timelines and pipelines for healthcare practices.",
     status: "planned",
@@ -138,7 +138,7 @@ export const routeRegistryPartA = {
   aiReceptionist: {
     path: "/medical-suite/ai-receptionist",
     name: "AI Medical Receptionist",
-    title: "AI Medical Receptionist | Studio Escrow",
+    title: "AI Medical Receptionist | Studio Escrow Health",
     description:
       "An AI medical receptionist that answers, triages, schedules and escalates — with staff review in the loop.",
     status: "planned",
@@ -150,7 +150,7 @@ export const routeRegistryPartA = {
   patientPortals: {
     path: "/medical-suite/patient-portals",
     name: "Patient Portals",
-    title: "Custom Patient Portals & EMR | Studio Escrow",
+    title: "Custom Patient Portals & EMR | Studio Escrow Health",
     description:
       "Custom EMR systems, authenticated patient portals, encrypted cloud storage and HIPAA-ready workflows — built around your practice.",
     status: "planned",
@@ -162,7 +162,7 @@ export const routeRegistryPartA = {
   labProcessing: {
     path: "/medical-suite/lab-processing",
     name: "Lab Report AI",
-    title: "Lab Report AI | Studio Escrow",
+    title: "Lab Report AI | Studio Escrow Health",
     description:
       "AI lab report extraction with staff review before anything is saved to a patient record.",
     status: "planned",
@@ -174,7 +174,7 @@ export const routeRegistryPartA = {
   customEmr: {
     path: "/medical-suite/custom-emr",
     name: "Custom Clinical Charting",
-    title: "Custom Clinical Charting | Studio Escrow",
+    title: "Custom Clinical Charting | Studio Escrow Health",
     description:
       "Clinical charting custom built to your practice's specifications, with pre-built templates available to start from.",
     status: "planned",
@@ -186,7 +186,7 @@ export const routeRegistryPartA = {
   hipaaDashboard: {
     path: "/medical-suite/hipaa-dashboard",
     name: "HIPAA Dashboard",
-    title: "HIPAA Dashboard | Studio Escrow",
+    title: "HIPAA Dashboard | Studio Escrow Health",
     description:
       "A HIPAA dashboard for access, audit and controls across your practice's HIPAA-ready environment.",
     status: "planned",
@@ -198,7 +198,7 @@ export const routeRegistryPartA = {
   medicalIntegrations: {
     path: "/medical-suite/integrations",
     name: "Medical Integrations",
-    title: "Medical Integrations | Studio Escrow",
+    title: "Medical Integrations | Studio Escrow Health",
     description:
       "Studio Escrow works alongside your EMR or EHR through API, FHIR, HL7, webhooks and Zapier where your EMR supports them.",
     status: "planned",
@@ -212,7 +212,7 @@ export const routeRegistryPartA = {
   medicalWellness: {
     path: "/medical-wellness",
     name: "Medical & Wellness",
-    title: "Medical & Wellness | Studio Escrow",
+    title: "Medical & Wellness | Studio Escrow Health",
     description:
       "Studio Escrow for medical and wellness practices — patient CRM, AI receptionist, scheduling and HIPAA-ready communications.",
     status: "planned",
@@ -224,7 +224,7 @@ export const routeRegistryPartA = {
   medicalSpas: {
     path: "/medical-spas",
     name: "Medical Spas",
-    title: "Medical Spas | Studio Escrow",
+    title: "Medical Spas | Studio Escrow Health",
     description:
       "Studio Escrow for medical spas — consultations, memberships, patient follow-up and HIPAA-ready workflows.",
     status: "planned",
@@ -236,7 +236,7 @@ export const routeRegistryPartA = {
   cosmeticSurgery: {
     path: "/cosmetic-surgery",
     name: "Cosmetic Surgery",
-    title: "Cosmetic Surgery | Studio Escrow",
+    title: "Cosmetic Surgery | Studio Escrow Health",
     description:
       "Studio Escrow for cosmetic surgery practices — consult scheduling, patient journeys and HIPAA-ready communications.",
     status: "planned",
@@ -248,7 +248,7 @@ export const routeRegistryPartA = {
   hormoneClinics: {
     path: "/hormone-clinics",
     name: "Hormone Clinics",
-    title: "Hormone Clinics | Studio Escrow",
+    title: "Hormone Clinics | Studio Escrow Health",
     description:
       "Studio Escrow for hormone and TRT clinics — lab workflows, patient follow-up and HIPAA-ready communications.",
     status: "planned",
@@ -260,7 +260,7 @@ export const routeRegistryPartA = {
   mensHealth: {
     path: "/mens-health",
     name: "Men's Health",
-    title: "Men's Health | Studio Escrow",
+    title: "Men's Health | Studio Escrow Health",
     description:
       "Studio Escrow for men's health practices — patient CRM, AI receptionist and HIPAA-ready workflows.",
     status: "planned",
@@ -274,7 +274,7 @@ export const routeRegistryPartA = {
   workforce: {
     path: "/workforce",
     name: "Workforce",
-    title: "Workforce | Studio Escrow",
+    title: "Workforce | Studio Escrow Health",
     description:
       "Run your team inside the same HIPAA-ready environment — admin overview, projects, SOPs, inventory, schedules and Clockwise time tracking.",
     status: "planned",
@@ -286,7 +286,7 @@ export const routeRegistryPartA = {
   clockwise: {
     path: "/workforce/clockwise",
     name: "Clockwise",
-    title: "Clockwise | Studio Escrow",
+    title: "Clockwise | Studio Escrow Health",
     description:
       "Clockwise clock in and out, timesheets, schedules, time off and payroll preparation with CSV export.",
     status: "planned",
@@ -298,7 +298,7 @@ export const routeRegistryPartA = {
   workforceKnowledge: {
     path: "/workforce/knowledge",
     name: "Knowledge & SOPs",
-    title: "Knowledge & SOPs | Studio Escrow",
+    title: "Knowledge & SOPs | Studio Escrow Health",
     description:
       "SOPs and resources with review and acknowledgment tracking for your practice team.",
     status: "planned",
@@ -310,7 +310,7 @@ export const routeRegistryPartA = {
   workforceOperations: {
     path: "/workforce/operations",
     name: "Operations",
-    title: "Operations | Studio Escrow",
+    title: "Operations | Studio Escrow Health",
     description:
       "Whiteboards, projects, notes and tasks, inventory and assets, and admin settings and permissions.",
     status: "planned",
@@ -322,7 +322,7 @@ export const routeRegistryPartA = {
   workforceProjects: {
     path: "/workforce/projects",
     name: "Projects",
-    title: "Projects | Studio Escrow",
+    title: "Projects | Studio Escrow Health",
     description: "Projects, notes and tasks connected to your CRM contacts and team.",
     status: "planned",
     section: "Workforce",
@@ -333,7 +333,7 @@ export const routeRegistryPartA = {
   brandLab: {
     path: "/workforce/brand-lab",
     name: "Brand Lab",
-    title: "Brand Lab | Studio Escrow",
+    title: "Brand Lab | Studio Escrow Health",
     description:
       "Brand Lab for consistent branding across your websites, funnels and patient communications.",
     status: "planned",

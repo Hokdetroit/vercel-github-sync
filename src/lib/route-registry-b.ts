@@ -4,14 +4,14 @@
  */
 import type { SiteRoute } from "./route-registry-a";
 
-const TODAY = "2026-11-13";
+const TODAY = "2026-11-14";
 
 export const routeRegistryPartB = {
   // ---- Platform ----
   features: {
     path: "/features",
     name: "Features",
-    title: "Features | Studio Escrow",
+    title: "Features | Studio Escrow Health",
     description:
       "Explore Studio Escrow CRM, marketing, AI and automation in an interactive feature universe. Discover custom Medical Suite EMRs, patient portals, dashboards and integrations.",
     status: "live",
@@ -23,7 +23,7 @@ export const routeRegistryPartB = {
   crmAutomations: {
     path: "/crm-automations",
     name: "CRM & Automations",
-    title: "CRM & Automations | Studio Escrow",
+    title: "CRM & Automations | Studio Escrow Health",
     description:
       "Contacts, pipelines and every conversation in one CRM, with multi-step workflows that capture, nurture, convert and retain customers automatically.",
     status: "live",
@@ -35,7 +35,7 @@ export const routeRegistryPartB = {
   unifiedInbox: {
     path: "/unified-inbox",
     name: "Unified Inbox",
-    title: "Unified Inbox | Studio Escrow",
+    title: "Unified Inbox | Studio Escrow Health",
     description:
       "One inbox for SMS, email, social, webchat and calls — matched to one CRM contact record, with AI triage, routing, workflows and built-in consent controls.",
     status: "live",
@@ -47,7 +47,7 @@ export const routeRegistryPartB = {
   missedCallTextBack: {
     path: "/missed-call-text-back",
     name: "Missed Call Text-Back",
-    title: "Missed Call Text-Back | Studio Escrow",
+    title: "Missed Call Text-Back | Studio Escrow Health",
     description:
       "Automatically text back missed callers so a ringing phone never becomes a lost patient.",
     status: "planned",
@@ -59,7 +59,7 @@ export const routeRegistryPartB = {
   schedulingBooking: {
     path: "/scheduling-booking",
     name: "Scheduling & Booking",
-    title: "Scheduling & Booking | Studio Escrow",
+    title: "Scheduling & Booking | Studio Escrow Health",
     description:
       "Online booking, round-robin assignment, buffers, confirmations and reminders for a fuller schedule.",
     status: "planned",
@@ -71,7 +71,7 @@ export const routeRegistryPartB = {
   reputation: {
     path: "/reputation",
     name: "Reputation & Local SEO",
-    title: "Reputation & Local SEO | Studio Escrow",
+    title: "Reputation & Local SEO | Studio Escrow Health",
     description:
       "Request reviews and respond to feedback, with local SEO, directory sync and AI auto-posting from Studio Escrow.",
     status: "live",
@@ -83,7 +83,7 @@ export const routeRegistryPartB = {
   emailMarketing: {
     path: "/email-marketing",
     name: "Email Marketing",
-    title: "Email Marketing | Studio Escrow",
+    title: "Email Marketing | Studio Escrow Health",
     description:
       "Email campaigns, broadcasts and nurture sequences connected to your CRM and workflows.",
     status: "planned",
@@ -95,7 +95,7 @@ export const routeRegistryPartB = {
   websiteFunnelBuilder: {
     path: "/website-funnel-builder",
     name: "Websites & Funnels",
-    title: "Websites & Funnels | Studio Escrow",
+    title: "Websites & Funnels | Studio Escrow Health",
     description:
       "Build pages, funnels and custom-domain websites with forms, A/B tests, upsells and checkout flows.",
     status: "live",
@@ -107,7 +107,7 @@ export const routeRegistryPartB = {
   formsSurveysTriggers: {
     path: "/forms-surveys-triggers",
     name: "Forms, Surveys & Triggers",
-    title: "Forms, Surveys & Triggers | Studio Escrow",
+    title: "Forms, Surveys & Triggers | Studio Escrow Health",
     description:
       "Capture structured answers with forms, surveys and quizzes, then use them in CRM records and workflows.",
     status: "planned",
@@ -119,7 +119,7 @@ export const routeRegistryPartB = {
   paymentsInvoicing: {
     path: "/payments-invoicing",
     name: "Payments & Invoicing",
-    title: "Payments & Invoicing | Studio Escrow",
+    title: "Payments & Invoicing | Studio Escrow Health",
     description: "Send invoices, collect payments and track payment status connected to your CRM.",
     status: "planned",
     section: "Platform",
@@ -130,7 +130,7 @@ export const routeRegistryPartB = {
   reportingAnalytics: {
     path: "/reporting-analytics",
     name: "Reporting & Analytics",
-    title: "Reporting & Analytics | Studio Escrow",
+    title: "Reporting & Analytics | Studio Escrow Health",
     description:
       "Campaign activity, conversion tracking and pipeline visibility in reporting workflows and scoped dashboards.",
     status: "planned",
@@ -142,7 +142,7 @@ export const routeRegistryPartB = {
   callTracking: {
     path: "/call-tracking",
     name: "Call Tracking",
-    title: "Call Tracking | Studio Escrow",
+    title: "Call Tracking | Studio Escrow Health",
     description: "Call tracking and recording connected to your CRM contacts and workflows.",
     status: "planned",
     section: "Platform",
@@ -153,7 +153,7 @@ export const routeRegistryPartB = {
   integrations: {
     path: "/integrations",
     name: "Integrations",
-    title: "Integrations & Connections | Studio Escrow",
+    title: "Integrations & Connections | Studio Escrow Health",
     description:
       "Studio Escrow connects natively with 50+ platforms and through Zapier, Make, and webhooks. Browse payment, social, CRM, and healthcare integrations.",
     status: "live",
@@ -167,7 +167,7 @@ export const routeRegistryPartB = {
   aiAgents: {
     path: "/ai-agents",
     name: "AI Agents",
-    title: "AI Agents | Studio Escrow",
+    title: "AI Agents | Studio Escrow Health",
     description:
       "AI agents that triage, respond, resolve and escalate — handling repeatable conversations around the clock while your team stays in control.",
     status: "live",
@@ -179,7 +179,7 @@ export const routeRegistryPartB = {
   aiStudio: {
     path: "/ai-studio",
     name: "AI Studio",
-    title: "AI Studio | Studio Escrow",
+    title: "AI Studio | Studio Escrow Health",
     description:
       "Explore Ask AI, no-code tools, business knowledge and connected agent workflows. See how AI Studio brings your CRM and automation together.",
     status: "live",
@@ -193,7 +193,7 @@ export const routeRegistryPartB = {
   resources: {
     path: "/resources",
     name: "Resources",
-    title: "Resources | Studio Escrow",
+    title: "Resources | Studio Escrow Health",
     description:
       "Guides, glossary, workflow templates and the Studio Escrow blog for healthcare practices.",
     status: "planned",
@@ -205,7 +205,7 @@ export const routeRegistryPartB = {
   blog: {
     path: "/blog",
     name: "Blog",
-    title: "Blog | Studio Escrow",
+    title: "Blog | Studio Escrow Health",
     description:
       "Healthcare marketing, automation and growth insights from the Studio Escrow team.",
     status: "planned",
@@ -217,7 +217,7 @@ export const routeRegistryPartB = {
   glossary: {
     path: "/glossary",
     name: "Glossary",
-    title: "Glossary | Studio Escrow",
+    title: "Glossary | Studio Escrow Health",
     description: "Plain-language definitions for healthcare CRM, HIPAA and automation terms.",
     status: "planned",
     section: "Resources",
@@ -228,7 +228,7 @@ export const routeRegistryPartB = {
   templates: {
     path: "/templates",
     name: "Workflow Templates",
-    title: "Workflow Templates | Studio Escrow",
+    title: "Workflow Templates | Studio Escrow Health",
     description:
       "Copyable, ready-to-install workflow templates for patient nurture, reviews and reactivation.",
     status: "planned",
@@ -239,34 +239,10 @@ export const routeRegistryPartB = {
   },
 
   // ---- Existing pages kept live (already built — never delete). ----
-  mortgageSuite: {
-    path: "/mortgage-suite",
-    name: "Mortgage Suite",
-    title: "Mortgage Suite | Studio Escrow",
-    description:
-      "Connect lead capture, CRM, AI-assisted response, long-term nurture and referral follow-up with a done-for-you Mortgage Suite.",
-    status: "live",
-    section: "Platform",
-    lane: "general",
-    source: "app",
-    lastModified: TODAY,
-  },
-  realEstateSuite: {
-    path: "/real-estate-suite",
-    name: "Real Estate Suite",
-    title: "Real Estate Suite | Studio Escrow",
-    description:
-      "Connect buyer and seller leads, real estate CRM, AI-assisted follow-up, listing campaigns and past-client referrals in one done-for-you workspace.",
-    status: "live",
-    section: "Platform",
-    lane: "general",
-    source: "app",
-    lastModified: TODAY,
-  },
   caseStudies: {
     path: "/case-studies",
     name: "Case Studies",
-    title: "Case Studies | Studio Escrow",
+    title: "Case Studies | Studio Escrow Health",
     description:
       "Case studies from businesses running on Studio Escrow. New stories are being prepared and will be published here.",
     status: "live",
@@ -278,7 +254,7 @@ export const routeRegistryPartB = {
   doItForYou: {
     path: "/do-it-for-you",
     name: "Do It For You",
-    title: "Do It For You | Studio Escrow",
+    title: "Do It For You | Studio Escrow Health",
     description:
       "Done-for-you Studio Escrow implementation: branding, website, CRM setup, lead-source connections, AI agent setup and workflow builds.",
     status: "live",
@@ -290,7 +266,7 @@ export const routeRegistryPartB = {
   knowledgeBase: {
     path: "/knowledge-base",
     name: "Knowledge Base",
-    title: "Knowledge Base | Studio Escrow",
+    title: "Knowledge Base | Studio Escrow Health",
     description:
       "Studio Escrow help center. Guides for getting started, CRM and pipelines, communications, automations, AI tools and the Medical Suite.",
     status: "live",
@@ -302,7 +278,7 @@ export const routeRegistryPartB = {
   enterprisePricing: {
     path: "/enterprise-pricing",
     name: "Enterprise Pricing",
-    title: "Enterprise Pricing | Studio Escrow",
+    title: "Enterprise Pricing | Studio Escrow Health",
     description:
       "Custom Studio Escrow pricing for larger teams and multi-location groups, with custom integrations, portals and dedicated onboarding.",
     status: "live",
@@ -314,7 +290,7 @@ export const routeRegistryPartB = {
   calculator: {
     path: "/calculator",
     name: "Savings Calculator",
-    title: "Savings Calculator | Studio Escrow",
+    title: "Savings Calculator | Studio Escrow Health",
     description:
       "Estimate what consolidating your tools into Studio Escrow could look like, based entirely on the figures you enter.",
     status: "live",
@@ -326,7 +302,7 @@ export const routeRegistryPartB = {
   compare: {
     path: "/compare",
     name: "Compare",
-    title: "Compare | Studio Escrow",
+    title: "Compare | Studio Escrow Health",
     description:
       "A plain-language look at running your business on Studio Escrow versus using separate, disconnected tools.",
     status: "live",
@@ -338,7 +314,7 @@ export const routeRegistryPartB = {
   privacy: {
     path: "/privacy",
     name: "Privacy Policy",
-    title: "Privacy Policy | Studio Escrow",
+    title: "Privacy Policy | Studio Escrow Health",
     description: "The Studio Escrow privacy policy.",
     status: "live",
     section: "Core",
@@ -349,7 +325,7 @@ export const routeRegistryPartB = {
   terms: {
     path: "/terms",
     name: "Terms of Service",
-    title: "Terms of Service | Studio Escrow",
+    title: "Terms of Service | Studio Escrow Health",
     description: "The Studio Escrow terms of service.",
     status: "live",
     section: "Core",
@@ -360,7 +336,7 @@ export const routeRegistryPartB = {
   agenciesConsultants: {
     path: "/agencies-consultants",
     name: "Agencies & Consultants",
-    title: "Agencies & Consultants | Studio Escrow",
+    title: "Agencies & Consultants | Studio Escrow Health",
     description:
       "Automate lead generation, sell high-ticket courses, and manage your consulting pipeline all from one powerful platform.",
     status: "live",
@@ -372,7 +348,7 @@ export const routeRegistryPartB = {
   patientPortalsPage: {
     path: "/patient-portals",
     name: "Custom Patient Portals",
-    title: "Custom Patient Portals & EMR | Studio Escrow",
+    title: "Custom Patient Portals & EMR | Studio Escrow Health",
     description:
       "Custom EMR systems, authenticated patient portals, encrypted cloud storage and HIPAA-ready workflows — built around your practice, with at-home diagnostic integrations.",
     status: "live",

@@ -12,18 +12,9 @@ export function SuitePage({ kind, extra }: { kind: SuiteKind; extra?: ReactNode 
     <main id="main" className={`${s.page} font-sans`}>
       <section className={s.hero} aria-labelledby="suite-title">
         <div className={s.heroTop}>
-          <span>Studio Escrow / Industry suites</span>
-          <a
-            href={
-              kind === "medical"
-                ? "/mortgage-suite"
-                : kind === "mortgage"
-                  ? "/medical-suite"
-                  : "/pricing"
-            }
-          >
-            Explore {kind === "medical" ? "Mortgage" : kind === "mortgage" ? "Medical" : "Pricing"}{" "}
-            <span aria-hidden="true">→</span>
+          <span>Studio Escrow Health / Industry suites</span>
+          <a href="/pricing">
+            Explore Pricing <span aria-hidden="true">→</span>
           </a>
         </div>
         <p className={s.eyebrow}>{data.eyebrow}</p>
@@ -122,7 +113,7 @@ export function SuitePage({ kind, extra }: { kind: SuiteKind; extra?: ReactNode 
         <p className={s.eyebrow}>Done for you. Not left to you.</p>
         <h2>{data.bandTitle}</h2>
         <p>{data.bandBody}</p>
-        <a className={s.lightButton} href={href("doItForYou")}>
+        <a className={s.lightButton} href={href("scheduleDemo")}>
           Meet your implementation team <span aria-hidden="true">→</span>
         </a>
       </section>

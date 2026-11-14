@@ -10,8 +10,9 @@
  * There is no $97 plan, no Growth plan, no Scale plan, and no free trial.
  */
 
-export const SITE_URL = "https://studioescrow.cloud";
-export const SITE_NAME = "Studio Escrow";
+export const SITE_URL = "https://studioescrowhealth.com";
+export const MAIN_SITE_URL = "https://studioescrow.cloud";
+export const SITE_NAME = "Studio Escrow Health";
 export const SITE_LOGO = "/icon.svg";
 
 /** Social / utility links already present in the footer. No public phone number. */

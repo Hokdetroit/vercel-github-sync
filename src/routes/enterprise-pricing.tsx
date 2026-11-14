@@ -10,6 +10,7 @@ export const Route = createFileRoute("/enterprise-pricing")({
       meta: [
         { title: meta.title },
         { name: "description", content: meta.description },
+        { name: "robots", content: "noindex, follow" },
         { property: "og:title", content: meta.title },
         { property: "og:description", content: meta.description },
         { property: "og:type", content: "website" },

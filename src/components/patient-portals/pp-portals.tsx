@@ -284,7 +284,7 @@ export function CloudAndHipaa() {
       <div className={s.compliance}>
         <ShieldCheck size={24} />
         <div>
-          <strong>A HIPAA-compliant workflow takes more than a feature.</strong>
+          <strong>A HIPAA-ready workflow takes more than a feature.</strong>
           <p>
             Before any protected health information is used, confirm the applicable BAA, hosting and
             service eligibility, access controls, audit logging, encryption, retention policies and
