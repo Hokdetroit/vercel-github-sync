@@ -4,6 +4,9 @@ import { routes, livePaths } from "@/lib/routes";
 import { PLANS, PLAN_LIST, type Plan, type PlanId } from "@/lib/site-config";
 import { Check, Minus, ArrowRight, ChevronDown, Plus } from "lucide-react";
 import s from "@/components/pricing/pricing.module.css";
+import { PageSchema } from "@/components/site/page-schema";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { LastUpdated } from "@/components/site/last-updated";
 
 export const Route = createFileRoute("/pricing")({
   head: () => {
@@ -130,6 +133,8 @@ function PricingPage() {
 
   return (
     <div className={s.page}>
+      <PageSchema routeId="pricing" faqs={FAQS} />
+      <Breadcrumbs routeId="pricing" />
       {/* Blue Hero */}
       <section className={s.hero} aria-labelledby="pricing-title">
         <div className={s.heroInner}>
@@ -370,6 +375,7 @@ function PricingPage() {
           </div>
         </div>
       </section>
+      <LastUpdated date={routes.pricing.lastModified} />
     </div>
   );
 }

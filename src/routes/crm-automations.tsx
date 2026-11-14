@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { routes } from "@/lib/routes";
+import { PageSchema } from "@/components/site/page-schema";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { LastUpdated } from "@/components/site/last-updated";
 
 export const Route = createFileRoute("/crm-automations")({
   head: () => {
@@ -38,6 +41,9 @@ import { routeMetadata } from "@/lib/routes";
 
 function PageComponent() {
   return (
+    <>
+      <PageSchema routeId="crmAutomations" />
+      <Breadcrumbs routeId="crmAutomations" />
     <main id="main" className={styles.page}>
       <Hero />
       <HorizontalScroll panels={2} viewports={3} label="What CRM and automations do">
@@ -63,5 +69,7 @@ function PageComponent() {
       <Band />
       <ContactBubbles />
     </main>
+    <LastUpdated date={routes.crmAutomations.lastModified} />
+    </>
   );
 }

@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { routes } from "@/lib/routes";
+import { PageSchema } from "@/components/site/page-schema";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { LastUpdated } from "@/components/site/last-updated";
 
 export const Route = createFileRoute("/compliance-security")({
   head: () => {
@@ -21,5 +24,12 @@ export const Route = createFileRoute("/compliance-security")({
 import { CompliancePage } from "@/components/compliance/compliance-page";
 
 function PageComponent() {
-  return <CompliancePage />;
+  return (
+    <>
+      <PageSchema routeId="complianceSecurity" />
+      <Breadcrumbs routeId="complianceSecurity" />
+      <CompliancePage />
+      <LastUpdated date={routes.complianceSecurity.lastModified} />
+    </>
+  );
 }

@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { routes } from "@/lib/routes";
+import { PageSchema } from "@/components/site/page-schema";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { LastUpdated } from "@/components/site/last-updated";
 
 export const Route = createFileRoute("/features")({
   head: () => {
@@ -30,6 +33,9 @@ import s from "@/components/features/features.module.css";
 
 function PageComponent() {
   return (
+    <>
+      <PageSchema routeId="features" />
+      <Breadcrumbs routeId="features" />
     <main id="main" className={`${s.page} font-sans`}>
       <FeatureUniverse />
       <nav className={s.sectionNav} aria-label="Features page sections">
@@ -90,5 +96,7 @@ function PageComponent() {
         </div>
       </section>
     </main>
+    <LastUpdated date={routes.features.lastModified} />
+    </>
   );
 }

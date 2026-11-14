@@ -5,6 +5,43 @@ import { MortgageCalculator } from "@/components/mortgage/mortgage-calculator";
 import { MedicalAdvancedFeatures } from "./medical-advanced";
 import s from "../mortgage/mortgage.module.css";
 
+/** Visible FAQ on /medical-suite — exported so the route can feed the FAQPage JSON-LD. */
+export const MEDICAL_FAQS: { q: string; a: string }[] = [
+  {
+    q: "Is the Medical Suite HIPAA-ready?",
+    a: "The Medical Suite is HIPAA-ready and comes with a signed Business Associate Agreement (BAA). Your practice remains responsible for its own HIPAA compliance program.",
+  },
+  {
+    q: "Does it replace my EMR?",
+    a: "No. It works alongside your EMR, and can add custom clinical charting if you want charting in the same system. Your EMR stays the system of record for clinical care.",
+  },
+  {
+    q: "Which EMR systems does it connect to?",
+    a: "Connections are scoped to your practice through API, FHIR, HL7, webhooks and Zapier where your EMR supports them. We confirm the supported events, fields and permissions during setup.",
+  },
+  {
+    q: "What does the AI receptionist handle?",
+    a: "Calls and messages: booking, intake and routine administrative questions, with anything clinical or urgent handed to your staff. It never gives medical advice.",
+  },
+  {
+    q: "How does lab report extraction work?",
+    a: "It reads uploaded lab reports, extracts test names, values, units and reference ranges, matches the patient, and flags anything uncertain. Your staff reviews the results before anything is saved to the patient record.",
+  },
+  {
+    q: "Can you build custom charting for my specialty?",
+    a: "Yes. Charting is custom built to your practice's specifications, with pre-built templates available to start from.",
+  },
+  {
+    q: "What does it cost?",
+    a: "The Medical Suite starts at $597 per month per location, plus onboarding quoted on your demo call and usage billed by usage.",
+  },
+  {
+    q: "Who builds and manages it?",
+    a: "We build and configure it with you, and optional ongoing management is available.",
+  },
+];
+
+
 export function MedicalSuitePage() {
   return (
     <main id="main" className={`${s.page} font-sans`}>

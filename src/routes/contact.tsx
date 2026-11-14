@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { routes } from "@/lib/routes";
+import { PageSchema } from "@/components/site/page-schema";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { LastUpdated } from "@/components/site/last-updated";
 
 export const Route = createFileRoute("/contact")({
   head: () => {
@@ -21,5 +24,12 @@ export const Route = createFileRoute("/contact")({
 import { ContactPage } from "@/components/contact/contact-page";
 
 function PageComponent() {
-  return <ContactPage />;
+  return (
+    <>
+      <PageSchema routeId="contact" pageType="ContactPage" />
+      <Breadcrumbs routeId="contact" />
+      <ContactPage />
+      <LastUpdated date={routes.contact.lastModified} />
+    </>
+  );
 }
