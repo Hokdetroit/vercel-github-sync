@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { MEGA_MENU_CSS, MEGA_MENU_SRC, noscriptNavLinks, routes } from "@/lib/routes";
+import { MEGA_MENU_CSS, MEGA_MENU_SRC, livePaths, noscriptNavLinks, routes } from "@/lib/routes";
 
 type MenuWindow = Window & {
   __SE_BUILT_PATHS__?: string[];
@@ -10,7 +10,8 @@ type MenuWindow = Window & {
 export function SiteHeader() {
   useEffect(() => {
     const menuWindow = window as MenuWindow;
-    menuWindow.__SE_BUILT_PATHS__ = Object.values(routes).map((route) => route.path);
+    // Only inject live paths — planned pages must never appear in the menu.
+    menuWindow.__SE_BUILT_PATHS__ = livePaths;
     if (menuWindow.__seMegaMenuInit) {
       menuWindow.__seMegaMenuInit();
       return;

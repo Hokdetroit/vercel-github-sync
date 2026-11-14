@@ -19,7 +19,7 @@ export const SITE_URL = CONFIG_URL;
 export const MAIN_SITE_URL = "https://studioescrow.cloud";
 
 /** Version both assets together to prevent stale styles from mismatching the menu markup. */
-const MEGA_MENU_VERSION = "12";
+const MEGA_MENU_VERSION = "13";
 export const MEGA_MENU_SRC = `/assets/mega-menu/mega-menu.js?v=${MEGA_MENU_VERSION}`;
 export const MEGA_MENU_CSS = `/assets/mega-menu/mega-menu.css?v=${MEGA_MENU_VERSION}`;
 export const SITE_NAME = "Studio Escrow Health";
@@ -66,7 +66,7 @@ export const noscriptNavLinks: RouteId[] = [
   "features",
   "aiAgents",
   "pricing",
-  "resources",
+  "knowledgeBase",
 ];
 
 /** Look up a route by its exact path. */

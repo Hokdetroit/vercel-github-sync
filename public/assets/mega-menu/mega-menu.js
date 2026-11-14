@@ -25,22 +25,22 @@
     type: 'mega', id, label, headline, description, image, hub: hubLink, columns: columns.filter(c => c.links.length > 0), featured,
   })
 
-  // A plain link group (no dropdown panel) — Pricing and Resources.
+  // A plain link group (no dropdown panel) — Pricing.
   const plain = (id, label, path) => ({ type: 'plain', id, label, path })
 
   const groups = [
     // ---- Medical Suite ----
-    mega('medical', 'Medical Suite', 'Care, connected.', 'A HIPAA-ready suite for patient CRM, communications and growth.', '/medical-suite/intro.png',
+    mega('medical', 'Medical Suite', 'Care, connected.', 'A HIPAA-ready suite for patient CRM, communications and growth.', '/images/crm/capture.png',
       hub('Medical Suite', 'The HIPAA-ready practice growth suite', '/medical-suite'),
       [
         col('The suite', [
+          ['Custom patient portals', 'Secure portals, EMR and cloud storage', '/patient-portals'],
           ['Patient CRM and referrals', 'Track every patient and referral', '/medical-suite/patient-crm'],
           ['AI medical receptionist', 'Answer, triage and schedule', '/medical-suite/ai-receptionist'],
-          ['Patient portals', 'Secure access for your patients', '/medical-suite/patient-portals'],
           ['Lab report AI', 'Extract labs with staff review', '/medical-suite/lab-processing'],
           ['Custom EMR and charting', 'Built to your practice', '/medical-suite/custom-emr'],
           ['HIPAA dashboard', 'Access, audit and controls', '/medical-suite/hipaa-dashboard'],
-          ['Integrations', 'Connect your EMR or EHR', '/medical-suite/integrations'],
+          ['Medical integrations', 'Connect your EMR or EHR', '/medical-suite/integrations'],
         ]),
         col('By specialty', [
           ['Medical and wellness', 'Whole-practice growth', '/medical-wellness'],
@@ -54,12 +54,11 @@
     ),
 
     // ---- Platform ----
-    mega('platform', 'Platform', 'A little less scattered.', 'One connected workspace. A lot more possibility.', '/images/crm/convert.png',
+    mega('platform', 'Platform', 'A little less scattered.', 'One connected workspace. A lot more possibility.', '/features/connected-workspace.png',
       hub('Platform overview', 'Explore the complete platform', '/features'),
       [
         col('Win patients', [
           ['CRM and automations', 'Keep every relationship moving', '/crm-automations'],
-          ['Email marketing', 'Campaigns connected to your CRM', '/email-marketing'],
           ['Websites and funnels', 'Turn attention into opportunity', '/website-funnel-builder'],
           ['Reputation', 'Request reviews and respond to feedback', '/reputation'],
         ]),
@@ -68,11 +67,12 @@
           ['Missed call text back', 'Never lose a missed call', '/missed-call-text-back'],
           ['Call tracking', 'Calls connected to your CRM', '/call-tracking'],
         ]),
-        col('Run the practice', [
-          ['Scheduling and booking', 'A fuller schedule', '/scheduling-booking'],
-          ['Forms and surveys', 'Capture structured answers', '/forms-surveys-triggers'],
-          ['Payments and invoicing', 'Collect and track payments', '/payments-invoicing'],
-          ['Reporting and analytics', 'Pipeline visibility and dashboards', '/reporting-analytics'],
+        col('Build and compare', [
+          ['Integrations', 'Connect your tools and EMR', '/integrations'],
+          ['Compare tools', 'See the platform side by side', '/compare'],
+          ['Savings calculator', 'See what consolidating looks like', '/calculator'],
+          ['Do It For You', 'Done-for-you setup and build', '/do-it-for-you'],
+          ['Agencies and consultants', 'Run clients from one workspace', '/agencies-consultants'],
         ]),
       ],
       feature('In the spotlight', 'Your entire toolkit. Together.', 'Meet the tools behind your next chapter.', '/features')
@@ -91,7 +91,7 @@
     ),
 
     // ---- Workforce (hub planned — menu hidden when /workforce is not live) ----
-    mega('workforce', 'Workforce', 'Run your team.', 'Admin, projects, SOPs, inventory and time tracking.', '/medical-suite/intro.png',
+    mega('workforce', 'Workforce', 'Run your team.', 'Admin, projects, SOPs, inventory and time tracking.', '/features/crm-workspace.png',
       hub('Workforce overview', 'Run your team in one place', '/workforce'),
       [
         col('Modules', [
@@ -108,8 +108,28 @@
     // ---- Pricing (plain link) ----
     plain('pricing', 'Pricing', '/pricing'),
 
-    // ---- Resources (plain link) ----
-    plain('resources', 'Resources', '/resources'),
+    // ---- Resources (hub: knowledge base, since /resources is planned) ----
+    mega('resources', 'Resources', 'Guides, stories and support.', 'Help center, case studies and company info.', '/features/crm-team.png',
+      hub('Knowledge base', 'Guides for getting started and growing', '/knowledge-base'),
+      [
+        col('Help and guides', [
+          ['Knowledge base', 'Setup, CRM, messaging and AI guides', '/knowledge-base'],
+          ['Case studies', 'Stories from real practices', '/case-studies'],
+        ]),
+        col('Company', [
+          ['About', 'What Studio Escrow Health is building', '/about'],
+          ['Contact', 'Talk to the team', '/contact'],
+          ['FAQ', 'Common questions answered', '/faq'],
+          ['Compliance and security', 'Data protection and HIPAA-ready', '/compliance-security'],
+        ]),
+        col('Legal', [
+          ['Privacy policy', 'How we handle data', '/privacy'],
+          ['Terms of service', 'The fine print', '/terms'],
+          ['Enterprise pricing', 'Custom pricing for larger teams', '/enterprise-pricing'],
+        ]),
+      ],
+      feature('Need help?', 'Browse the knowledge base', 'Step-by-step guides for every feature.', '/knowledge-base')
+    ),
   ]
 
   const currentPath = location.pathname.replace(/\/mirror\/index\.html$/, '/').replace(/\/+$/, '') || '/'
@@ -118,9 +138,9 @@
     <div class="se-links-area">
       <div class="se-content-heading"><h2>${esc(group.headline)}</h2><p>${esc(group.description)}</p></div>
       ${group.hub ? `<a class="se-hub-link" ${attrs(u(group.hub.path))}${currentPath === group.hub.path ? ' aria-current="page"' : ''}><span><strong>${esc(group.hub.label)}</strong><span>${esc(group.hub.description)}</span></span><span class="se-link-arrow" aria-hidden="true">\u2192</span>${tabHint(u(group.hub.path))}</a>` : ''}
-      ${group.columns.map(column => `<div class="se-column"><h3 class="se-column-heading">${esc(column.heading)}</h3><ul class="se-link-grid">${column.links.map(([label, description, path], i) => `<li style="--se-order:${i}"><a class="se-destination" ${attrs(u(path))}${currentPath === path ? ' aria-current="page"' : ''}><span><strong>${esc(label)}</strong><span>${esc(description)}</span></span><span class="se-link-arrow" aria-hidden="true">\u2192</span>${tabHint(u(path))}</a></li>`).join('')}</ul></div>`).join('')}
+      <div class="se-columns-wrap">${group.columns.map(column => `<div class="se-column"><h3 class="se-column-heading">${esc(column.heading)}</h3><ul class="se-link-grid">${column.links.map(([label, description, path], i) => `<li style="--se-order:${i}"><a class="se-destination" ${attrs(u(path))}${currentPath === path ? ' aria-current="page"' : ''}><span><strong>${esc(label)}</strong><span>${esc(description)}</span></span><span class="se-link-arrow" aria-hidden="true">\u2192</span>${tabHint(u(path))}</a></li>`).join('')}</ul></div>`).join('')}</div>
     </div>
-    ${group.featured ? `<a class="se-story" ${attrs(u(group.featured.path))}><span class="se-story-image"><img src="${group.image}" alt="" width="600" height="450" loading="lazy" decoding="async"></span><span class="se-story-copy"><span class="se-kicker">${esc(group.featured.kicker)}</span><strong>${esc(group.featured.title)}</strong><span>${esc(group.featured.text)}</span><span class="se-story-cta">Take a look <span aria-hidden="true">\u2192</span></span></span>${tabHint(u(group.featured.path))}</a>` : ''}
+    ${group.featured ? `<a class="se-story" ${attrs(u(group.featured.path))}><span class="se-story-image"><img src="${group.image}" alt="" width="600" height="450" loading="lazy" decoding="async" onerror="this.style.display='none'"></span><span class="se-story-copy"><span class="se-kicker">${esc(group.featured.kicker)}</span><strong>${esc(group.featured.title)}</strong><span>${esc(group.featured.text)}</span><span class="se-story-cta">Take a look <span aria-hidden="true">\u2192</span></span></span>${tabHint(u(group.featured.path))}</a>` : ''}
   </section>`
 
   function mount(root) {
@@ -137,11 +157,11 @@
     const megaGroups = visibleGroups.filter(g => g.type === 'mega')
 
     root.innerHTML = `<a class="se-skip" href="#${esc(main?.id || 'main-content')}">Skip to content</a>
-      <div class="se-bar"><a class="se-brand" href="/" aria-label="Studio Escrow home"><span class="se-mark" aria-hidden="true"></span>Studio Escrow</a>
-      <span class="se-bar-note">Your business. Better connected.</span>
+      <div class="se-bar"><a class="se-brand" href="/" aria-label="Studio Escrow Health home"><span class="se-mark" aria-hidden="true"></span>Studio Escrow Health</a>
+      <span class="se-bar-note">Your practice. Better connected.</span>
       <div class="se-bar-actions">
         <a class="se-login" ${attrs('https://the.studioescrow.cloud/')}>Log in <span aria-hidden="true">\u2192</span>${tabHint('https://the.studioescrow.cloud/')}</a>
-        <a class="se-demo-cta" ${attrs(u('/schedule-demo?lane=general&from=' + encodeURIComponent(currentPath)))}>Book a demo <span aria-hidden="true">\u2192</span>${tabHint(u('/schedule-demo'))}</a>
+        <a class="se-demo-cta" ${attrs(u('/schedule-demo?lane=general&from=' + encodeURIComponent(currentPath)))}>Book a demo <span aria-hidden="true">\u2192</span></a>
         <button class="se-explore-trigger" type="button" aria-expanded="false" aria-controls="se-explore"><span class="se-trigger-label">Menu</span><span class="se-toggle-mark" aria-hidden="true"><i></i><i></i></span></button>
       </div></div>
       <div class="se-backdrop" hidden></div>
@@ -154,7 +174,7 @@
           </div>
           <div class="se-panels">${megaGroups.map(renderMega).join('')}</div>
         </nav>
-        <div class="se-explore-bottom"><a href="/" class="se-home-link">Back to home <span aria-hidden="true">\u2192</span></a><span>Not sure where to start?</span><a class="se-demo-link" ${attrs(u('/schedule-demo'))}>Let\u2019s talk about your business <span aria-hidden="true">\u2192</span>${tabHint(u('/schedule-demo'))}</a></div>
+        <div class="se-explore-bottom"><a href="/" class="se-home-link">Back to home <span aria-hidden="true">\u2192</span></a><span>Not sure where to start?</span><a class="se-demo-link" ${attrs(u('/schedule-demo'))}>Let\u2019s talk about your practice <span aria-hidden="true">\u2192</span>${tabHint(u('/schedule-demo'))}</a></div>
       </div>`
 
     const trigger = root.querySelector('.se-explore-trigger')
