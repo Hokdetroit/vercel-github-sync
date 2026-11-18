@@ -308,7 +308,7 @@ export const INTEGRATION_DIRECTORY: IntegrationTool[] = [
     category: "Healthcare",
     desc: "Patient experience",
     type: "api",
-    icon: "/public/medical-suite/integrations/16.png",
+    icon: "/medical-suite/integrations/16.png",
   },
 ];
 
