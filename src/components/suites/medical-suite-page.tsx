@@ -46,8 +46,7 @@ export function MedicalSuitePage() {
     <main id="main" className={`${s.page} font-sans`}>
       <section className={s.hero}>
         <div className={s.breadcrumb}>
-          <span>Studio Escrow / Industry suites</span>
-          <a href="/mortgage-suite">Explore Mortgage Suite →</a>
+          <span>Studio Escrow Health / Medical Suite</span>
         </div>
         <span className={s.eyebrow}>
           The healthcare practice platform — HIPAA-ready with a signed BAA

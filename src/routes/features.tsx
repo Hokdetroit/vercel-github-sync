@@ -56,21 +56,16 @@ function PageComponent() {
         <MedicalFeature />
         <FeatureIntegrations />
         <section className={s.suites}>
-          <span className={s.eyebrow}>One platform. Your world.</span>
+          <span className={s.eyebrow}>One platform. Your practice.</span>
           <h2>
             Built for the way
             <br />
-            your industry works.
+            your practice works.
           </h2>
           <div>
-            <a href="/mortgage-suite">
-              <span>Mortgage Suite</span>
-              <p>From first inquiry to long-term borrower relationships.</p>
-              <ArrowUpRight />
-            </a>
-            <a href="/real-estate-suite">
-              <span>Real Estate Suite</span>
-              <p>Buyers, sellers and the next referral. Connected.</p>
+            <a href="/medical-suite">
+              <span>Medical Suite</span>
+              <p>HIPAA-ready CRM, patient communication and charting.</p>
               <ArrowUpRight />
             </a>
           </div>
