@@ -1,44 +1,30 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+// Bundle the homepage HTML into the server build at compile time.
+// The edge runtime (Cloudflare Workers) has no filesystem, so reading
+// public/index-clone.html with node:fs at request time crashed with a 500
+// on the published site even though it worked in the dev server.
+import homeHtml from "../../public/index-clone.html?raw";
 
 /**
- * Studio Escrow homepage.
+ * Studio Escrow Health homepage.
  *
- * The homepage is a 1:1 clone of the original Webflow export
- * (public/index-clone.html). To keep every animation (GSAP, Lenis,
- * ScrollTrigger, hero video, how-it-works canvas) running exactly as on
- * the source site AND make the content crawlable, the clone HTML is
- * served directly as the real document at `/` — not inside an iframe.
- *
- * The H1, all visible copy, and the pricing cards are in the HTML markup
- * itself (not injected by JavaScript after load), so crawlers and text
- * readers see the full page in the initial response.
+ * The Webflow-based clone (public/index-clone.html) is served directly as
+ * the real document at `/`, keeping all animations and making the H1, copy
+ * and prices crawlable in the initial HTML.
  *
  * `/index-clone` is redirected to `/` by the catch-all route ($.tsx).
  */
-let cachedHtml: string | null = null;
-
-function getHomeHtml(): string {
-  if (cachedHtml) return cachedHtml;
-  const filePath = resolve(process.cwd(), "public/index-clone.html");
-  cachedHtml = readFileSync(filePath, "utf8");
-  return cachedHtml;
-}
-
 export const Route = createFileRoute("/")({
   server: {
     handlers: {
-      GET: async () => {
-        const html = getHomeHtml();
-        return new Response(html, {
+      GET: async () =>
+        new Response(homeHtml, {
           status: 200,
           headers: {
             "content-type": "text/html; charset=utf-8",
             "cache-control": "public, max-age=0, must-revalidate",
           },
-        });
-      },
+        }),
     },
   },
 });
