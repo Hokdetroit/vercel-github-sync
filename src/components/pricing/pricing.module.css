@@ -88,10 +88,15 @@
   }
 }
 
-@media (min-width: 1140px) {
-  .cards {
-    grid-template-columns: repeat(4, 1fr);
-  }
+/* Single-offer card wrapper */
+.singleCardWrap {
+  display: flex;
+  justify-content: center;
+}
+
+.singleCardWrap .card {
+  max-width: 640px;
+  width: 100%;
 }
 
 .card {
