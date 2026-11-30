@@ -365,18 +365,21 @@ export const Route = createFileRoute("/compare")({
     return {
       meta: [
         {
-          title: "Compare Top CRMs | Studio Escrow vs Competitors",
+          title: "Compare Platforms | Studio Escrow Health vs Competitors",
         },
         {
           name: "description",
           content:
-            "See how Studio Escrow's all-in-one CRM and AI platform stacks up against HubSpot, Salesforce, Follow Up Boss, ActiveCampaign, ClickFunnels, and more.",
+            "See how Studio Escrow Health's HIPAA Suite stacks up against HubSpot, Salesforce, ActiveCampaign and more for healthcare practices.",
         },
-        { property: "og:title", content: "Compare Top CRMs | Studio Escrow vs Competitors" },
+        {
+          property: "og:title",
+          content: "Compare Platforms | Studio Escrow Health vs Competitors",
+        },
         {
           property: "og:description",
           content:
-            "See how EscrowOS compares to HubSpot, Salesforce, ActiveCampaign, and other industry giants in features and pricing.",
+            "See how Studio Escrow Health compares to HubSpot, Salesforce, ActiveCampaign and other platforms in features and pricing.",
         },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
@@ -418,16 +421,15 @@ function ComparePageComponent() {
 
         <p className={s.heroDesc}>
           Why pay for a fragmented tech stack when you can have everything in one place? See how
-          EscrowOS compares to HubSpot, Salesforce, ActiveCampaign, and other industry giants in
-          features and pricing.
+          Studio Escrow Health compares to HubSpot, Salesforce, ActiveCampaign, and other platforms
+          in features and pricing.
         </p>
       </section>
 
       {/* ── Client Logo Marquee ─────────────────────────────────── */}
       <section className={s.marqueeSection}>
         <p className={s.marqueeLabel}>
-          Trusted by top-producing professionals across real estate, mortgage, medical &amp; service
-          industries
+          Trusted by top-producing healthcare practices, medical groups &amp; wellness brands
         </p>
         <div className={s.marqueeWrapper}>
           <div className={s.marqueeTrack}>
@@ -477,8 +479,8 @@ function ComparePageComponent() {
               <div className={s.headPrice}>{currentCompetitor.startingPrice}</div>
             </div>
             <div className={s.escrowHead}>
-              <div className={s.headName}>Studio Escrow</div>
-              <div className={s.headPrice}>Starting at $197/mo</div>
+              <div className={s.headName}>Studio Escrow Health</div>
+              <div className={s.headPrice}>$697 / month</div>
             </div>
           </div>
 
@@ -513,9 +515,9 @@ function ComparePageComponent() {
             </div>
             <div className={s.escrowCost}>
               <span className={s.costLabel}>Total Cost</span>
-              <span className={s.escrowCostValue}>from $197</span>
+              <span className={s.escrowCostValue}>$697 / mo</span>
               <span className={s.escrowCostNote}>
-                The Business plan is $197/mo; the Medical Suite starts at $597/mo per location.
+                The HIPAA Suite is $697/month — one platform, one offer, one signed BAA.
               </span>
             </div>
           </div>

@@ -61,10 +61,10 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   },
   {
     id: "data-security-hipaa",
-    title: "5. Data Security & Medical Suite Standards",
+    title: "5. Data Security & HIPAA Suite Standards",
     content: [
-      "Studio Escrow implements enterprise-grade administrative, technical, and physical safeguards including AES-256 encryption at rest and TLS 1.3 in transit.",
-      "For Medical Suite clients, healthcare data handling complies with HIPAA guidelines. Business Associate Agreements (BAA) are executed for qualified Medical Suite workspaces to ensure PHI security.",
+      "Studio Escrow Health implements enterprise-grade administrative, technical, and physical safeguards including AES-256 encryption at rest and TLS 1.3 in transit.",
+      "For HIPAA Suite clients, healthcare data handling complies with HIPAA guidelines. A signed Business Associate Agreement (BAA) is executed for HIPAA Suite workspaces to ensure PHI security. Your practice remains responsible for its own HIPAA compliance program.",
     ],
   },
   {
@@ -107,7 +107,7 @@ const TERMS_SECTIONS: LegalSection[] = [
     id: "billing-refunds",
     title: "3. Subscriptions, Usage Fees & Refund Policy",
     content: [
-      "Subscription Fees: Subscriptions (Business, Medical Suite, Custom Pricing Package) are billed on a recurring monthly basis as configured during signup. Onboarding is quoted on the demo call. Calls, texts, email and AI usage are billed by usage, with rates reviewed on the demo call.",
+      "Subscription Fees: The HIPAA Suite is billed on a recurring monthly basis at $697/month as configured during signup. Onboarding is quoted on the demo call. Calls, texts, email and AI usage are billed by usage, with rates reviewed on the demo call.",
       "Usage-Based Carrier Costs: SMS, phone numbers, WhatsApp, and AI voice tokens are usage-based and billed separately according to carrier utility rates.",
       "Refund Policy: Due to immediate resource provisioning, custom workspace configurations, and telecommunications carrier setup, all platform subscription fees and Do-It-For-You build payments are non-refundable once service has commenced.",
     ],
