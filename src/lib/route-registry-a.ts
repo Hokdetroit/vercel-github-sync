@@ -27,9 +27,9 @@ export const routeRegistryPartA = {
   home: {
     path: "/",
     name: "Home",
-    title: "Studio Escrow Health: CRM, Marketing and Charting for Healthcare",
+    title: "Studio Escrow Health: HIPAA Suite — CRM, AI & Charting for Healthcare",
     description:
-      "Run your CRM, marketing, sales, communications, workflows, and AI in one connected platform. Explore the Business plan, Medical Suite, and Custom Pricing Package.",
+      "One HIPAA-ready platform for medical practices: CRM, patient messaging, AI receptionist, scheduling, reviews, patient portals, custom charting and team tools with a signed BAA. $697/month.",
     status: "live",
     section: "Core",
     lane: "general",
@@ -42,7 +42,7 @@ export const routeRegistryPartA = {
     name: "Pricing",
     title: "Pricing | Studio Escrow Health",
     description:
-      "Compare Studio Escrow plans: Business at $197/month, Medical Suite starting at $597/month per location, and a Custom Pricing Package. Usage-based services billed separately.",
+      "One offer, one platform: the HIPAA Suite at $697/month — HIPAA-ready CRM, patient messaging, AI receptionist, scheduling, reviews, patient portals, custom charting and team tools, with a signed BAA.",
     status: "live",
     section: "Core",
     lane: "general",
@@ -116,7 +116,7 @@ export const routeRegistryPartA = {
     name: "Medical Suite",
     title: "Medical Suite | Studio Escrow Health",
     description:
-      "Connect patient CRM, AI receptionist, scheduling, intake and follow-up with a managed, HIPAA-ready Medical Suite for your practice.",
+      "The HIPAA Suite brings patient CRM, AI receptionist, scheduling, patient portals, lab report AI, custom charting and team tools into one HIPAA-ready platform with a signed BAA — $697/month.",
     status: "live",
     section: "Medical Suite",
     lane: "medical",

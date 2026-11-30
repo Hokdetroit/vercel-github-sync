@@ -61,7 +61,7 @@ export function websiteNode() {
   };
 }
 
-/** SoftwareApplication node with Business + Medical Suite offers (config prices). */
+/** SoftwareApplication node with the single HIPAA Suite offer (config price). */
 export function softwareNode() {
   return {
     "@context": "https://schema.org",
@@ -71,23 +71,13 @@ export function softwareNode() {
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     publisher: { "@id": ORG_ID },
-    offers: [
-      {
-        "@type": "Offer",
-        name: PLANS.business.name,
-        price: PLANS.business.price,
-        priceCurrency: "USD",
-        url: `${SITE_URL}/pricing`,
-      },
-      {
-        "@type": "Offer",
-        name: PLANS.medical.name,
-        price: PLANS.medical.price,
-        priceCurrency: "USD",
-        description: "Starting price per location per month",
-        url: `${SITE_URL}/pricing`,
-      },
-    ],
+    offers: {
+      "@type": "Offer",
+      name: PLANS.hipaaSuite.name,
+      price: PLANS.hipaaSuite.price,
+      priceCurrency: "USD",
+      url: `${SITE_URL}/pricing`,
+    },
   };
 }
 
@@ -123,22 +113,21 @@ export function webPageNode(opts: {
   };
 }
 
-/** Service node for /medical-suite. */
+/** Service node for /medical-suite (HIPAA Suite offer). */
 export function medicalServiceNode(dateModified: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Studio Escrow Health Medical Suite",
+    name: "Studio Escrow Health HIPAA Suite",
     serviceType: "Healthcare practice CRM and patient communication",
     provider: { "@id": ORG_ID },
     areaServed: { "@type": "Country", name: "US" },
     offers: {
       "@type": "Offer",
-      name: "Medical Suite",
-      price: PLANS.medical.price,
+      name: PLANS.hipaaSuite.name,
+      price: PLANS.hipaaSuite.price,
       priceCurrency: "USD",
-      description: "Starting at $597 per month per location",
-      url: `${SITE_URL}/medical-suite`,
+      url: `${SITE_URL}/pricing`,
     },
     dateModified,
   };

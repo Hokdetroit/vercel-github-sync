@@ -26,4 +26,4 @@ User-agent: *
 Allow: /
 Disallow: /_components
 
-Sitemap: https://studioescrow.cloud/sitemap.xml
+Sitemap: https://studioescrowhealth.com/sitemap.xml

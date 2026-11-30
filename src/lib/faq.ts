@@ -1,27 +1,27 @@
 import type { FaqEntry } from "@/components/site/sections";
 import { PLANS, HIPAA_RESPONSIBILITY } from "./site-config";
 
-/** Verbatim from the existing homepage and /pricing FAQ sections. No new answers. */
+/** Verbatim answers for the shared FAQ. No statistics, no other plan names. */
 export const faqGroups: { id: string; title: string; items: FaqEntry[] }[] = [
   {
     id: "faq-pricing",
     title: "Pricing",
     items: [
       {
-        q: "What does Studio Escrow cost?",
-        a: `The Business plan is ${PLANS.business.label}. The Medical Suite is ${PLANS.medical.label}. The Custom Pricing Package has no public price and is built by consultation. Onboarding is quoted on the demo call. Calls, texts, email and AI usage are billed by usage, with rates reviewed on the demo call. Confirm your total cost, limits, and terms before subscribing; no annual savings or unlimited usage is promised here.`,
+        q: "What does the HIPAA Suite cost?",
+        a: `The HIPAA Suite is ${PLANS.hipaaSuite.label}. It is the only plan we sell — one platform, one monthly price, with a signed BAA. Onboarding is quoted on the demo call. Calls, texts, email and AI usage are billed by usage, with rates reviewed on the demo call. Confirm your total cost, limits, and terms before subscribing; no annual savings or unlimited usage is promised here.`,
       },
       {
-        q: "Which plan should I start with?",
-        a: "Most businesses start on the Business plan for the core CRM, two-way messaging, scheduling, funnels and websites, workflows, forms, memberships, reputation tools and AI Studio with Claude. Healthcare practices should look at the Medical Suite, which includes everything in Business plus a HIPAA-ready environment with a signed BAA.",
+        q: "Is there a cheaper plan I can start with?",
+        a: "No. There is one offer — the HIPAA Suite — so you start on the full platform from day one. There is no lower tier, no Growth plan, and no free trial.",
       },
       {
         q: "Are there usage charges beyond the monthly price?",
-        a: "Yes. Calls, texts, email and AI usage are billed by usage, with rates reviewed on the demo call. Optional ongoing management is quoted on the demo call. Confirm your total cost, limits and allowances with Studio Escrow before subscribing.",
+        a: "Yes. Calls, texts, email and AI usage are billed by usage, with rates reviewed on the demo call. Optional ongoing management is quoted on the demo call. Confirm your total cost, limits and allowances before subscribing.",
       },
       {
-        q: "Can I change plans later?",
-        a: "Yes. You can move between plans as your business grows. Talk to the Studio Escrow team to plan the switch so your workflows carry over cleanly.",
+        q: "Can I change my plan later?",
+        a: "There is only one plan, so there is nothing to move between. As your practice grows we simply adjust usage, integrations and configuration inside the same HIPAA Suite.",
       },
     ],
   },
@@ -30,8 +30,8 @@ export const faqGroups: { id: string; title: string; items: FaqEntry[] }[] = [
     title: "Platform",
     items: [
       {
-        q: "Which industries is Studio Escrow built for?",
-        a: "Studio Escrow supports medical and wellness practices, med spas, hormone clinics, men's health, real estate, mortgage, home services, agencies, e-commerce, restaurants, events, and professional services. Industry-specific setups connect your pipeline, communications, and workflows.",
+        q: "Which practices is the HIPAA Suite built for?",
+        a: "Medical and wellness practices, med spas, hormone clinics, men's health, cosmetic and plastic surgery, telehealth, and regenerative and functional medicine. Your pipeline, communications and workflows connect in one HIPAA-ready system.",
       },
     ],
   },
@@ -41,21 +41,21 @@ export const faqGroups: { id: string; title: string; items: FaqEntry[] }[] = [
     items: [
       {
         q: "What can the AI tools do?",
-        a: "Studio Escrow includes AI tools for reception, conversations, follow-up, content, reporting, and workflow assistance. The Business plan includes AI Studio with Claude. Configure the tools for your business and review AI outputs; they do not replace professional judgment, and AI features never diagnose or give medical advice.",
+        a: "The HIPAA Suite includes AI tools for reception, conversations, follow-up, content, reporting and workflow assistance, plus AI Studio with Claude. Configure the tools for your practice and review AI outputs; they do not replace professional judgment, and AI features never diagnose or give medical advice.",
       },
     ],
   },
   {
     id: "faq-medical",
-    title: "Medical Suite",
+    title: "HIPAA Suite",
     items: [
       {
-        q: "What is included in the Medical Suite?",
-        a: `The Medical Suite includes everything in the Business plan plus a HIPAA-ready environment with a signed Business Associate Agreement (BAA), patient CRM and referral tracking, AI medical receptionist, patient portals, lab report AI, HIPAA dashboard, EMR integrations scoped to your practice, and the full Workforce suite. ${HIPAA_RESPONSIBILITY}`,
+        q: "What is included in the HIPAA Suite?",
+        a: `The HIPAA Suite includes a HIPAA-ready CRM and patient records, two-way patient messaging, an AI medical receptionist, scheduling and reminders, reviews and reputation tools, patient portals, lab report AI, team workforce tools, AI Studio with Claude, and a signed Business Associate Agreement (BAA). ${HIPAA_RESPONSIBILITY}`,
       },
       {
-        q: "How is the Medical Suite priced for multiple locations?",
-        a: `The Medical Suite is ${PLANS.medical.label}, and every location is covered by a BAA. It works alongside your existing EMR or EHR, and ${HIPAA_RESPONSIBILITY.toLowerCase()}`,
+        q: "Is the HIPAA Suite HIPAA compliant?",
+        a: `The HIPAA Suite is HIPAA-ready and comes with a signed BAA. ${HIPAA_RESPONSIBILITY}`,
       },
     ],
   },
@@ -65,7 +65,7 @@ export const faqGroups: { id: string; title: string; items: FaqEntry[] }[] = [
     items: [
       {
         q: "How do I get started?",
-        a: "Book a demo to choose your plan and setup. Then connect your brand, import contacts, configure pipelines, and activate your workflows. Migration and implementation needs vary by business; do not cancel existing tools until your new setup is tested.",
+        a: "Book a demo to see the platform and scope your setup. Then connect your brand, import contacts, configure pipelines, and activate your workflows. Do not cancel existing tools until your new setup is tested.",
       },
     ],
   },
